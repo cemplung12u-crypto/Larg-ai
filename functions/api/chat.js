@@ -1,15 +1,18 @@
 export async function onRequestPost(context) {
   try {
-    const apiKey = context?.env?.larg_ai_api_key;
+    const apiKey =
+      context?.env?.larg_ai_api_key ||
+      (typeof process !== 'undefined' ? process.env?.larg_ai_api_key : '') ||
+      globalThis?.larg_ai_api_key;
+
     if (!apiKey) {
       return new Response(
         JSON.stringify({
-          error: { message: 'Environment variable larg_ai_api_key belum diatur di EdgeOne.' }
+          error: {
+            message: 'API key tidak terbaca di context.env maupun process.env. Pastikan Environment Variable sudah diset untuk Production.'
+          }
         }),
-        {
-          status: 500,
-          headers: { 'Content-Type': 'application/json' }
-        }
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
@@ -18,7 +21,7 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${apiKey.trim()}`,
         'HTTP-Referer': 'https://larg-ai.edgeone.dev',
         'X-Title': 'larg-ai'
       },
@@ -39,10 +42,7 @@ export async function onRequestPost(context) {
       JSON.stringify({
         error: { message: err?.message || 'Gagal memproses permintaan ke OpenRouter.' }
       }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      }
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
 }
