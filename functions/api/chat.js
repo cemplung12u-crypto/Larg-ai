@@ -2,7 +2,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   const apiKey =
-    env.larg_ai_api_key ||
+    env.OPEN_API_KEY ||
     env.LARG_AI_API_KEY ||
     env.OPENROUTER_API_KEY;
 
