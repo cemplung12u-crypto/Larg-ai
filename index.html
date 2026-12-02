@@ -1874,18 +1874,16 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // =========================================================
-            // KONFIGURASI OPENROUTER: NVIDIA NEMOTRON 3.5 SUPER VL (FREE)
+            // KONFIGURASI OPENROUTER: NVIDIA NEMOTRON 3 ULTRA 550B (FREE)
             // =========================================================
             function resolveOpenRouterApiKey() {
                 const envSources = [
+                    window.ENV && window.ENV.larg_ai_api_key,
+                    window.ENV && window.ENV.LARG_AI_API_KEY,
                     window.ENV && window.ENV.OPENROUTER_API_KEY,
                     window.ENV && window.ENV.VITE_OPENROUTER_API_KEY,
-                    window.OPENROUTER_API_KEY,
-                    typeof process !== 'undefined' && process.env && (
-                        process.env.OPENROUTER_API_KEY ||
-                        process.env.VITE_OPENROUTER_API_KEY ||
-                        process.env.NEXT_PUBLIC_OPENROUTER_API_KEY
-                    )
+                    window.larg_ai_api_key,
+                    window.OPENROUTER_API_KEY
                 ];
 
                 for (const candidate of envSources) {
@@ -1895,15 +1893,19 @@
                 }
 
                 try {
-                    const stored = localStorage.getItem('OPENROUTER_API_KEY');
+                    const stored =
+                        localStorage.getItem('larg_ai_api_key') ||
+                        localStorage.getItem('LARG_AI_API_KEY') ||
+                        localStorage.getItem('OPENROUTER_API_KEY');
                     if (stored && stored.trim()) return stored.trim();
                 } catch (_) {}
 
                 return '';
             }
 
+            const EDGEONE_CHAT_PROXY_URL = '/api/chat';
             const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-            const OPENROUTER_PRIMARY_MODEL = 'nvidia/nemotron-3-super-120b-a12b:free';
+            const OPENROUTER_PRIMARY_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b:free';
             const OPENROUTER_VISION_FALLBACK_MODEL = 'nvidia/nemotron-nano-12b-v2-vl:free';
 
             const hourHand = document.getElementById('clock-hour-hand');
@@ -4256,7 +4258,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             });
 
             // =========================================================
-            // INTEGRASI OPENROUTER: NVIDIA NEMOTRON 3.5 SUPER VL (FREE)
+            // INTEGRASI OPENROUTER: NVIDIA NEMOTRON 3 ULTRA 550B (FREE)
             // =========================================================
             function buildSystemPromptFromPersona(codeBoardMode = false) {
                 const personaMeta = PRESET_META[activePersona.presetId] || PRESET_META.profesional;
@@ -4360,19 +4362,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             async function requestOpenRouterCompletion(session, codeBoardMode = false) {
-                let apiKey = resolveOpenRouterApiKey();
-                if (!apiKey) {
-                    const enteredKey = window.prompt('API Key OpenRouter belum terdeteksi.\nMasukkan API Key dari openrouter.ai untuk model NVIDIA: Nemotron 3.5 Super VL (free):');
-                    if (enteredKey && enteredKey.trim()) {
-                        apiKey = enteredKey.trim();
-                        try {
-                            localStorage.setItem('OPENROUTER_API_KEY', apiKey);
-                        } catch (_) {}
-                    } else {
-                        throw new Error('OPENROUTER_API_KEY belum diatur.');
-                    }
-                }
-
                 if (activeAbortController) {
                     try {
                         activeAbortController.abort();
@@ -4382,51 +4371,89 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
 
                 const { messages, hasImageInPayload } = buildOpenRouterMessages(session, codeBoardMode);
                 const modelsToTry = hasImageInPayload
-                    ? [OPENROUTER_PRIMARY_MODEL, OPENROUTER_VISION_FALLBACK_MODEL]
+                    ? [OPENROUTER_VISION_FALLBACK_MODEL, OPENROUTER_PRIMARY_MODEL]
                     : [OPENROUTER_PRIMARY_MODEL];
 
-                let lastErrorMessage = 'Gagal terhubung ke OpenRouter (NVIDIA Nemotron 3.5 Super VL).';
+                const clientApiKey = resolveOpenRouterApiKey();
+                let lastErrorMessage = 'Gagal terhubung ke OpenRouter (NVIDIA Nemotron 3 Ultra 550B).';
 
                 for (const modelId of modelsToTry) {
+                    const payload = JSON.stringify({
+                        model: modelId,
+                        messages,
+                        temperature: 0.7
+                    });
+
+                    // 1. Utamakan EdgeOne Function (/api/chat) yang membaca Environment Variable
                     try {
-                        const response = await fetch(OPENROUTER_API_URL, {
+                        const proxyRes = await fetch(EDGEONE_CHAT_PROXY_URL, {
                             method: 'POST',
                             signal: activeAbortController.signal,
                             headers: {
-                                'Content-Type': 'application/json',
-                                'Authorization': `Bearer ${apiKey}`,
-                                'HTTP-Referer': window.location.origin || '[https://larg-ai.edgeone.dev](https://larg-ai.edgeone.dev)',
-                                'X-Title': 'larg-ai'
+                                'Content-Type': 'application/json'
                             },
-                            body: JSON.stringify({
-                                model: modelId,
-                                messages,
-                                temperature: 0.7
-                            })
+                            body: payload
                         });
 
-                        const data = await response.json().catch(() => ({}));
-
-                        if (!response.ok) {
-                            const apiErr = (data && data.error && data.error.message)
-                                ? data.error.message
-                                : `HTTP ${response.status}`;
-                            lastErrorMessage = `OpenRouter (${modelId}): ${apiErr}`;
-                            if (response.status === 401 || response.status === 402 || response.status === 403) {
-                                break;
+                        const proxyData = await proxyRes.json().catch(() => ({}));
+                        if (proxyRes.ok) {
+                            const replyText = extractReplyTextFromOpenRouterResponse(proxyData);
+                            if (replyText) {
+                                return replyText;
                             }
-                            continue;
-                        }
-
-                        const replyText = extractReplyTextFromOpenRouterResponse(data);
-                        if (replyText) {
-                            return replyText;
+                        } else if (proxyRes.status !== 404 && proxyRes.status !== 405) {
+                            const apiErr = (proxyData && proxyData.error && proxyData.error.message)
+                                ? proxyData.error.message
+                                : `HTTP ${proxyRes.status}`;
+                            lastErrorMessage = `OpenRouter (${modelId}): ${apiErr}`;
+                            if (!clientApiKey) {
+                                continue;
+                            }
                         }
                     } catch (err) {
                         if (err && err.name === 'AbortError') {
                             throw err;
                         }
-                        lastErrorMessage = (err && err.message) ? err.message : lastErrorMessage;
+                    }
+
+                    // 2. Fallback langsung ke OpenRouter jika API key tersedia di client
+                    if (clientApiKey) {
+                        try {
+                            const response = await fetch(OPENROUTER_API_URL, {
+                                method: 'POST',
+                                signal: activeAbortController.signal,
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${clientApiKey}`,
+                                    'HTTP-Referer': window.location.origin || '[https://larg-ai.edgeone.dev](https://larg-ai.edgeone.dev)',
+                                    'X-Title': 'larg-ai'
+                                },
+                                body: payload
+                            });
+
+                            const data = await response.json().catch(() => ({}));
+
+                            if (!response.ok) {
+                                const apiErr = (data && data.error && data.error.message)
+                                    ? data.error.message
+                                    : `HTTP ${response.status}`;
+                                lastErrorMessage = `OpenRouter (${modelId}): ${apiErr}`;
+                                if (response.status === 401 || response.status === 402 || response.status === 403) {
+                                    break;
+                                }
+                                continue;
+                            }
+
+                            const replyText = extractReplyTextFromOpenRouterResponse(data);
+                            if (replyText) {
+                                return replyText;
+                            }
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') {
+                                throw err;
+                            }
+                            lastErrorMessage = (err && err.message) ? err.message : lastErrorMessage;
+                        }
                     }
                 }
 
@@ -5019,105 +5046,89 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         const likeBtn = document.createElement('button');
                         likeBtn.type = 'button';
                         likeBtn.title = 'Suka respons ini (perbanyak gaya seperti ini)';
-                        likeBtn.setAttribute('aria-label', 'Suka respons ini');
-                        const isLiked = msg.feedback === 'like';
-                        likeBtn.className = `p-1 rounded-full transition-colors cursor-pointer ${
-                            isLiked
-                                ? 'text-emerald-600 bg-emerald-50'
+                        likeBtn.setAttribute('aria-label', 'Suka respons');
+                        likeBtn.className = `ml-1.5 inline-flex items-center justify-center w-6 h-6 rounded-full transition-colors cursor-pointer ${
+                            msg.feedback === 'like'
+                                ? 'bg-emerald-100 text-emerald-700'
                                 : 'text-slate-400 hover:text-emerald-600 hover:bg-slate-100'
                         }`;
                         likeBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5" fill="${msg.feedback === 'like' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path>
                             </svg>
                         `;
-                        likeBtn.addEventListener('click', () => registerAiFeedback(msg, 'like'));
+                        likeBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            registerAiFeedback(msg, 'like');
+                        });
 
                         const dislikeBtn = document.createElement('button');
                         dislikeBtn.type = 'button';
                         dislikeBtn.title = 'Kurang suka respons ini (kurangi gaya seperti ini)';
-                        dislikeBtn.setAttribute('aria-label', 'Kurang suka respons ini');
-                        const isDisliked = msg.feedback === 'dislike';
-                        dislikeBtn.className = `p-1 rounded-full transition-colors cursor-pointer ${
-                            isDisliked
-                                ? 'text-rose-600 bg-rose-50'
+                        dislikeBtn.setAttribute('aria-label', 'Tidak suka respons');
+                        dislikeBtn.className = `inline-flex items-center justify-center w-6 h-6 rounded-full transition-colors cursor-pointer ${
+                            msg.feedback === 'dislike'
+                                ? 'bg-rose-100 text-rose-700'
                                 : 'text-slate-400 hover:text-rose-600 hover:bg-slate-100'
                         }`;
                         dislikeBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="${isDisliked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5" fill="${msg.feedback === 'dislike' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"></path>
                             </svg>
                         `;
-                        dislikeBtn.addEventListener('click', () => registerAiFeedback(msg, 'dislike'));
+                        dislikeBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            registerAiFeedback(msg, 'dislike');
+                        });
 
-                        const copyAiBtn = document.createElement('button');
-                        copyAiBtn.type = 'button';
-                        copyAiBtn.title = 'Salin respons AI';
-                        copyAiBtn.setAttribute('aria-label', 'Salin respons AI');
-                        copyAiBtn.className = 'p-1 rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer';
-                        copyAiBtn.innerHTML = `
+                        const copyReplyBtn = document.createElement('button');
+                        copyReplyBtn.type = 'button';
+                        copyReplyBtn.title = 'Salin teks balasan AI';
+                        copyReplyBtn.setAttribute('aria-label', 'Salin balasan AI');
+                        copyReplyBtn.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer';
+                        copyReplyBtn.innerHTML = `
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                             </svg>
                         `;
-                        copyAiBtn.addEventListener('click', async () => {
+                        copyReplyBtn.addEventListener('click', async (e) => {
+                            e.stopPropagation();
                             const ok = await copyTextToClipboard(msg.fullText || msg.text || '');
                             if (ok) {
-                                showToast('Respons AI berhasil disalin');
+                                copyReplyBtn.classList.add('text-emerald-600');
+                                showToast('Balasan AI disalin');
+                                setTimeout(() => copyReplyBtn.classList.remove('text-emerald-600'), 1400);
                             }
                         });
 
                         metaRow.appendChild(likeBtn);
                         metaRow.appendChild(dislikeBtn);
-                        metaRow.appendChild(copyAiBtn);
+                        metaRow.appendChild(copyReplyBtn);
                     }
 
-                    // Tombol aksi di bawah bubble chat pengguna: Edit dan Salin
-                    if (!isAi) {
-                        if (hasText) {
-                            const copyUserBtn = document.createElement('button');
-                            copyUserBtn.type = 'button';
-                            copyUserBtn.title = 'Salin pesan';
-                            copyUserBtn.setAttribute('aria-label', 'Salin pesan');
-                            copyUserBtn.className = 'p-1 rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer';
-                            copyUserBtn.innerHTML = `
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                </svg>
-                            `;
-                            copyUserBtn.addEventListener('click', async () => {
-                                const ok = await copyTextToClipboard(msg.text || '');
-                                if (ok) {
-                                    showToast('Pesan berhasil disalin');
-                                }
-                            });
-                            metaRow.appendChild(copyUserBtn);
-                        }
-
-                        if (!isAiGenerating) {
-                            const editBtn = document.createElement('button');
-                            editBtn.type = 'button';
-                            editBtn.title = 'Edit pesan';
-                            editBtn.setAttribute('aria-label', 'Edit pesan');
-                            editBtn.className = `p-1 rounded-full transition-colors cursor-pointer ${
-                                isBeingEdited
-                                    ? 'text-sky-600 bg-sky-50'
-                                    : 'text-slate-400 hover:text-slate-900 hover:bg-slate-100'
-                            }`;
-                            editBtn.innerHTML = `
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                                </svg>
-                            `;
-                            editBtn.addEventListener('click', () => enterGlassJellyEditMode(msg));
-                            metaRow.appendChild(editBtn);
-                        }
+                    if (!isAi && msg.text && !isAiGenerating) {
+                        const editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.title = 'Edit pesan ini';
+                        editBtn.setAttribute('aria-label', 'Edit pesan ini');
+                        editBtn.className = `ml-1.5 inline-flex items-center justify-center w-5 h-5 rounded-full transition-colors cursor-pointer ${
+                            isBeingEdited
+                                ? 'bg-sky-100 text-sky-600'
+                                : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                        }`;
+                        editBtn.innerHTML = `
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        `;
+                        editBtn.addEventListener('click', () => enterGlassJellyEditMode(msg));
+                        metaRow.appendChild(editBtn);
                     }
 
                     bubbleWrapper.appendChild(metaRow);
                     messagesContainer.appendChild(bubbleWrapper);
 
-                    if (hasText && textEl && toggleExpandBtn) {
+                    if (textEl && toggleExpandBtn) {
                         evaluateMessageLineOverflow(textEl, toggleExpandBtn, msg);
                     }
                 });
@@ -5125,170 +5136,146 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 requestAnimationFrame(() => {
                     syncChatBottomClearance();
                     updateScrollLockByTextbox();
-                    scrollChatToLatestMessage(animateLast);
+                    if (!document.body.classList.contains('chat-scroll-locked')) {
+                        scrollChatToLatestMessage(animateLast);
+                    }
                 });
             }
 
-            async function startAiReplyForSession(session, animateBubble = true, codeBoardMode = false) {
+            async function triggerAiResponse(session, useCodeBoard = false) {
                 stopAiTypewriter(true);
-                isAiGenerating = true;
-                syncSubmitButtonState();
 
                 const aiMsgId = Date.now() + Math.floor(Math.random() * 1000) + 1;
-                const aiMsgObj = {
+                const aiMessage = {
                     id: aiMsgId,
-                    accountName: AI_NAME,
                     sender: 'ai',
+                    accountName: AI_NAME,
                     text: '',
                     fullText: '',
-                    image: null,
                     time: getFormattedTime(),
                     edited: false,
-                    expanded: false,
+                    expanded: true,
                     isLoading: true,
-                    isTyping: true,
-                    codeBoardMode: Boolean(codeBoardMode),
+                    isTyping: false,
+                    codeBoardMode: Boolean(useCodeBoard),
                     feedback: null
                 };
 
-                session.messages.push(aiMsgObj);
-                activeTypingAiId = aiMsgId;
-                renderMessages(animateBubble);
+                isAiGenerating = true;
+                syncSubmitButtonState();
 
+                session.messages.push(aiMessage);
+                renderMessages(true);
+
+                let fullReply = '';
                 try {
-                    const replyText = await requestOpenRouterCompletion(session, codeBoardMode);
-                    activeAbortController = null;
-
-                    if (activeTypingAiId !== aiMsgId) {
-                        return;
-                    }
-
-                    aiMsgObj.isLoading = false;
-                    aiMsgObj.fullText = replyText;
-
-                    const totalLen = replyText.length;
-                    const stepSize = totalLen > 450 ? 5 : (totalLen > 180 ? 3 : 2);
-                    let cursor = 0;
-
-                    aiTypewriterTimer = setInterval(() => {
-                        if (activeTypingAiId !== aiMsgId) {
-                            clearInterval(aiTypewriterTimer);
-                            aiTypewriterTimer = null;
-                            return;
-                        }
-
-                        cursor = Math.min(totalLen, cursor + stepSize);
-                        aiMsgObj.text = replyText.slice(0, cursor);
-
-                        const typingTargetEl = messagesContainer.querySelector(`[data-typing-id="${aiMsgId}"]`);
-                        if (typingTargetEl) {
-                            renderRichContentIntoElement(typingTargetEl, aiMsgObj.text, 'ai', {
-                                useCodeBoard: Boolean(aiMsgObj.codeBoardMode),
-                                isStreaming: cursor < totalLen
-                            });
-                            syncChatBottomClearance();
-                            updateScrollLockByTextbox();
-                            scrollChatToLatestMessage(false);
-                        } else {
-                            renderMessages(false);
-                        }
-
-                        if (cursor >= totalLen) {
-                            clearInterval(aiTypewriterTimer);
-                            aiTypewriterTimer = null;
-                            aiMsgObj.isTyping = false;
-                            activeTypingAiId = null;
-                            isAiGenerating = false;
-                            syncSubmitButtonState();
-                            renderMessages(false);
-                        }
-                    }, 16);
+                    fullReply = await requestOpenRouterCompletion(session, useCodeBoard);
                 } catch (err) {
-                    activeAbortController = null;
                     if (err && err.name === 'AbortError') {
                         return;
                     }
-                    aiMsgObj.isLoading = false;
-                    aiMsgObj.isTyping = false;
-                    activeTypingAiId = null;
+                    const reason = (err && err.message) ? err.message : 'Gagal menghubungi server OpenRouter.';
+                    fullReply = `Maaf, permintaan ke OpenRouter (${OPENROUTER_PRIMARY_MODEL}) belum berhasil.\n\nDetail: ${reason}`;
+                } finally {
+                    activeAbortController = null;
+                }
+
+                const stillExists = session.messages.find((m) => m.id === aiMsgId);
+                if (!stillExists) {
                     isAiGenerating = false;
                     syncSubmitButtonState();
-
-                    const errMsg = (err && err.message) ? err.message : 'Terjadi kendala saat menghubungi OpenRouter (NVIDIA Nemotron 3.5 Super VL).';
-                    aiMsgObj.text = `Maaf, tidak dapat memperoleh respons dari OpenRouter saat ini.\nDetail: ${errMsg}`;
-                    aiMsgObj.fullText = aiMsgObj.text;
-                    renderMessages(false);
+                    return;
                 }
+
+                aiMessage.isLoading = false;
+                aiMessage.fullText = fullReply;
+                aiMessage.isTyping = true;
+                activeTypingAiId = aiMsgId;
+
+                renderMessages(false);
+
+                let charIndex = 0;
+                const stepSize = fullReply.length > 450 ? 6 : (fullReply.length > 220 ? 3 : 2);
+
+                aiTypewriterTimer = setInterval(() => {
+                    charIndex = Math.min(fullReply.length, charIndex + stepSize);
+                    aiMessage.text = fullReply.slice(0, charIndex);
+
+                    const liveEl = messagesContainer.querySelector(`[data-typing-id="${aiMsgId}"]`);
+                    if (liveEl) {
+                        renderRichContentIntoElement(liveEl, aiMessage.text, 'ai', {
+                            useCodeBoard: Boolean(aiMessage.codeBoardMode),
+                            isStreaming: charIndex < fullReply.length
+                        });
+                        syncChatBottomClearance();
+                        updateScrollLockByTextbox();
+                        if (!document.body.classList.contains('chat-scroll-locked')) {
+                            scrollChatToLatestMessage(false);
+                        }
+                    }
+
+                    if (charIndex >= fullReply.length) {
+                        clearInterval(aiTypewriterTimer);
+                        aiTypewriterTimer = null;
+                        activeTypingAiId = null;
+                        aiMessage.isTyping = false;
+                        isAiGenerating = false;
+                        syncSubmitButtonState();
+                        renderMessages(false);
+                    }
+                }, 14);
             }
 
-            window.addEventListener('resize', () => {
-                const nowDesktop = isDesktopMode();
-                if (nowDesktop !== lastViewportWasDesktop) {
-                    lastViewportWasDesktop = nowDesktop;
-                    isSidebarOpen = nowDesktop;
-                    applySidebarLayoutState();
-                }
-
-                if (!isInputFocused) {
-                    baseLayoutHeight = window.innerHeight;
-                }
-                updateInputPositionForKeyboard(false);
-
-                const session = getActiveSession();
-                if (session.messages.length > 0 && activeSubpage === null) {
-                    renderMessages(false);
-                }
-            });
-
+            // =========================================================
+            // PENGIRIMAN & PENYUNTINGAN PESAN (TERMASUK TOMBOL STOP)
+            // =========================================================
             messageForm.addEventListener('submit', (e) => {
                 e.preventDefault();
 
-                // Jika AI sedang mengetik atau berpikir, tombol kotak akan menghentikan respons
                 if (isAiGenerating) {
                     haltAiGenerationMidway();
                     return;
                 }
 
                 stopVoiceDictation();
-                closeAksiSheet();
-
                 const text = messageInput.value.trim();
-                const attachedImg = pendingImageAttachment;
-                const currentCodeBoardMode = isCodeBoardActive;
 
-                if (!text && !attachedImg) return;
-
-                const session = getActiveSession();
-
-                // Jika sedang dalam mode Edit Pesan: perbarui pesan & generate respons AI baru
                 if (editingMessageId !== null) {
+                    if (!text) {
+                        showToast('Pesan tidak boleh kosong');
+                        messageInput.focus();
+                        return;
+                    }
+
+                    const session = getActiveSession();
                     const targetIndex = session.messages.findIndex((m) => m.id === editingMessageId);
                     if (targetIndex !== -1) {
-                        const targetMsg = session.messages[targetIndex];
-                        targetMsg.text = text;
-                        targetMsg.edited = true;
-                        targetMsg.time = getFormattedTime();
-                        targetMsg.expanded = false;
+                        session.messages[targetIndex].text = text;
+                        session.messages[targetIndex].edited = true;
+                        session.messages[targetIndex].expanded = false;
+                        session.messages[targetIndex].time = getFormattedTime();
+
+                        session.messages = session.messages.slice(0, targetIndex + 1);
 
                         if (targetIndex === 0) {
-                            session.title = text
-                                ? (text.length > 34 ? text.slice(0, 34) + '...' : text)
-                                : 'Foto terkirim';
+                            session.title = text.length > 34 ? text.slice(0, 34) + '...' : text;
                             syncActiveBadge();
                             renderChatHistory();
                         }
-
-                        // Hapus respons AI lama setelah pesan yang diedit agar diganti respons baru
-                        session.messages = session.messages.slice(0, targetIndex + 1);
                     }
+
                     exitGlassJellyEditMode(true);
+                    messageInput.blur();
                     renderMessages(false);
-                    startAiReplyForSession(session, true, currentCodeBoardMode);
+                    showToast('Pesan diperbarui • Meminta respons baru...');
+                    triggerAiResponse(session, isCodeBoardActive);
                     return;
                 }
 
+                if (!text && !pendingImageAttachment) return;
+
                 if (getRemainingCredits() <= 0) {
-                    showToast('Batas 30 credit hari ini habis. Redeem kode 000-000-000 untuk menambah!');
+                    showToast('Credit harian habis (0/30). Redeem kode atau tunggu besok!');
                     showSubpage('credit');
                     return;
                 }
@@ -5296,20 +5283,22 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 accountState.usedToday += 1;
                 syncAccountAndCreditUI();
 
+                const session = getActiveSession();
+                const currentTime = getFormattedTime();
+
                 if (session.messages.length === 0) {
-                    const autoTitle = text
-                        ? (text.length > 34 ? text.slice(0, 34) + '...' : text)
-                        : (attachedImg ? `Foto: ${attachedImg.name}` : 'Obrolan Baru');
-                    session.title = autoTitle;
+                    const baseTitle = text || (pendingImageAttachment ? `Foto: ${pendingImageAttachment.name}` : 'Obrolan Baru');
+                    session.title = baseTitle.length > 34 ? baseTitle.slice(0, 34) + '...' : baseTitle;
+                    session.createdAt = currentTime;
                 }
 
                 session.messages.push({
                     id: Date.now() + Math.floor(Math.random() * 1000),
-                    accountName: accountState.name || 'guest',
                     sender: 'user',
+                    accountName: accountState.name || 'guest',
                     text,
-                    image: attachedImg || null,
-                    time: getFormattedTime(),
+                    image: pendingImageAttachment ? { ...pendingImageAttachment } : null,
+                    time: currentTime,
                     edited: false,
                     expanded: false
                 });
@@ -5319,26 +5308,28 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 lastAppliedText = '';
                 messageInput.style.height = 'auto';
                 setPendingImage(null);
-                isInputFocused = false;
                 messageInput.blur();
+                isInputFocused = false;
 
                 syncActiveBadge();
                 renderMessages(true);
                 renderChatHistory();
-                startAiReplyForSession(session, true, currentCodeBoardMode);
+
+                triggerAiResponse(session, isCodeBoardActive);
             });
 
             clearHistoryBtn.addEventListener('click', () => {
                 if (isAiGenerating) {
                     haltAiGenerationMidway();
                 } else {
-                    stopAiTypewriter(true);
+                    stopAiTypewriter(false);
                 }
                 stopVoiceDictation();
                 if (editingMessageId !== null) {
                     exitGlassJellyEditMode(true);
                 }
                 setPendingImage(null);
+
                 chatSessions = [];
                 createNewSession(true);
                 syncActiveBadge();
@@ -5347,12 +5338,28 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 if (!isDesktopMode()) {
                     closeSidebar();
                 }
+                if (activeSubpage !== null) {
+                    backToChatWorkspace();
+                }
                 showToast('Semua riwayat obrolan dibersihkan');
             });
 
-            renderChatHistory();
-            syncActiveBadge();
+            window.addEventListener('resize', () => {
+                const nowDesktop = isDesktopMode();
+                if (nowDesktop !== lastViewportWasDesktop) {
+                    lastViewportWasDesktop = nowDesktop;
+                    isSidebarOpen = nowDesktop;
+                    applySidebarLayoutState();
+                }
+                const currentH = window.innerHeight;
+                if (!isInputFocused && currentH > baseLayoutHeight) {
+                    baseLayoutHeight = currentH;
+                }
+                updateInputPositionForKeyboard(false);
+                syncChatBottomClearance();
+                updateScrollLockByTextbox();
+            });
         });
     </script>
 </body>
-                                </html>
+</html>
