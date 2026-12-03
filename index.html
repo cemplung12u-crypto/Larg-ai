@@ -29,6 +29,57 @@
         }
 
         /* =========================================================
+           ANIMASI TOAST: MASUK 1.5s, BERTAHAN 2s, KELUAR 1s
+           ========================================================= */
+        @keyframes toastLifecycleInHoldOut {
+            0% {
+                opacity: 0;
+                transform: translateY(-16px) scale(0.94);
+            }
+            33.33% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            77.78% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.96);
+            }
+        }
+        #toast-notification.is-running {
+            pointer-events: auto;
+            animation: toastLifecycleInHoldOut 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* =========================================================
+           ANIMASI CEKLIS SAAT PESAN / KODE DISALIN
+           ========================================================= */
+        @keyframes checkPopBounce {
+            0% {
+                transform: scale(0.4) rotate(-25deg);
+                opacity: 0;
+            }
+            55% {
+                transform: scale(1.25) rotate(6deg);
+                opacity: 1;
+            }
+            80% {
+                transform: scale(0.92) rotate(-2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        .check-anim-icon {
+            animation: checkPopBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* =========================================================
            DESKTOP SPLIT-SCREEN LAYOUT SAAT SIDEBAR TERBUKA
            ========================================================= */
         #main-header {
@@ -81,7 +132,9 @@
             line-height: 1.55rem;
             word-break: break-word;
             overflow: hidden;
-            transition: max-height 3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-property: max-height;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            transition-duration: var(--user-toggle-duration, 3000ms);
         }
         .message-text-content.user-plain-text {
             white-space: pre-wrap;
@@ -211,9 +264,6 @@
             color: #334155;
             border-top: 1px solid #e2e8f0;
             vertical-align: top;
-        }
-        .ai-md-table tbody tr:nth-child(even) {
-            background: #f8fafc/60;
         }
 
         /* =========================================================
@@ -427,8 +477,39 @@
         }
 
         /* =========================================================
-           CODE BOARD LIVE PREVIEW ALA GEMINI (IN-PLACE SANDBOX)
+           CODE BOARD: KARTU TOMBOL DULU, MUNCUL SAAT DIPENCET
            ========================================================= */
+        .codeboard-launcher-card {
+            margin-top: 0.75rem;
+            margin-bottom: 0.35rem;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem 0.85rem;
+            box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .codeboard-open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.8rem;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #0f172a;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .codeboard-open-btn:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
         .codeboard-preview-card {
             margin-top: 0.75rem;
             margin-bottom: 0.35rem;
@@ -1804,23 +1885,6 @@
             style="top: calc(58% + 20px); left: 50%; transform: translate(-50%, -50%); transition: top 2000ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 2000ms cubic-bezier(0.22, 1, 0.36, 1);"
             class="fixed max-w-2xl z-20 flex flex-col items-center"
         >
-            <!-- Indikator Code Board Aktif -->
-            <div 
-                id="codeboard-active-pill" 
-                class="hidden mb-2 px-3.5 py-1 rounded-full bg-slate-900 text-white shadow-md items-center gap-2 text-xs font-medium"
-            >
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Code Board Aktif — Kode langsung dijalankan di tempat</span>
-                <button 
-                    type="button" 
-                    id="disable-codeboard-pill-btn"
-                    title="Nonaktifkan Code Board"
-                    class="ml-1 px-2 py-0.5 rounded-full bg-white/15 hover:bg-rose-500 text-[11px] font-semibold text-white transition-colors cursor-pointer"
-                >
-                    Matikan
-                </button>
-            </div>
-
             <div 
                 id="edit-indicator-pill" 
                 class="opacity-0 scale-75 pointer-events-none translate-y-2 mb-2 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 shadow-md flex items-center gap-2 text-xs font-medium text-slate-700"
@@ -2030,7 +2094,7 @@
                 </svg>
                 <div class="min-w-0">
                     <div class="text-sm font-semibold text-slate-900">Code Board</div>
-                    <div class="text-xs text-slate-500 truncate">Eksekusi script (HTML/JS/CSS) langsung di tempat</div>
+                    <div class="text-xs text-slate-500 truncate">Tombol preview kode interaktif siap dipencet</div>
                 </div>
             </div>
             <span id="codeboard-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">
@@ -2042,10 +2106,10 @@
         <input id="file-foto-input" type="file" accept="image/*" capture="environment" class="hidden" />
     </div>
 
-    <!-- Notifikasi Toast Kustom (Kanan Atas, Putih Sesuai Tema Chat, Hitam Pekat Tanpa Bulatan Hijau) -->
+    <!-- Notifikasi Toast Kustom (Masuk 1.5s, Bertahan 2s, Keluar 1s) -->
     <div 
         id="toast-notification" 
-        class="fixed top-5 right-5 z-[80] bg-white text-black border border-black/15 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg shadow-slate-900/10 opacity-0 pointer-events-none transform -translate-y-2 transition-all duration-300"
+        class="fixed top-5 right-5 z-[80] bg-white text-black border border-black/15 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg shadow-slate-900/10 opacity-0 pointer-events-none"
     >
         Riwayat pesan dibersihkan
     </div>
@@ -2085,7 +2149,6 @@
             const EDGEONE_CHAT_PROXY_URL = '/api/chat';
             const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
             const OPENROUTER_PRIMARY_MODEL = 'nvidia/nemotron-3.5-super-vl:free';
-            const OPENROUTER_VISION_FALLBACK_MODEL = 'nvidia/nemotron-3.5-super-vl:free';
 
             const hourHand = document.getElementById('clock-hour-hand');
             const minuteHand = document.getElementById('clock-minute-hand');
@@ -2249,8 +2312,6 @@
             const aksiFotoBtn = document.getElementById('aksi-foto-btn');
             const aksiCodeboardBtn = document.getElementById('aksi-codeboard-btn');
             const codeboardStatusBadge = document.getElementById('codeboard-status-badge');
-            const codeboardActivePill = document.getElementById('codeboard-active-pill');
-            const disableCodeboardPillBtn = document.getElementById('disable-codeboard-pill-btn');
             const fileGambarInput = document.getElementById('file-gambar-input');
             const fileFotoInput = document.getElementById('file-foto-input');
 
@@ -2291,6 +2352,35 @@
             let initialDockTimer = null;
             let isSidebarOpen = false;
             let lastViewportWasDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
+
+            // =========================================================
+            // NOTIFIKASI TOAST: MASUK 1.5s, BERTAHAN 2s, KELUAR 1s (TOTAL 4.5s)
+            // =========================================================
+            let toastHideTimer = null;
+            function showToast(text) {
+                if (toastHideTimer) {
+                    clearTimeout(toastHideTimer);
+                    toastHideTimer = null;
+                }
+                toastNotification.textContent = text;
+                toastNotification.classList.remove('is-running');
+                void toastNotification.offsetWidth;
+                toastNotification.classList.add('is-running');
+
+                toastHideTimer = setTimeout(() => {
+                    toastNotification.classList.remove('is-running');
+                }, 4500);
+            }
+
+            // =========================================================
+            // DURASI BUKA/TUTUP PROPORTIONAL BERDASARKAN PANJANG PESAN PENGGUNA
+            // =========================================================
+            function computeUserToggleDurationMs(textContent) {
+                const len = String(textContent || '').trim().length;
+                // Semakin panjang pesan, durasi buka & tutup semakin cepat (3000ms -> min 750ms)
+                const ms = 3000 - Math.min(2250, len * 2.2);
+                return Math.max(750, Math.round(ms));
+            }
 
             // =========================================================
             // PREFERENSI LIKE / DISLIKE & PEMBACAAN SUARA BUBBLE AI
@@ -2505,20 +2595,16 @@
             }
 
             // =========================================================
-            // KONTROL STATUS CODE BOARD (AKTIF / NONAKTIF)
+            // STATUS CODE BOARD MENJADI NOTIFIKASI TOAST BIASA
             // =========================================================
             function setCodeBoardActive(active) {
                 isCodeBoardActive = Boolean(active);
                 if (isCodeBoardActive) {
-                    codeboardActivePill.classList.remove('hidden');
-                    codeboardActivePill.classList.add('flex');
                     codeboardStatusBadge.textContent = 'Aktif';
                     codeboardStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
                     setAksiOutline(aksiCodeboardBtn);
                     messageInput.placeholder = 'Minta buat kode (misal: buat kalkulator / game / UI)...';
                 } else {
-                    codeboardActivePill.classList.add('hidden');
-                    codeboardActivePill.classList.remove('flex');
                     codeboardStatusBadge.textContent = 'Nonaktif';
                     codeboardStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0';
                     clearAksiOutline();
@@ -2528,11 +2614,6 @@
                 }
                 requestAnimationFrame(() => updateInputPositionForKeyboard(false));
             }
-
-            disableCodeboardPillBtn.addEventListener('click', () => {
-                setCodeBoardActive(false);
-                showToast('Code Board dinonaktifkan');
-            });
 
             function isDesktopMode() {
                 return window.innerWidth >= DESKTOP_BREAKPOINT;
@@ -2718,14 +2799,12 @@
                         continue;
                     }
 
-                    // Garis pemisah ---
                     if (/^([-*_]){3,}$/.test(trimmed)) {
                         container.appendChild(document.createElement('hr'));
                         i++;
                         continue;
                     }
 
-                    // Heading (#, ##, ###)
                     const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
                     if (headingMatch) {
                         const level = headingMatch[1].length;
@@ -2736,7 +2815,6 @@
                         continue;
                     }
 
-                    // Tabel Markdown
                     if (trimmed.includes('|') && i + 1 < lines.length && isMarkdownTableSeparator(lines[i + 1])) {
                         const headers = splitMarkdownTableRow(lines[i]);
                         i += 2;
@@ -2778,7 +2856,6 @@
                         continue;
                     }
 
-                    // Blockquote (> ...)
                     if (/^>\s?/.test(trimmed)) {
                         const quoteLines = [];
                         while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
@@ -2791,7 +2868,6 @@
                         continue;
                     }
 
-                    // Bullet List (- / * / +)
                     if (/^[-*+]\s+/.test(trimmed)) {
                         const ul = document.createElement('ul');
                         while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
@@ -2804,7 +2880,6 @@
                         continue;
                     }
 
-                    // Numbered List (1. 2. 3.)
                     if (/^\d+\.\s+/.test(trimmed)) {
                         const ol = document.createElement('ol');
                         while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
@@ -2817,7 +2892,6 @@
                         continue;
                     }
 
-                    // Paragraf biasa
                     const paraLines = [];
                     while (
                         i < lines.length &&
@@ -2902,6 +2976,15 @@
                 } catch (_) {
                     return false;
                 }
+            }
+
+            function renderCheckmarkButtonContent(labelText = 'Tersalin') {
+                return `
+                    <svg class="w-3.5 h-3.5 check-anim-icon text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>${labelText}</span>
+                `;
             }
 
             function buildRunnableSandboxDocument(codeSegments) {
@@ -3003,38 +3086,30 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                     <span>${lang || 'code'}</span>
                 `;
 
-                const copyBtn = document.createElement('button');
-                copyBtn.type = 'button';
-                copyBtn.className = 'copy-code-btn';
-                copyBtn.setAttribute('aria-label', 'Salin kode');
-                copyBtn.innerHTML = `
+                const defaultCopyHtml = `
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                     </svg>
                     <span>Salin</span>
                 `;
 
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'copy-code-btn';
+                copyBtn.setAttribute('aria-label', 'Salin kode');
+                copyBtn.innerHTML = defaultCopyHtml;
+
                 copyBtn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     const copied = await copyTextToClipboard(codeText);
                     if (copied) {
                         copyBtn.classList.add('is-copied');
-                        copyBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span>Tersalin</span>
-                        `;
-                        showToast('Kode berhasil disalin');
+                        copyBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
+                        showToast('Kode disalin');
                         setTimeout(() => {
                             copyBtn.classList.remove('is-copied');
-                            copyBtn.innerHTML = `
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                </svg>
-                                <span>Salin</span>
-                            `;
-                        }, 1800);
+                            copyBtn.innerHTML = defaultCopyHtml;
+                        }, 2000);
                     } else {
                         showToast('Gagal menyalin kode');
                     }
@@ -3070,10 +3145,55 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 return card;
             }
 
-            function createCodeBoardPreviewElement(codeSegments, isStreaming = false) {
+            // =========================================================
+            // CODE BOARD: TAMPIL TOMBOL DULU, PREVIEW BUKA SAAT DIPENCET
+            // =========================================================
+            function createCodeBoardCardElement(msgObj, codeSegments, isStreaming = false) {
                 const combinedSource = codeSegments.map((s) => s.code).join('\n\n');
-                const runnableHtml = buildRunnableSandboxDocument(codeSegments);
+                const isOpened = Boolean(msgObj.codeBoardOpened);
 
+                if (!isOpened) {
+                    const launcher = document.createElement('div');
+                    launcher.className = 'codeboard-launcher-card';
+
+                    const leftInfo = document.createElement('div');
+                    leftInfo.className = 'flex items-center gap-2.5 min-w-0';
+                    leftInfo.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-slate-900 truncate">Code Board Siap</p>
+                            <p class="text-[11px] text-slate-500 truncate">${isStreaming ? 'Sedang menyusun kode...' : 'Pencet tombol untuk membuka preview kode'}</p>
+                        </div>
+                    `;
+
+                    const openBtn = document.createElement('button');
+                    openBtn.type = 'button';
+                    openBtn.className = 'codeboard-open-btn';
+                    openBtn.innerHTML = `
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Buka Code Board</span>
+                    `;
+
+                    openBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        msgObj.codeBoardOpened = true;
+                        renderMessages(false);
+                        scrollChatToLatestMessage(true);
+                    });
+
+                    launcher.appendChild(leftInfo);
+                    launcher.appendChild(openBtn);
+                    return launcher;
+                }
+
+                const runnableHtml = buildRunnableSandboxDocument(codeSegments);
                 const wrapper = document.createElement('div');
                 wrapper.className = 'codeboard-preview-card';
 
@@ -3126,26 +3246,27 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 copyBtn.type = 'button';
                 copyBtn.className = 'codeboard-action-btn';
                 copyBtn.title = 'Salin seluruh kode';
-                copyBtn.innerHTML = `
+                const defaultBoardCopyHtml = `
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                     </svg>
                     <span>Salin</span>
                 `;
+                copyBtn.innerHTML = defaultBoardCopyHtml;
 
-                const fullscreenBtn = document.createElement('button');
-                fullscreenBtn.type = 'button';
-                fullscreenBtn.className = 'codeboard-action-btn';
-                fullscreenBtn.title = 'Perbesar / Perkecil Preview';
-                fullscreenBtn.innerHTML = `
+                const closePreviewBtn = document.createElement('button');
+                closePreviewBtn.type = 'button';
+                closePreviewBtn.className = 'codeboard-action-btn';
+                closePreviewBtn.title = 'Tutup Preview';
+                closePreviewBtn.innerHTML = `
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 `;
 
                 rightSide.appendChild(reloadBtn);
                 rightSide.appendChild(copyBtn);
-                rightSide.appendChild(fullscreenBtn);
+                rightSide.appendChild(closePreviewBtn);
 
                 toolbar.appendChild(leftSide);
                 toolbar.appendChild(rightSide);
@@ -3156,11 +3277,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 const iframe = document.createElement('iframe');
                 iframe.className = 'codeboard-iframe';
                 iframe.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups');
-                if (!isStreaming) {
-                    iframe.srcdoc = runnableHtml;
-                } else {
-                    iframe.srcdoc = '<!DOCTYPE html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#64748b;font-size:13px;">Menyiapkan preview Code Board...</body></html>';
-                }
+                iframe.srcdoc = runnableHtml;
 
                 const sourceView = document.createElement('div');
                 sourceView.className = 'codeboard-source-view hidden bg-slate-950 text-slate-100 overflow-auto max-h-80 p-3.5 text-xs font-mono leading-relaxed';
@@ -3197,15 +3314,17 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 copyBtn.addEventListener('click', async () => {
                     const ok = await copyTextToClipboard(combinedSource);
                     if (ok) {
+                        copyBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
                         showToast('Kode Code Board disalin');
+                        setTimeout(() => {
+                            copyBtn.innerHTML = defaultBoardCopyHtml;
+                        }, 2000);
                     }
                 });
 
-                fullscreenBtn.addEventListener('click', () => {
-                    const isFs = wrapper.classList.toggle('is-fullscreen');
-                    fullscreenBtn.innerHTML = isFs
-                        ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`
-                        : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>`;
+                closePreviewBtn.addEventListener('click', () => {
+                    msgObj.codeBoardOpened = false;
+                    renderMessages(false);
                 });
 
                 wrapper.appendChild(toolbar);
@@ -3240,17 +3359,21 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
 
                 targetEl.classList.remove('user-plain-text');
                 const codeSegments = segments.filter((s) => s.type === 'code');
-                const shouldRenderLiveCodeBoard = Boolean(options.useCodeBoard) && codeSegments.length > 0;
+                const shouldRenderCodeBoardLauncher = Boolean(options.useCodeBoard) && codeSegments.length > 0;
 
-                if (shouldRenderLiveCodeBoard) {
+                if (shouldRenderCodeBoardLauncher) {
                     segments.forEach((seg) => {
                         if (seg.type === 'text' && seg.content && seg.content.trim().length > 0) {
                             targetEl.appendChild(renderMarkdownProseFragment(seg.content));
                         }
                     });
 
-                    const liveBoard = createCodeBoardPreviewElement(codeSegments, Boolean(options.isStreaming));
-                    targetEl.appendChild(liveBoard);
+                    const boardEl = createCodeBoardCardElement(
+                        options.msgObj || {},
+                        codeSegments,
+                        Boolean(options.isStreaming)
+                    );
+                    targetEl.appendChild(boardEl);
                     return;
                 }
 
@@ -4720,7 +4843,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 setCodeBoardActive(nextState);
                 closeAksiSheet();
                 messageInput.focus();
-                showToast(nextState ? 'Code Board diaktifkan' : 'Code Board dinonaktifkan');
+                showToast(nextState ? 'Code Board aktif' : 'Code Board nonaktif');
             });
 
             // =========================================================
@@ -4752,7 +4875,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 const formattingRules = `\nFormat penulisan: Susun jawaban dengan rapi menggunakan Markdown (heading ## atau ### jika perlu, poin daftar, teks tebal untuk penekanan, serta tabel Markdown | kolom | kolom | saat menyajikan perbandingan atau data terstruktur).`;
 
                 const codeBoardRules = codeBoardMode
-                    ? `\nMODE CODE BOARD AKTIF: Setiap kali pengguna meminta pembuatan tampilan, aplikasi, game, animasi, atau komponen kode, WAJIB sertakan 1 blok kode lengkap mandiri berformat \`\`\`html ... \`\`\` (gabungkan HTML, CSS di dalam <style>, dan JavaScript di dalam <script> dalam satu dokumen siap jalan) agar langsung dapat dieksekusi di preview sandbox.`
+                    ? `\nMODE CODE BOARD AKTIF: Setiap kali pengguna meminta pembuatan tampilan, aplikasi, game, animasi, atau komponen kode, WAJIB sertakan 1 blok kode lengkap mandiri berformat \`\`\`html ... \`\`\` (gabungkan HTML, CSS di dalam <style>, dan JavaScript di dalam <script> dalam satu dokumen siap jalan).`
                     : '';
 
                 return `Kamu adalah ${AI_NAME}, asisten AI berbahasa Indonesia untuk pengguna bernama "${userName}".\nPeran: ${personaMeta.instruction}\nNada bicara: ${activePersona.tone}.\nKedalaman jawaban: ${detailHint}${formattingRules}${customRules}${feedbackRules}${codeBoardRules}`;
@@ -4767,7 +4890,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 ];
 
                 const recentMessages = (session.messages || []).filter((m) => !m.isTyping && !m.isLoading).slice(-14);
-                let hasImageInPayload = false;
 
                 for (const m of recentMessages) {
                     if (m.sender === 'ai') {
@@ -4783,7 +4905,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         const imgDataUrl = m.image && m.image.dataUrl ? m.image.dataUrl : null;
 
                         if (imgDataUrl) {
-                            hasImageInPayload = true;
                             messages.push({
                                 role: 'user',
                                 content: [
@@ -4808,7 +4929,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                     }
                 }
 
-                return { messages, hasImageInPayload };
+                return { messages };
             }
 
             function extractReplyTextFromOpenRouterResponse(data) {
@@ -4838,88 +4959,75 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 activeAbortController = new AbortController();
 
                 const { messages } = buildOpenRouterMessages(session, codeBoardMode);
-                const modelsToTry = [OPENROUTER_PRIMARY_MODEL];
-
                 const clientApiKey = resolveOpenRouterApiKey();
                 let lastErrorMessage = 'Gagal terhubung ke OpenRouter (NVIDIA Nemotron 3.5 Super VL).';
 
-                for (const modelId of modelsToTry) {
-                    const payload = JSON.stringify({
-                        model: modelId,
-                        messages,
-                        temperature: 0.7
+                const payload = JSON.stringify({
+                    model: OPENROUTER_PRIMARY_MODEL,
+                    messages,
+                    temperature: 0.7
+                });
+
+                try {
+                    const proxyRes = await fetch(EDGEONE_CHAT_PROXY_URL, {
+                        method: 'POST',
+                        signal: activeAbortController.signal,
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: payload
                     });
 
-                    // 1. Utamakan EdgeOne Function (/api/chat) yang membaca Environment Variable
+                    const proxyData = await proxyRes.json().catch(() => ({}));
+                    if (proxyRes.ok) {
+                        const replyText = extractReplyTextFromOpenRouterResponse(proxyData);
+                        if (replyText) {
+                            return replyText;
+                        }
+                    } else if (proxyRes.status !== 404 && proxyRes.status !== 405) {
+                        const apiErr = (proxyData && proxyData.error && proxyData.error.message)
+                            ? proxyData.error.message
+                            : `HTTP ${proxyRes.status}`;
+                        lastErrorMessage = `OpenRouter (${OPENROUTER_PRIMARY_MODEL}): ${apiErr}`;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        throw err;
+                    }
+                }
+
+                if (clientApiKey) {
                     try {
-                        const proxyRes = await fetch(EDGEONE_CHAT_PROXY_URL, {
+                        const response = await fetch(OPENROUTER_API_URL, {
                             method: 'POST',
                             signal: activeAbortController.signal,
                             headers: {
-                                'Content-Type': 'application/json'
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${clientApiKey}`,
+                                'HTTP-Referer': window.location.origin || '[https://larg-ai.edgeone.dev](https://larg-ai.edgeone.dev)',
+                                'X-Title': 'larg-ai'
                             },
                             body: payload
                         });
 
-                        const proxyData = await proxyRes.json().catch(() => ({}));
-                        if (proxyRes.ok) {
-                            const replyText = extractReplyTextFromOpenRouterResponse(proxyData);
+                        const data = await response.json().catch(() => ({}));
+
+                        if (!response.ok) {
+                            const apiErr = (data && data.error && data.error.message)
+                                ? data.error.message
+                                : `HTTP ${response.status}`;
+                            lastErrorMessage = `OpenRouter (${OPENROUTER_PRIMARY_MODEL}): ${apiErr}`;
+                        } else {
+                            const replyText = extractReplyTextFromOpenRouterResponse(data);
                             if (replyText) {
                                 return replyText;
-                            }
-                        } else if (proxyRes.status !== 404 && proxyRes.status !== 405) {
-                            const apiErr = (proxyData && proxyData.error && proxyData.error.message)
-                                ? proxyData.error.message
-                                : `HTTP ${proxyRes.status}`;
-                            lastErrorMessage = `OpenRouter (${modelId}): ${apiErr}`;
-                            if (!clientApiKey) {
-                                continue;
                             }
                         }
                     } catch (err) {
                         if (err && err.name === 'AbortError') {
                             throw err;
                         }
-                    }
-
-                    // 2. Fallback langsung ke OpenRouter jika API key tersedia di client
-                    if (clientApiKey) {
-                        try {
-                            const response = await fetch(OPENROUTER_API_URL, {
-                                method: 'POST',
-                                signal: activeAbortController.signal,
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'Authorization': `Bearer ${clientApiKey}`,
-                                    'HTTP-Referer': window.location.origin || '[https://larg-ai.edgeone.dev](https://larg-ai.edgeone.dev)',
-                                    'X-Title': 'larg-ai'
-                                },
-                                body: payload
-                            });
-
-                            const data = await response.json().catch(() => ({}));
-
-                            if (!response.ok) {
-                                const apiErr = (data && data.error && data.error.message)
-                                    ? data.error.message
-                                    : `HTTP ${response.status}`;
-                                lastErrorMessage = `OpenRouter (${modelId}): ${apiErr}`;
-                                if (response.status === 401 || response.status === 402 || response.status === 403) {
-                                    break;
-                                }
-                                continue;
-                            }
-
-                            const replyText = extractReplyTextFromOpenRouterResponse(data);
-                            if (replyText) {
-                                return replyText;
-                            }
-                        } catch (err) {
-                            if (err && err.name === 'AbortError') {
-                                throw err;
-                            }
-                            lastErrorMessage = (err && err.message) ? err.message : lastErrorMessage;
-                        }
+                        lastErrorMessage = (err && err.message) ? err.message : lastErrorMessage;
                     }
                 }
 
@@ -4940,7 +5048,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 const newSession = {
                     id: 'chat_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                     title: 'Obrolan Baru',
-                    createdAt: getFormattedTime(),
                     messages: []
                 };
                 chatSessions.unshift(newSession);
@@ -4951,414 +5058,348 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             function getActiveSession() {
-                let session = chatSessions.find((s) => s.id === activeSessionId);
-                if (!session) {
-                    session = createNewSession(true);
+                let found = chatSessions.find((s) => s.id === activeSessionId);
+                if (!found) {
+                    found = createNewSession(true);
                 }
-                return session;
+                return found;
             }
 
-            createNewSession(true);
-
-            let toastHideTimer = null;
-            function showToast(text) {
-                if (toastHideTimer) {
-                    clearTimeout(toastHideTimer);
-                }
-                toastNotification.textContent = text;
-                toastNotification.classList.remove('opacity-0', '-translate-y-2');
-                toastNotification.classList.add('opacity-100', 'translate-y-0');
-
-                toastHideTimer = setTimeout(() => {
-                    toastNotification.classList.remove('opacity-100', 'translate-y-0');
-                    toastNotification.classList.add('opacity-0', '-translate-y-2');
-                }, 2200);
+            function deriveSessionTitle(text) {
+                const cleaned = (text || '').replace(/\s+/g, ' ').trim();
+                if (!cleaned) return 'Obrolan Baru';
+                return cleaned.length > 34 ? cleaned.slice(0, 34) + '...' : cleaned;
             }
 
-            // =========================================================
-            // PENGATURAN DASHBOARD SIDEBAR (DESKTOP SPLIT VS MOBILE DRAWER)
-            // =========================================================
-            function applySidebarLayoutState() {
-                const desktop = isDesktopMode();
-                if (isSidebarOpen) {
-                    sidebarDrawer.classList.remove('-translate-x-full');
-                    if (desktop) {
-                        document.body.classList.add('desktop-sidebar-open');
-                        sidebarOverlay.classList.add('opacity-0', 'pointer-events-none');
-                        sidebarOverlay.classList.remove('opacity-100');
-                    } else {
-                        document.body.classList.remove('desktop-sidebar-open');
-                        sidebarOverlay.classList.remove('opacity-0', 'pointer-events-none');
-                        sidebarOverlay.classList.add('opacity-100');
-                    }
-                } else {
-                    sidebarDrawer.classList.add('-translate-x-full');
-                    document.body.classList.remove('desktop-sidebar-open');
-                    sidebarOverlay.classList.remove('opacity-100');
-                    sidebarOverlay.classList.add('opacity-0', 'pointer-events-none');
-                }
-
-                requestAnimationFrame(() => {
-                    updateScrollLockByTextbox();
-                });
-            }
-
-            function openSidebar() {
-                stopVoiceDictation();
-                closeAksiSheet();
-                syncAccountAndCreditUI();
-                renderChatHistory();
-                isSidebarOpen = true;
-                applySidebarLayoutState();
-            }
-
-            function closeSidebar() {
-                isSidebarOpen = false;
-                applySidebarLayoutState();
-            }
-
-            function toggleSidebar() {
-                if (isSidebarOpen) {
-                    closeSidebar();
-                } else {
-                    openSidebar();
-                }
-            }
-
-            hamburgerBtn.addEventListener('click', toggleSidebar);
-            closeSidebarBtn.addEventListener('click', closeSidebar);
-            sidebarOverlay.addEventListener('click', () => {
-                if (!isDesktopMode()) {
-                    closeSidebar();
-                }
-            });
-
-            subpageSidebarToggleBtns.forEach((btn) => {
-                btn.addEventListener('click', toggleSidebar);
-            });
-
-            window.addEventListener('resize', () => {
-                const nowDesktop = isDesktopMode();
-                if (nowDesktop !== lastViewportWasDesktop) {
-                    lastViewportWasDesktop = nowDesktop;
-                    if (!nowDesktop && isSidebarOpen) {
-                        closeSidebar();
-                    } else {
-                        applySidebarLayoutState();
-                    }
-                }
-                if (!isInputFocused) {
-                    baseLayoutHeight = window.innerHeight;
-                }
-                syncChatBottomClearance();
-                updateInputPositionForKeyboard(false);
-                updateScrollLockByTextbox();
-            });
-
-            toggleHistorySearchBtn.addEventListener('click', () => {
-                const isHidden = historySearchBox.classList.contains('hidden');
-                if (isHidden) {
-                    historySearchBox.classList.remove('hidden');
-                    historySearchInput.focus();
-                } else {
-                    historySearchBox.classList.add('hidden');
-                    historySearchInput.value = '';
-                    renderChatHistory();
-                }
-            });
-
-            historySearchInput.addEventListener('input', () => {
-                renderChatHistory();
-            });
-
-            function exitEditMode(clearInput = true) {
-                if (editingMessageId === null) return;
-                editingMessageId = null;
-
-                editIndicatorPill.classList.remove('opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto');
-                editIndicatorPill.classList.add('opacity-0', 'scale-75', 'translate-y-2', 'pointer-events-none');
-
-                messageForm.classList.remove('glass-jelly-edit');
-                messageForm.classList.add('glass-jelly-exit');
-                setTimeout(() => {
-                    messageForm.classList.remove('glass-jelly-exit');
-                }, 560);
-
-                syncSubmitButtonState();
-                messageInput.placeholder = pendingImageAttachment
-                    ? 'Tambahkan keterangan foto (opsional)...'
-                    : (isCodeBoardActive ? 'Minta buat kode (misal: buat kalkulator / game / UI)...' : 'Tanya apa saja');
-
-                if (clearInput) {
-                    messageInput.value = '';
-                    adjustInputHeight();
-                }
-                renderMessages(false);
-            }
-
-            function enterEditMode(messageId) {
-                if (isAiGenerating) {
-                    showToast('Tunggu AI selesai mengetik sebelum mengedit pesan');
-                    return;
-                }
-                stopVoiceDictation();
+            function syncHeaderBadge() {
                 const session = getActiveSession();
-                const targetMsg = session.messages.find((m) => m.id === messageId && m.sender === 'user');
-                if (!targetMsg) return;
-
-                editingMessageId = messageId;
-
-                messageForm.classList.remove('glass-jelly-exit');
-                void messageForm.offsetWidth;
-                messageForm.classList.add('glass-jelly-edit');
-
-                editIndicatorPill.classList.remove('opacity-0', 'scale-75', 'translate-y-2', 'pointer-events-none');
-                editIndicatorPill.classList.add('opacity-100', 'scale-100', 'translate-y-0', 'pointer-events-auto');
-
-                syncSubmitButtonState();
-                messageInput.placeholder = 'Perbarui pesan Anda...';
-
-                messageInput.value = targetMsg.text;
-                adjustInputHeight();
-                messageInput.focus();
-                messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
-
-                renderMessages(false);
+                activeTabBadge.textContent = session.title;
             }
 
-            cancelEditPillBtn.addEventListener('click', () => {
-                exitEditMode(true);
-                showToast('Edit pesan dibatalkan');
-            });
+            function renderChatHistoryList() {
+                const query = (historySearchInput.value || '').trim().toLowerCase();
+                const filtered = chatSessions.filter((s) => {
+                    if (!query) return true;
+                    const titleMatch = (s.title || '').toLowerCase().includes(query);
+                    const msgMatch = s.messages.some((m) => (m.text || '').toLowerCase().includes(query));
+                    return titleMatch || msgMatch;
+                });
 
-            function setWelcomeVisibility(hasMessages) {
-                if (hasMessages) {
-                    welcomeHeader.classList.add('hidden');
-                    messagesContainer.classList.remove('hidden');
-                    messagesContainer.classList.add('flex');
-
-                    if (!isDockedBottom) {
-                        isDockedBottom = true;
-                        inputWrapper.style.transition = 'top 2000ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 2000ms cubic-bezier(0.22, 1, 0.36, 1)';
-                        inputWrapper.style.top = 'calc(100% - 13px)';
-                        inputWrapper.style.transform = 'translate(-50%, -100%)';
-
-                        if (initialDockTimer) {
-                            clearTimeout(initialDockTimer);
-                        }
-                        initialDockTimer = setTimeout(() => {
-                            initialDockTimer = null;
-                            if (isInputFocused || getKeyboardMetrics().isKeyboardOpen) {
-                                updateInputPositionForKeyboard(true);
-                            }
-                            syncChatBottomClearance();
-                            updateScrollLockByTextbox();
-                        }, 2020);
-                    }
-                } else {
-                    if (initialDockTimer) {
-                        clearTimeout(initialDockTimer);
-                        initialDockTimer = null;
-                    }
-                    isDockedBottom = false;
-                    welcomeHeader.classList.remove('hidden');
-                    messagesContainer.classList.add('hidden');
-                    messagesContainer.classList.remove('flex');
-                    document.body.classList.remove('chat-scroll-locked');
-
-                    inputWrapper.style.transition = 'top 500ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
-                    inputWrapper.style.top = 'calc(58% + 20px)';
-                    inputWrapper.style.transform = 'translate(-50%, -50%)';
-                }
-            }
-
-            function renderChatHistory() {
-                const keyword = (historySearchInput.value || '').trim().toLowerCase();
-                const filteredSessions = keyword
-                    ? chatSessions.filter((s) => (s.title || '').toLowerCase().includes(keyword))
-                    : chatSessions;
-
-                historyCountBadge.textContent = String(filteredSessions.length);
+                historyCountBadge.textContent = String(chatSessions.length);
                 chatHistoryList.innerHTML = '';
 
-                if (filteredSessions.length === 0) {
-                    const emptyHint = document.createElement('p');
-                    emptyHint.className = 'text-xs text-slate-400 px-3 py-4 text-center';
-                    emptyHint.textContent = 'Obrolan tidak ditemukan';
-                    chatHistoryList.appendChild(emptyHint);
+                if (filtered.length === 0) {
+                    chatHistoryList.innerHTML = `
+                        <div class="text-center py-6 px-3 text-xs text-slate-400">
+                            ${query ? 'Tidak ada riwayat yang cocok' : 'Belum ada riwayat obrolan'}
+                        </div>
+                    `;
                     return;
                 }
 
-                filteredSessions.forEach((session) => {
+                filtered.forEach((session) => {
                     const isActive = session.id === activeSessionId;
-
                     const row = document.createElement('div');
-                    row.className = `group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                    row.className = `group flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                         isActive
                             ? 'bg-slate-100 text-slate-900 font-medium'
                             : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`;
 
                     const titleSpan = document.createElement('span');
-                    titleSpan.className = 'text-sm truncate flex-1';
+                    titleSpan.className = 'truncate flex-1 py-0.5';
                     titleSpan.textContent = session.title;
-
-                    const rightBox = document.createElement('div');
-                    rightBox.className = 'flex items-center gap-1 shrink-0';
-
-                    const timeBadge = document.createElement('span');
-                    timeBadge.className = 'text-[10px] text-slate-400 group-hover:hidden';
-                    timeBadge.textContent = session.createdAt;
-
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.type = 'button';
-                    deleteBtn.title = 'Hapus obrolan ini';
-                    deleteBtn.className = 'hidden group-hover:flex w-6 h-6 rounded-full items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer';
-                    deleteBtn.innerHTML = `
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    `;
-
-                    deleteBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        deleteSingleSession(session.id);
-                    });
-
-                    row.addEventListener('click', () => {
-                        if (activeSubpage !== null) {
-                            backToChatWorkspace();
-                        }
-                        if (session.id !== activeSessionId) {
-                            if (isAiGenerating) {
-                                haltAiGenerationMidway();
-                            }
-                            stopAiTypewriter(false);
-                            stopBubbleAiVoice();
-                            exitEditMode(true);
-                            setPendingImage(null);
-                            activeSessionId = session.id;
-                            renderMessages(false);
-                            renderChatHistory();
-                        }
+                    titleSpan.addEventListener('click', () => {
+                        switchToSession(session.id);
                         if (!isDesktopMode()) {
                             closeSidebar();
                         }
                     });
 
-                    rightBox.appendChild(timeBadge);
-                    rightBox.appendChild(deleteBtn);
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'button';
+                    deleteBtn.title = 'Hapus obrolan';
+                    deleteBtn.className = 'opacity-70 md:opacity-0 md:group-hover:opacity-100 p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer shrink-0';
+                    deleteBtn.innerHTML = `
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    `;
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteSession(session.id);
+                    });
 
                     row.appendChild(titleSpan);
-                    row.appendChild(rightBox);
-
+                    if (chatSessions.length > 1) {
+                        row.appendChild(deleteBtn);
+                    }
                     chatHistoryList.appendChild(row);
                 });
             }
 
-            function deleteSingleSession(sessionId) {
-                const index = chatSessions.findIndex((s) => s.id === sessionId);
-                if (index === -1) return;
-
-                if (sessionId === activeSessionId) {
-                    if (isAiGenerating) {
-                        haltAiGenerationMidway();
-                    }
-                    stopAiTypewriter(false);
-                    stopBubbleAiVoice();
-                    exitEditMode(true);
-                }
-
-                chatSessions.splice(index, 1);
+            function deleteSession(sessionId) {
+                const idx = chatSessions.findIndex((s) => s.id === sessionId);
+                if (idx === -1) return;
+                chatSessions.splice(idx, 1);
 
                 if (chatSessions.length === 0) {
                     createNewSession(true);
-                } else if (sessionId === activeSessionId) {
+                } else if (activeSessionId === sessionId) {
                     activeSessionId = chatSessions[0].id;
                 }
 
-                renderMessages(false);
-                renderChatHistory();
+                cancelEditingMessage(false);
+                switchToSession(activeSessionId);
                 showToast('Obrolan dihapus');
             }
 
-            function updateActiveBadge(title) {
-                if (activeTabBadge) {
-                    activeTabBadge.textContent = title || 'Obrolan Utama';
+            function switchToSession(sessionId) {
+                if (activeAbortController) {
+                    try {
+                        activeAbortController.abort();
+                    } catch (_) {}
+                    activeAbortController = null;
+                }
+                isAiGenerating = false;
+                syncSubmitButtonState();
+
+                stopAiTypewriter(false);
+                stopBubbleAiVoice();
+                activeSessionId = sessionId;
+                const session = getActiveSession();
+                syncHeaderBadge();
+                renderChatHistoryList();
+
+                if (session.messages.length > 0) {
+                    if (initialDockTimer !== null) {
+                        clearTimeout(initialDockTimer);
+                        initialDockTimer = null;
+                    }
+                    isDockedBottom = true;
+                    welcomeHeader.classList.add('hidden');
+                    messagesContainer.classList.remove('hidden');
+                    messagesContainer.classList.add('flex');
+                    inputWrapper.style.transition = 'left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    inputWrapper.style.top = 'calc(100% - 13px)';
+                    inputWrapper.style.transform = 'translate(-50%, -100%)';
+                    renderMessages(true);
+                } else {
+                    if (initialDockTimer !== null) {
+                        clearTimeout(initialDockTimer);
+                        initialDockTimer = null;
+                    }
+                    isDockedBottom = false;
+                    messagesContainer.innerHTML = '';
+                    messagesContainer.classList.add('hidden');
+                    messagesContainer.classList.remove('flex');
+                    welcomeHeader.style.transition = 'none';
+                    welcomeHeader.style.opacity = '1';
+                    welcomeHeader.style.transform = 'translate(-50%, -50%)';
+                    welcomeHeader.classList.remove('hidden');
+                    inputWrapper.style.transition = 'left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    inputWrapper.style.top = 'calc(58% + 20px)';
+                    inputWrapper.style.transform = 'translate(-50%, -50%)';
+                    updateScrollLockByTextbox();
                 }
             }
 
-            function renderMessages(animateLast = false) {
-                const session = getActiveSession();
-                const messages = session.messages;
-                updateActiveBadge(session.title === 'Obrolan Baru' ? 'Obrolan Utama' : session.title);
+            function applyDesktopSidebarLayout(open) {
+                if (isDesktopMode() && open) {
+                    document.body.classList.add('desktop-sidebar-open');
+                } else {
+                    document.body.classList.remove('desktop-sidebar-open');
+                }
+                requestAnimationFrame(() => {
+                    updateInputPositionForKeyboard(false);
+                });
+            }
 
-                messagesContainer.innerHTML = '';
+            function openSidebar() {
+                isSidebarOpen = true;
+                sidebarDrawer.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                sidebarOverlay.classList.add('opacity-100');
+                applyDesktopSidebarLayout(true);
+            }
 
-                if (messages.length === 0) {
-                    setWelcomeVisibility(false);
-                    return;
+            function closeSidebar() {
+                isSidebarOpen = false;
+                sidebarDrawer.classList.add('-translate-x-full');
+                sidebarOverlay.classList.remove('opacity-100');
+                sidebarOverlay.classList.add('opacity-0', 'pointer-events-none');
+                applyDesktopSidebarLayout(false);
+            }
+
+            hamburgerBtn.addEventListener('click', () => {
+                if (isSidebarOpen) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+
+            subpageSidebarToggleBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (isSidebarOpen) {
+                        closeSidebar();
+                    } else {
+                        openSidebar();
+                    }
+                });
+            });
+
+            closeSidebarBtn.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            window.addEventListener('resize', () => {
+                const nowDesktop = isDesktopMode();
+                if (nowDesktop !== lastViewportWasDesktop) {
+                    lastViewportWasDesktop = nowDesktop;
+                    if (isSidebarOpen) {
+                        applyDesktopSidebarLayout(true);
+                    }
+                } else if (isSidebarOpen) {
+                    applyDesktopSidebarLayout(true);
                 }
 
-                setWelcomeVisibility(true);
+                if (!isInputFocused && Math.abs(window.innerHeight - baseLayoutHeight) > 120) {
+                    baseLayoutHeight = window.innerHeight;
+                }
+                updateInputPositionForKeyboard(false);
+                syncChatBottomClearance();
+                updateScrollLockByTextbox();
+            });
+
+            toggleHistorySearchBtn.addEventListener('click', () => {
+                const isHidden = historySearchBox.classList.contains('hidden');
+                historySearchBox.classList.toggle('hidden');
+                if (isHidden) {
+                    setTimeout(() => historySearchInput.focus(), 50);
+                } else {
+                    historySearchInput.value = '';
+                    renderChatHistoryList();
+                }
+            });
+
+            historySearchInput.addEventListener('input', renderChatHistoryList);
+
+            newChatBtn.addEventListener('click', () => {
+                cancelEditingMessage(false);
+                setPendingImage(null);
+                const fresh = createNewSession(true);
+                switchToSession(fresh.id);
+                if (!isDesktopMode()) {
+                    closeSidebar();
+                }
+                showToast('Obrolan baru dimulai');
+            });
+
+            function cancelEditingMessage(clearInput = true) {
+                editingMessageId = null;
+                messageForm.classList.remove('glass-jelly-edit');
+                void messageForm.offsetWidth;
+                messageForm.classList.add('glass-jelly-exit');
+                setTimeout(() => {
+                    messageForm.classList.remove('glass-jelly-exit');
+                }, 560);
+
+                editIndicatorPill.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+                editIndicatorPill.classList.add('opacity-0', 'scale-75', 'pointer-events-none', 'translate-y-2');
+                syncSubmitButtonState();
+                if (clearInput) {
+                    messageInput.value = '';
+                    adjustInputHeight();
+                }
+            }
+
+            cancelEditPillBtn.addEventListener('click', () => {
+                cancelEditingMessage(true);
+                messageInput.focus();
+            });
+
+            function adjustInputHeight() {
+                messageInput.style.height = 'auto';
+                messageInput.style.height = Math.min(messageInput.scrollHeight, 128) + 'px';
+                syncChatBottomClearance();
+                updateScrollLockByTextbox();
+            }
+
+            function animateTransitionToChat() {
+                if (isDockedBottom) return;
+                isDockedBottom = true;
+
+                welcomeHeader.style.transition = 'opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1)';
+                welcomeHeader.style.opacity = '0';
+                welcomeHeader.style.transform = 'translate(-50%, calc(-50% - 14px))';
+
+                inputWrapper.style.transition = 'top 2000ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 2000ms cubic-bezier(0.22, 1, 0.36, 1)';
+                inputWrapper.style.top = 'calc(100% - 13px)';
+                inputWrapper.style.transform = 'translate(-50%, -100%)';
+
+                initialDockTimer = setTimeout(() => {
+                    welcomeHeader.classList.add('hidden');
+                    messagesContainer.classList.remove('hidden');
+                    messagesContainer.classList.add('flex');
+                    renderMessages(true);
+                    initialDockTimer = null;
+                    updateInputPositionForKeyboard(true);
+                }, 1600);
+            }
+
+            // =========================================================
+            // RENDER BUBBLE PESAN (ANIMASI CEKLIS + DURASI BUKA/TUTUP)
+            // =========================================================
+            function renderMessages(animateAll = false) {
+                const session = getActiveSession();
+                const messages = session.messages;
+                messagesContainer.innerHTML = '';
 
                 messages.forEach((msg, index) => {
                     const isUser = msg.sender === 'user';
-                    const isLast = index === messages.length - 1;
-                    const isBeingEdited = isUser && msg.id === editingMessageId;
-
                     const wrapper = document.createElement('div');
-                    wrapper.className = `flex w-full ${isUser ? 'justify-end' : 'justify-start'} ${animateLast && isLast ? 'message-animate' : ''}`;
-
-                    const bubbleColumn = document.createElement('div');
-                    bubbleColumn.className = `flex flex-col ${isUser ? 'items-end max-w-[85%] sm:max-w-[78%]' : 'items-start max-w-[92%] sm:max-w-[85%]'}`;
-
-                    const metaHeader = document.createElement('div');
-                    metaHeader.className = `flex items-center gap-1.5 mb-1 px-1 ${isUser ? 'justify-end' : 'justify-start'}`;
-
-                    const userDisplayName = (accountState.name || 'guest').trim() || 'guest';
-
-                    if (isUser) {
-                        const senderLabel = document.createElement('span');
-                        senderLabel.className = 'text-[11px] font-medium text-slate-400';
-                        senderLabel.textContent = userDisplayName;
-                        metaHeader.appendChild(senderLabel);
-
-                        if (accountState.avatarDataUrl) {
-                            const miniAvatar = document.createElement('img');
-                            miniAvatar.src = accountState.avatarDataUrl;
-                            miniAvatar.alt = userDisplayName;
-                            miniAvatar.className = 'w-4 h-4 rounded-full object-cover border border-slate-200';
-                            metaHeader.appendChild(miniAvatar);
-                        }
-                    } else {
-                        const aiDot = document.createElement('span');
-                        aiDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-900 inline-block';
-
-                        const aiLabel = document.createElement('span');
-                        aiLabel.className = 'text-[11px] font-semibold tracking-tight text-slate-600';
-                        aiLabel.textContent = AI_NAME;
-
-                        metaHeader.appendChild(aiDot);
-                        metaHeader.appendChild(aiLabel);
+                    wrapper.className = `flex flex-col w-full ${isUser ? 'items-end' : 'items-start'} ${animateAll ? 'message-animate' : ''}`;
+                    if (animateAll) {
+                        wrapper.style.animationDelay = `${Math.min(index * 40, 200)}ms`;
                     }
 
                     const bubble = document.createElement('div');
-                    bubble.dataset.msgId = msg.id;
-                    bubble.className = isUser
-                        ? `guest-bubble-card text-white rounded-3xl rounded-br-md px-4 py-3 text-sm sm:text-base transition-all duration-300 ${isBeingEdited ? 'ring-2 ring-sky-400/90 ring-offset-2 ring-offset-white' : ''}`
-                        : 'bg-slate-100 text-slate-800 border border-slate-200/70 rounded-3xl rounded-bl-md px-4 py-3 text-sm sm:text-base shadow-sm';
+                    const displayUserName = (accountState.name || 'guest').trim() || 'guest';
+                    const displayUserInitial = displayUserName.charAt(0).toUpperCase() || 'G';
 
-                    if (isUser && msg.image && msg.image.dataUrl) {
+                    const avatarHtml = isUser
+                        ? (accountState.avatarDataUrl
+                            ? `<img src="${accountState.avatarDataUrl}" alt="${displayUserName}" class="w-6 h-6 rounded-full object-cover border border-white/20 shrink-0" />`
+                            : `<span class="w-6 h-6 rounded-full bg-white text-black text-[11px] font-bold flex items-center justify-center shrink-0 select-none">${displayUserInitial}</span>`)
+                        : `<span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center shrink-0 select-none">AI</span>`;
+
+                    const senderLabel = isUser ? displayUserName : AI_NAME;
+
+                    bubble.className = isUser
+                        ? 'max-w-[85%] sm:max-w-[78%] rounded-3xl rounded-br-md px-4 py-3 guest-bubble-card text-white text-sm sm:text-[15px] shadow-md'
+                        : 'max-w-[88%] sm:max-w-[82%] rounded-3xl rounded-bl-md px-4 py-3 bg-slate-100 text-slate-800 text-sm sm:text-[15px] border border-slate-200/70';
+
+                    const headerRow = document.createElement('div');
+                    headerRow.className = 'flex items-center gap-2 mb-1.5';
+                    headerRow.innerHTML = `
+                        ${avatarHtml}
+                        <span class="text-[11px] font-semibold tracking-wide ${isUser ? 'text-white/90' : 'text-slate-600'}">${senderLabel}</span>
+                    `;
+                    bubble.appendChild(headerRow);
+
+                    if (msg.image && msg.image.dataUrl) {
                         const imgWrap = document.createElement('div');
-                        imgWrap.className = msg.text ? 'mb-2.5' : '';
+                        imgWrap.className = 'mb-2';
 
                         const imgEl = document.createElement('img');
                         imgEl.src = msg.image.dataUrl;
-                        imgEl.alt = msg.image.name || 'Foto terlampir';
-                        imgEl.title = 'Klik untuk memperbesar foto';
-                        imgEl.className = 'max-h-60 w-auto max-w-full rounded-2xl object-cover border border-white/15 cursor-zoom-in hover:opacity-95 transition-opacity';
-                        imgEl.addEventListener('click', () => {
+                        imgEl.alt = msg.image.name || 'Foto';
+                        imgEl.title = 'Ketuk untuk lihat ukuran penuh';
+                        imgEl.className = `max-h-60 w-auto rounded-2xl object-cover cursor-pointer hover:opacity-95 transition-opacity ${
+                            isUser ? 'border border-white/15' : 'border border-slate-200'
+                        }`;
+                        imgEl.addEventListener('click', (e) => {
+                            e.stopPropagation();
                             openLightbox(msg.image.dataUrl, msg.image.name || 'foto.jpg');
                         });
 
@@ -5366,96 +5407,155 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         bubble.appendChild(imgWrap);
                     }
 
-                    let textDiv = null;
-                    if (!isUser && msg.isLoading) {
-                        const loadingRow = document.createElement('div');
-                        loadingRow.className = 'flex items-center gap-1.5 py-1 px-0.5 text-slate-500 text-xs font-medium';
-                        loadingRow.innerHTML = `
-                            <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce" style="animation-delay: 0ms;"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce" style="animation-delay: 140ms;"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce" style="animation-delay: 280ms;"></span>
-                        `;
-                        bubble.appendChild(loadingRow);
-                    } else if (msg.text) {
-                        textDiv = document.createElement('div');
-                        textDiv.className = 'message-text-content';
+                    const textEl = document.createElement('div');
+                    textEl.className = 'message-text-content';
 
+                    const plainTextForMeasure = (msg.text || '').trim();
+                    const isLongUserMessage = isUser && plainTextForMeasure.length > 260;
+
+                    if (isLongUserMessage) {
+                        const toggleDurationMs = computeUserToggleDurationMs(plainTextForMeasure);
+                        textEl.style.setProperty('--user-toggle-duration', `${toggleDurationMs}ms`);
+                        if (msg.collapsed === undefined) {
+                            msg.collapsed = true;
+                        }
+                        if (msg.collapsed) {
+                            textEl.classList.add('message-collapsed');
+                        } else {
+                            textEl.style.maxHeight = '4000px';
+                        }
+                    }
+
+                    if (msg.isLoading) {
+                        textEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-slate-500 text-xs font-medium py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0.15s"></span><span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0.3s"></span><span>Sedang berpikir...</span></span>`;
+                    } else {
                         renderRichContentIntoElement(
-                            textDiv,
-                            msg.text,
+                            textEl,
+                            msg.text || '',
                             isUser ? 'user' : 'ai',
                             {
-                                useCodeBoard: !isUser && Boolean(msg.useCodeBoard),
-                                isStreaming: !isUser && Boolean(msg.isTyping)
+                                msgObj: msg,
+                                useCodeBoard: !isUser && Boolean(msg.codeBoardEligible),
+                                isStreaming: Boolean(msg.isTyping)
                             }
                         );
-
-                        // Hanya bubble chat PENGGUNA yang panjang yang dilipat/dibuka dengan animasi 3 detik
-                        if (isUser && !msg.isExpanded) {
-                            textDiv.classList.add('message-collapsed');
-                        }
-                        bubble.appendChild(textDiv);
                     }
 
-                    const footer = document.createElement('div');
-                    footer.className = `flex items-center gap-2 mt-1.5 text-[11px] ${isUser ? 'justify-end text-zinc-400' : 'justify-start text-slate-400'}`;
+                    bubble.appendChild(textEl);
 
-                    const timeSpan = document.createElement('span');
-                    timeSpan.textContent = msg.edited ? `${msg.time} • diedit` : msg.time;
-                    footer.appendChild(timeSpan);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.className = `hidden font-medium underline underline-offset-2 transition-colors cursor-pointer ${
-                        isUser
-                            ? 'text-zinc-300 hover:text-white'
-                            : 'text-slate-600 hover:text-slate-900'
-                    }`;
-                    toggleBtn.textContent = msg.isExpanded ? 'Tutup' : 'Buka';
-
-                    // Hanya dipindahkan/aktif di bubble chat pengguna
-                    if (isUser && textDiv) {
+                    if (isLongUserMessage) {
+                        const toggleBtn = document.createElement('button');
+                        toggleBtn.type = 'button';
+                        toggleBtn.className = 'mt-1.5 text-[11px] font-medium text-white/75 hover:text-white underline underline-offset-2 cursor-pointer block';
+                        toggleBtn.textContent = msg.collapsed ? 'Lihat selengkapnya' : 'Sembunyikan';
                         toggleBtn.addEventListener('click', (e) => {
                             e.stopPropagation();
-                            if (!msg.isExpanded) {
-                                // Buka dengan animasi kebawah 3 detik
-                                textDiv.style.maxHeight = '6.2rem';
-                                textDiv.classList.remove('message-collapsed');
-                                void textDiv.offsetHeight;
-                                textDiv.style.maxHeight = `${Math.max(textDiv.scrollHeight + 48, 240)}px`;
-                                msg.isExpanded = true;
-                                toggleBtn.textContent = 'Tutup';
+                            const nextCollapsed = !msg.collapsed;
+                            msg.collapsed = nextCollapsed;
+                            const durMs = computeUserToggleDurationMs(plainTextForMeasure);
+                            textEl.style.setProperty('--user-toggle-duration', `${durMs}ms`);
+                            if (nextCollapsed) {
+                                textEl.style.maxHeight = `${textEl.scrollHeight}px`;
+                                requestAnimationFrame(() => {
+                                    textEl.classList.add('message-collapsed');
+                                });
                             } else {
-                                // Tutup kembali dengan animasi 3 detik
-                                textDiv.style.maxHeight = `${Math.max(textDiv.scrollHeight, 120)}px`;
-                                void textDiv.offsetHeight;
-                                textDiv.style.maxHeight = '6.2rem';
-                                textDiv.classList.add('message-collapsed');
-                                msg.isExpanded = false;
-                                toggleBtn.textContent = 'Buka';
+                                textEl.classList.remove('message-collapsed');
+                                textEl.style.maxHeight = `${Math.max(textEl.scrollHeight + 120, 400)}px`;
                             }
+                            toggleBtn.textContent = nextCollapsed ? 'Lihat selengkapnya' : 'Sembunyikan';
                             setTimeout(() => {
+                                syncChatBottomClearance();
                                 updateScrollLockByTextbox();
-                            }, 3050);
+                            }, Math.min(durMs, 400));
                         });
+                        bubble.appendChild(toggleBtn);
                     }
 
-                    footer.appendChild(toggleBtn);
-                    bubble.appendChild(footer);
-                    bubbleColumn.appendChild(metaHeader);
-                    bubbleColumn.appendChild(bubble);
+                    wrapper.appendChild(bubble);
 
-                    // =========================================================
-                    // ACTION BAR DI BAWAH BUBBLE AI: LIKE (ANIMASI YT), DISLIKE (ANIMASI YT), SUARA & SALIN
-                    // =========================================================
-                    if (!isUser && !msg.isLoading && !msg.isTyping && msg.text) {
-                        const aiActionBar = document.createElement('div');
-                        aiActionBar.className = 'flex items-center gap-1 mt-1.5 pl-1 select-none';
+                    const metaRow = document.createElement('div');
+                    metaRow.className = `flex items-center gap-1.5 mt-1 px-1 ${isUser ? 'justify-end' : 'justify-start'}`;
+
+                    const timeSpan = document.createElement('span');
+                    timeSpan.className = 'text-[10px] text-slate-400 select-none';
+                    timeSpan.textContent = msg.time;
+                    metaRow.appendChild(timeSpan);
+
+                    if (isUser) {
+                        const editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.title = 'Edit pesan';
+                        editBtn.className = 'p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer';
+                        editBtn.innerHTML = `
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        `;
+                        editBtn.addEventListener('click', () => {
+                            editingMessageId = msg.id;
+                            messageInput.value = msg.text || '';
+                            adjustInputHeight();
+                            messageForm.classList.remove('glass-jelly-exit');
+                            messageForm.classList.add('glass-jelly-edit');
+                            editIndicatorPill.classList.remove('opacity-0', 'scale-75', 'pointer-events-none', 'translate-y-2');
+                            editIndicatorPill.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+                            syncSubmitButtonState();
+                            messageInput.focus();
+                        });
+                        metaRow.appendChild(editBtn);
+                    } else if (!msg.isLoading) {
+                        const defaultAiCopyHtml = `
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        `;
+                        const copiedAiHtml = `
+                            <svg class="w-3.5 h-3.5 check-anim-icon text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        `;
+
+                        const copyAiBtn = document.createElement('button');
+                        copyAiBtn.type = 'button';
+                        copyAiBtn.title = 'Salin respons';
+                        copyAiBtn.className = 'p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer';
+                        copyAiBtn.innerHTML = defaultAiCopyHtml;
+                        copyAiBtn.addEventListener('click', async () => {
+                            const contentToCopy = msg.fullText || msg.text || '';
+                            const ok = await copyTextToClipboard(contentToCopy);
+                            if (ok) {
+                                copyAiBtn.classList.add('bg-emerald-50', 'text-emerald-700');
+                                copyAiBtn.innerHTML = copiedAiHtml;
+                                showToast('Respons AI disalin');
+                                setTimeout(() => {
+                                    copyAiBtn.classList.remove('bg-emerald-50', 'text-emerald-700');
+                                    copyAiBtn.innerHTML = defaultAiCopyHtml;
+                                }, 2000);
+                            }
+                        });
+                        metaRow.appendChild(copyAiBtn);
+
+                        const isSpeakingThis = speakingAiMsgId === msg.id;
+                        const speakAiBtn = document.createElement('button');
+                        speakAiBtn.type = 'button';
+                        speakAiBtn.title = isSpeakingThis ? 'Hentikan suara AI' : 'Dengarkan suara AI';
+                        speakAiBtn.className = `p-1 rounded-full transition-colors cursor-pointer ${
+                            isSpeakingThis
+                                ? 'text-sky-700 bg-sky-100'
+                                : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                        }`;
+                        speakAiBtn.innerHTML = isSpeakingThis
+                            ? `<svg class="w-3 h-3 animate-pulse" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`
+                            : `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>`;
+                        speakAiBtn.addEventListener('click', () => {
+                            toggleBubbleAiVoice(msg);
+                        });
+                        metaRow.appendChild(speakAiBtn);
 
                         const isLiked = msg.feedback === 'like';
                         const isDisliked = msg.feedback === 'dislike';
-                        const isSpeakingThis = speakingAiMsgId === msg.id;
-                        const animVote = msg._justAnimatedVote || null;
+                        const justVoted = msg._justAnimatedVote || null;
                         if (msg._justAnimatedVote) {
                             msg._justAnimatedVote = null;
                         }
@@ -5463,227 +5563,137 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         const likeBtn = document.createElement('button');
                         likeBtn.type = 'button';
                         likeBtn.title = 'Suka respons ini';
-                        likeBtn.setAttribute('aria-label', 'Suka respons ini');
-                        likeBtn.className = `yt-feedback-btn w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                        likeBtn.className = `yt-feedback-btn p-1 rounded-full transition-colors cursor-pointer ${
                             isLiked
-                                ? 'bg-sky-50 text-sky-600 border border-sky-200'
+                                ? 'text-sky-600 bg-sky-50'
                                 : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                        } ${animVote === 'like' ? 'anim-like' : ''}`;
+                        } ${justVoted === 'like' ? 'anim-like' : ''}`;
                         likeBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path>
+                            <svg class="w-3 h-3" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"></path>
                             </svg>
                         `;
                         likeBtn.addEventListener('click', () => registerAiFeedback(msg, 'like'));
+                        metaRow.appendChild(likeBtn);
 
                         const dislikeBtn = document.createElement('button');
                         dislikeBtn.type = 'button';
-                        dislikeBtn.title = 'Kurang suka respons ini';
-                        dislikeBtn.setAttribute('aria-label', 'Kurang suka respons ini');
-                        dislikeBtn.className = `yt-feedback-btn w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                        dislikeBtn.title = 'Tidak suka respons ini';
+                        dislikeBtn.className = `yt-feedback-btn p-1 rounded-full transition-colors cursor-pointer ${
                             isDisliked
-                                ? 'bg-rose-50 text-rose-600 border border-rose-200'
+                                ? 'text-rose-600 bg-rose-50'
                                 : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                        } ${animVote === 'dislike' ? 'anim-dislike' : ''}`;
+                        } ${justVoted === 'dislike' ? 'anim-dislike' : ''}`;
                         dislikeBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="${isDisliked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"></path>
+                            <svg class="w-3 h-3" fill="${isDisliked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10z"></path>
                             </svg>
                         `;
                         dislikeBtn.addEventListener('click', () => registerAiFeedback(msg, 'dislike'));
-
-                        const voiceSpeakBtn = document.createElement('button');
-                        voiceSpeakBtn.type = 'button';
-                        voiceSpeakBtn.title = isSpeakingThis ? 'Hentikan suara' : 'Dengarkan suara AI';
-                        voiceSpeakBtn.setAttribute('aria-label', isSpeakingThis ? 'Hentikan suara' : 'Dengarkan suara AI');
-                        voiceSpeakBtn.className = `w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                            isSpeakingThis
-                                ? 'bg-slate-900 text-white animate-pulse'
-                                : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                        }`;
-                        voiceSpeakBtn.innerHTML = isSpeakingThis
-                            ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                               </svg>`
-                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
-                                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2"></path>
-                                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 19v4m-4 0h8"></path>
-                               </svg>`;
-                        voiceSpeakBtn.addEventListener('click', () => toggleBubbleAiVoice(msg));
-
-                        const copyAiBtn = document.createElement('button');
-                        copyAiBtn.type = 'button';
-                        copyAiBtn.title = 'Salin seluruh respons';
-                        copyAiBtn.setAttribute('aria-label', 'Salin seluruh respons');
-                        copyAiBtn.className = 'w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer';
-                        copyAiBtn.innerHTML = `
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                            </svg>
-                        `;
-                        copyAiBtn.addEventListener('click', async () => {
-                            const ok = await copyTextToClipboard(msg.fullText || msg.text || '');
-                            if (ok) showToast('Respons AI disalin');
-                        });
-
-                        aiActionBar.appendChild(likeBtn);
-                        aiActionBar.appendChild(dislikeBtn);
-                        aiActionBar.appendChild(voiceSpeakBtn);
-                        aiActionBar.appendChild(copyAiBtn);
-                        bubbleColumn.appendChild(aiActionBar);
+                        metaRow.appendChild(dislikeBtn);
                     }
 
-                    if (isUser && msg.text) {
-                        const editActionRow = document.createElement('div');
-                        editActionRow.className = 'flex items-center justify-end mt-1.5 pr-1';
-
-                        const editBtn = document.createElement('button');
-                        editBtn.type = 'button';
-                        editBtn.title = 'Edit pesan ini';
-                        editBtn.setAttribute('aria-label', 'Edit pesan ini');
-                        editBtn.className = `w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                            isBeingEdited
-                                ? 'bg-sky-500 text-white shadow-sm'
-                                : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                        }`;
-                        editBtn.innerHTML = `
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                            </svg>
-                        `;
-
-                        editBtn.addEventListener('click', () => {
-                            if (editingMessageId === msg.id) {
-                                exitEditMode(true);
-                            } else {
-                                enterEditMode(msg.id);
-                            }
-                        });
-
-                        editActionRow.appendChild(editBtn);
-                        bubbleColumn.appendChild(editActionRow);
-                    }
-
-                    wrapper.appendChild(bubbleColumn);
+                    wrapper.appendChild(metaRow);
                     messagesContainer.appendChild(wrapper);
-
-                    if (isUser && textDiv) {
-                        requestAnimationFrame(() => {
-                            const collapsedLimitPx = 100;
-                            if (textDiv.scrollHeight > collapsedLimitPx + 4) {
-                                toggleBtn.classList.remove('hidden');
-                                if (msg.isExpanded) {
-                                    textDiv.style.maxHeight = `${Math.max(textDiv.scrollHeight + 48, 240)}px`;
-                                } else {
-                                    textDiv.style.maxHeight = '6.2rem';
-                                }
-                            } else {
-                                textDiv.classList.remove('message-collapsed');
-                                textDiv.style.maxHeight = 'none';
-                            }
-                        });
-                    }
                 });
 
-                requestAnimationFrame(() => {
-                    syncChatBottomClearance();
-                    updateScrollLockByTextbox();
-                });
+                syncChatBottomClearance();
+                updateScrollLockByTextbox();
             }
 
-            async function triggerAiResponse(session, forceCodeBoard = false) {
+            async function triggerAiResponseForSession(session, codeBoardUsedAtSend = false) {
                 stopAiTypewriter(false);
                 stopBubbleAiVoice();
+                isAiGenerating = true;
+                syncSubmitButtonState();
 
-                const aiMsgId = Date.now() + Math.floor(Math.random() * 1000) + 1;
-                const aiMsgObj = {
+                const aiMsgId = Date.now() + Math.random();
+                const aiMsg = {
                     id: aiMsgId,
                     sender: 'ai',
                     text: '',
                     fullText: '',
                     time: getFormattedTime(),
-                    isExpanded: true,
                     isLoading: true,
                     isTyping: false,
-                    useCodeBoard: Boolean(forceCodeBoard),
-                    feedback: null
+                    feedback: null,
+                    codeBoardEligible: codeBoardUsedAtSend,
+                    codeBoardOpened: false
                 };
-
-                session.messages.push(aiMsgObj);
-                isAiGenerating = true;
-                activeTypingAiId = aiMsgId;
-                syncSubmitButtonState();
-                renderMessages(true);
+                session.messages.push(aiMsg);
+                renderMessages(false);
                 scrollChatToLatestMessage(true);
 
+                let fullReply = '';
                 try {
-                    const replyText = await requestOpenRouterCompletion(session, forceCodeBoard);
-                    if (!isAiGenerating) return;
-
-                    const finalReply = replyText || 'Maaf, tidak ada respons yang diterima dari model.';
-                    aiMsgObj.isLoading = false;
-                    aiMsgObj.isTyping = true;
-                    aiMsgObj.fullText = finalReply;
-                    aiMsgObj.text = '';
-
-                    renderMessages(false);
-
-                    let charIndex = 0;
-                    const stepSize = finalReply.length > 600 ? 6 : (finalReply.length > 240 ? 4 : 2);
-
-                    aiTypewriterTimer = setInterval(() => {
-                        charIndex += stepSize;
-                        if (charIndex >= finalReply.length) {
-                            aiMsgObj.text = finalReply;
-                            aiMsgObj.isTyping = false;
-                            stopAiTypewriter(false);
-                            isAiGenerating = false;
-                            activeAbortController = null;
-                            syncSubmitButtonState();
-                            renderMessages(false);
-                            scrollChatToLatestMessage(true);
-                            return;
-                        }
-
-                        aiMsgObj.text = finalReply.slice(0, charIndex);
-                        const activeBubbleTextEl = messagesContainer.querySelector(`[data-msg-id="${aiMsgId}"] .message-text-content`);
-                        if (activeBubbleTextEl) {
-                            renderRichContentIntoElement(
-                                activeBubbleTextEl,
-                                aiMsgObj.text,
-                                'ai',
-                                {
-                                    useCodeBoard: Boolean(aiMsgObj.useCodeBoard),
-                                    isStreaming: true
-                                }
-                            );
-                        }
-                        if (charIndex % (stepSize * 8) === 0) {
-                            updateScrollLockByTextbox();
-                        }
-                    }, 18);
+                    fullReply = await requestOpenRouterCompletion(session, codeBoardUsedAtSend);
                 } catch (err) {
                     if (err && err.name === 'AbortError') {
+                        isAiGenerating = false;
+                        activeAbortController = null;
+                        syncSubmitButtonState();
                         return;
                     }
-                    aiMsgObj.isLoading = false;
-                    aiMsgObj.isTyping = false;
-                    const errDetail = (err && err.message) ? err.message : 'Terjadi kendala koneksi ke OpenRouter.';
-                    aiMsgObj.text = `⚠️ ${errDetail}`;
-                    aiMsgObj.fullText = aiMsgObj.text;
-
-                    stopAiTypewriter(false);
-                    isAiGenerating = false;
+                    const detailMsg = (err && err.message) ? err.message : 'Gagal terhubung ke OpenRouter.';
+                    fullReply = `Maaf, terjadi kendala saat menghubungi model ${OPENROUTER_PRIMARY_MODEL} melalui OpenRouter.\n\nDetail: ${detailMsg}\n\nPastikan API Key OpenRouter tersimpan di environment variable \`larg_ai_api_key\` (atau proxy \`/api/chat\` aktif di server), lalu coba kirim ulang pesan Anda.`;
+                } finally {
                     activeAbortController = null;
-                    syncSubmitButtonState();
-                    renderMessages(false);
-                    scrollChatToLatestMessage(true);
                 }
+
+                aiMsg.isLoading = false;
+                aiMsg.fullText = fullReply;
+                aiMsg.text = '';
+                aiMsg.isTyping = true;
+                activeTypingAiId = aiMsgId;
+
+                let charIndex = 0;
+                const totalChars = fullReply.length;
+                const stepSize = totalChars > 600 ? 6 : (totalChars > 250 ? 3 : 2);
+                let lastScrollTime = 0;
+
+                renderMessages(false);
+
+                aiTypewriterTimer = setInterval(() => {
+                    charIndex = Math.min(totalChars, charIndex + stepSize);
+                    aiMsg.text = fullReply.slice(0, charIndex);
+
+                    const currentBubbleEl = messagesContainer.lastElementChild;
+                    const textTarget = currentBubbleEl ? currentBubbleEl.querySelector('.message-text-content') : null;
+                    if (textTarget) {
+                        renderRichContentIntoElement(textTarget, aiMsg.text, 'ai', {
+                            msgObj: aiMsg,
+                            useCodeBoard: Boolean(aiMsg.codeBoardEligible),
+                            isStreaming: charIndex < totalChars
+                        });
+                    } else {
+                        renderMessages(false);
+                    }
+
+                    syncChatBottomClearance();
+                    updateScrollLockByTextbox();
+
+                    const nowMs = Date.now();
+                    if (nowMs - lastScrollTime > 120) {
+                        lastScrollTime = nowMs;
+                        scrollChatToLatestMessage(false);
+                    }
+
+                    if (charIndex >= totalChars) {
+                        clearInterval(aiTypewriterTimer);
+                        aiTypewriterTimer = null;
+                        activeTypingAiId = null;
+                        aiMsg.isTyping = false;
+                        isAiGenerating = false;
+                        syncSubmitButtonState();
+                        renderMessages(false);
+                        renderChatHistoryList();
+                        scrollChatToLatestMessage(true);
+                    }
+                }, 18);
             }
 
-            async function handleSendOrSaveMessage(e) {
-                if (e) e.preventDefault();
+            messageForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
 
                 if (isAiGenerating) {
                     haltAiGenerationMidway();
@@ -5691,174 +5701,137 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 }
 
                 stopVoiceDictation();
+                closeAksiSheet();
+
                 const text = messageInput.value.trim();
+                const imageToSend = pendingImageAttachment ? { ...pendingImageAttachment } : null;
+
+                if (!text && !imageToSend) return;
+
+                const session = getActiveSession();
 
                 if (editingMessageId !== null) {
-                    if (!text) return;
-                    const session = getActiveSession();
-                    const targetIndex = session.messages.findIndex((m) => m.id === editingMessageId && m.sender === 'user');
-                    if (targetIndex !== -1) {
-                        const targetMsg = session.messages[targetIndex];
-                        targetMsg.text = text;
-                        targetMsg.time = getFormattedTime();
-                        targetMsg.edited = true;
-                        targetMsg.isExpanded = false;
-
-                        if (targetIndex === 0) {
-                            session.title = text.length > 28 ? text.slice(0, 28) + '...' : text;
+                    const target = session.messages.find((m) => m.id === editingMessageId);
+                    if (target) {
+                        target.text = text;
+                        target.collapsed = true;
+                        target.time = getFormattedTime();
+                        if (session.messages.length > 0 && session.messages[0].id === target.id) {
+                            session.title = deriveSessionTitle(text || (target.image && target.image.name) || 'Foto');
+                            syncHeaderBadge();
                         }
-
-                        session.messages.splice(targetIndex + 1);
                     }
-                    exitEditMode(true);
-                    renderChatHistory();
-                    showToast('Pesan diperbarui • Mengirim ulang ke AI...');
-                    await triggerAiResponse(session, isCodeBoardActive);
+                    cancelEditingMessage(true);
+                    renderMessages(false);
+                    renderChatHistoryList();
+                    showToast('Pesan diperbarui');
                     return;
                 }
-
-                const attachedImage = pendingImageAttachment;
-                if (!text && !attachedImage) return;
 
                 if (getRemainingCredits() <= 0) {
-                    showToast('Credit harian habis (0/30). Gunakan kode redeem di Profil.');
+                    showToast('Credit harian habis (30/30). Cek halaman Credit atau Redeem Kode.');
                     return;
                 }
 
+                ensureDailyCreditReset();
                 accountState.usedToday += 1;
                 syncAccountAndCreditUI();
 
-                const session = getActiveSession();
-                const useCodeBoardForTurn = isCodeBoardActive;
+                const wasFirstMessage = session.messages.length === 0;
+                const codeBoardUsedAtSend = isCodeBoardActive;
 
-                if (session.messages.length === 0) {
-                    if (text) {
-                        session.title = text.length > 28 ? text.slice(0, 28) + '...' : text;
-                    } else if (attachedImage) {
-                        session.title = `Foto • ${attachedImage.name.slice(0, 20)}`;
-                    }
+                if (wasFirstMessage) {
+                    session.title = deriveSessionTitle(text || (imageToSend && imageToSend.name) || 'Foto');
+                    syncHeaderBadge();
                 }
 
                 session.messages.push({
-                    id: Date.now() + Math.floor(Math.random() * 1000),
+                    id: Date.now() + Math.random(),
                     sender: 'user',
                     text: text,
-                    image: attachedImage,
+                    image: imageToSend,
                     time: getFormattedTime(),
-                    isExpanded: false,
-                    edited: false
+                    collapsed: true
                 });
 
                 messageInput.value = '';
                 setPendingImage(null);
+                if (codeBoardUsedAtSend) {
+                    setCodeBoardActive(false);
+                }
                 adjustInputHeight();
+                renderChatHistoryList();
 
-                renderMessages(true);
-                renderChatHistory();
-                scrollChatToLatestMessage(true);
-
-                await triggerAiResponse(session, useCodeBoardForTurn);
-            }
-
-            newChatBtn.addEventListener('click', () => {
-                if (activeSubpage !== null) {
-                    backToChatWorkspace();
+                if (!isDockedBottom) {
+                    animateTransitionToChat();
+                    setTimeout(() => {
+                        triggerAiResponseForSession(session, codeBoardUsedAtSend);
+                    }, 1620);
+                } else {
+                    renderMessages(false);
+                    scrollChatToLatestMessage(true);
+                    await triggerAiResponseForSession(session, codeBoardUsedAtSend);
                 }
-                if (isAiGenerating) {
-                    haltAiGenerationMidway();
-                }
-                stopVoiceDictation();
-                stopBubbleAiVoice();
-                closeAksiSheet();
-                stopAiTypewriter(false);
-                exitEditMode(true);
-                setPendingImage(null);
-                const current = getActiveSession();
-                if (current.messages.length === 0) {
-                    if (!isDesktopMode()) {
-                        closeSidebar();
-                    }
-                    messageInput.focus();
-                    showToast('Sudah berada di obrolan baru');
-                    return;
-                }
-
-                createNewSession(true);
-                renderMessages(false);
-                renderChatHistory();
-                if (!isDesktopMode()) {
-                    closeSidebar();
-                }
-                messageInput.focus();
-                showToast('Obrolan baru dimulai');
             });
 
-            clearHistoryBtn.addEventListener('click', () => {
-                if (isAiGenerating) {
-                    haltAiGenerationMidway();
+            messageInput.addEventListener('input', () => {
+                if (isListening && messageInput.value.trim() === '') {
+                    committedFinalTranscript = '';
+                    lastAppliedText = '';
                 }
-                stopVoiceDictation();
-                stopBubbleAiVoice();
-                closeAksiSheet();
-                stopAiTypewriter(false);
-                exitEditMode(true);
-                setPendingImage(null);
-                chatSessions = [];
-                createNewSession(true);
-                renderMessages(false);
-                renderChatHistory();
-                if (!isDesktopMode()) {
-                    closeSidebar();
-                }
-                messageInput.focus();
-                showToast('Semua riwayat dibersihkan');
+                adjustInputHeight();
             });
-
-            function adjustInputHeight() {
-                messageInput.style.height = 'auto';
-                messageInput.style.height = Math.min(messageInput.scrollHeight, 128) + 'px';
-                requestAnimationFrame(() => updateInputPositionForKeyboard(false));
-            }
-
-            messageInput.addEventListener('input', adjustInputHeight);
 
             messageInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && editingMessageId !== null) {
                     e.preventDefault();
-                    exitEditMode(true);
-                    showToast('Edit pesan dibatalkan');
+                    cancelEditingMessage(true);
                     return;
                 }
-
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
-                    if (!isAiGenerating) {
-                        handleSendOrSaveMessage();
-                    }
+                    messageForm.dispatchEvent(new Event('submit'));
                 }
             });
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    if (!imageLightbox.classList.contains('hidden')) {
+                    if (imageLightbox.classList.contains('is-open')) {
                         closeLightbox();
-                    } else if (isAksiSheetOpen) {
+                        return;
+                    }
+                    if (isAksiSheetOpen) {
                         closeAksiSheet();
-                    } else if (activeSubpage !== null) {
-                        backToChatWorkspace();
-                    } else if (isSidebarOpen) {
+                        return;
+                    }
+                    if (isSidebarOpen && !isDesktopMode()) {
                         closeSidebar();
                     }
                 }
             });
 
-            messageForm.addEventListener('submit', handleSendOrSaveMessage);
+            clearHistoryBtn.addEventListener('click', () => {
+                stopVoiceDictation();
+                stopAiTypewriter(false);
+                stopBubbleAiVoice();
+                cancelEditingMessage(false);
+                setPendingImage(null);
+                chatSessions = [];
+                createNewSession(true);
+                switchToSession(activeSessionId);
+                if (!isDesktopMode()) {
+                    closeSidebar();
+                }
+                showToast('Riwayat pesan dibersihkan');
+            });
 
-            renderChatHistory();
-            if (!isDesktopMode()) {
-                setTimeout(() => {
-                    messageInput.focus();
-                }, 200);
+            const firstSession = createNewSession(true);
+            syncHeaderBadge();
+            renderChatHistoryList();
+            if (firstSession.messages.length > 0) {
+                animateTransitionToChat();
+            } else {
+                updateScrollLockByTextbox();
             }
         });
     </script>
