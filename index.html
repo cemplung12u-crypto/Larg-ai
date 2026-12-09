@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -235,9 +236,24 @@
         #lightbox-full-img { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center center; user-select: none; -webkit-user-drag: none; }
 
         #aksi-tambahan-sheet,
-        #model-selector-sheet { transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+        #model-selector-sheet,
+        #voice-picker-sheet { transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
         #aksi-tambahan-sheet.is-open,
-        #model-selector-sheet.is-open { transform: translateY(0); }
+        #model-selector-sheet.is-open,
+        #voice-picker-sheet.is-open { transform: translateY(0); }
+
+        @keyframes wavePulseBar {
+            0%, 100% { transform: scaleY(0.22); }
+            50% { transform: scaleY(1); }
+        }
+        .voice-wave-bar {
+            transform-origin: center;
+            animation: wavePulseBar 1.1s ease-in-out infinite;
+        }
+        .voice-wave-idle .voice-wave-bar {
+            animation: none;
+            transform: scaleY(0.22);
+        }
 
         .aksi-item-btn.is-outlined { border-color: #0f172a !important; box-shadow: 0 0 0 2px #0f172a; }
         .model-cat-tab-btn.is-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.3); }
@@ -997,54 +1013,14 @@
                         <span id="active-model-btn-label" class="text-xs font-semibold text-slate-800 truncate">nvidia/nemotron-3.5-super-vl:free</span>
                     </span>
                     <span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 shrink-0">
-                        <span id="model-total-pill" class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">34 Model Gratis</span>
+                        <span id="model-total-pill" class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">68 Model Gratis</span>
                         <span class="hidden sm:inline">Ganti</span>
                         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                     </span>
                 </button>
-
-                <form 
-                    id="message-form" 
-                    class="w-full relative flex flex-col justify-between bg-transparent px-4 pt-3 pb-3"
-                >
-                    <div id="image-preview-strip" class="hidden items-center gap-2.5 pb-2.5 border-b border-slate-100 mb-2">
-                        <div class="relative shrink-0">
-                            <img id="image-preview-thumb" src="" alt="Pratinjau foto" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm" />
-                            <button id="remove-preview-btn" type="button" aria-label="Hapus foto" title="Hapus foto" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-slate-900 text-white hover:bg-rose-600 flex items-center justify-center shadow-md transition-colors cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-                            </button>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p id="image-preview-name" class="text-xs font-semibold text-slate-800 truncate">foto.jpg</p>
-                            <p id="image-preview-meta" class="text-[11px] text-slate-400 mt-0.5">Siap dikirim sebagai foto</p>
-                        </div>
-                    </div>
-
-                    <textarea 
-                        id="message-input" 
-                        rows="1"
-                        placeholder="Tanya apa saja" 
-                        class="w-full bg-transparent text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none py-0.5 resize-none max-h-32 overflow-y-auto leading-normal"
-                    ></textarea>
-
-                    <div class="w-full flex items-center justify-between gap-2 mt-2.5">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <button id="plus-btn" type="button" aria-label="Buka Aksi Tambahan" title="Aksi Tambahan" class="w-8 h-8 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-95 flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer focus:outline-none">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
-                            </button>
-                        </div>
-
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button id="mic-btn" type="button" aria-label="Dikte Suara" title="Dikte Suara" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 active:scale-90 flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-300">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19v4m-4 0h8"></path>
-                                </svg>
-                            </button>
-
-                            <button id="submit-btn" type="submit" aria-label="Kirim Pesan" class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 hover:bg-slate-800 active:scale-90 transition-all duration-200 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900">
-                                <svg id="send-icon" class="w-4 h-4 -translate-x-[1px] translate-y-[1px]" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+                            <button id="submit-btn" type="submit" aria-label="Obrolan Suara" class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 hover:bg-slate-800 active:scale-90 transition-all duration-200 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900">
+                                <svg id="voice-call-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <svg id="send-icon" class="w-4 h-4 hidden -translate-x-[1px] translate-y-[1px]" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
                                 <svg id="check-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                                 <svg id="stop-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
                             </button>
@@ -1058,6 +1034,97 @@
             </p>
         </div>
     </div>
+
+    <!-- =========================================================
+         HALAMAN KHUSUS: LIVE VOICE CALL WAVEFORM
+         ========================================================= -->
+    <section 
+        id="voice-call-page" 
+        aria-label="Halaman Obrolan Suara Langsung"
+        class="subpage-view hidden min-h-screen w-full bg-slate-950 text-white flex-col justify-between"
+    >
+        <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
+            <button 
+                id="back-from-voice-call-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Kembali ke Chat</span>
+            </button>
+
+            <div class="text-right">
+                <p id="voice-call-active-name" class="text-sm font-semibold text-white">Rara</p>
+                <p id="voice-call-active-model" class="text-[11px] text-emerald-400 font-mono">s3 pro (free)</p>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center px-6 text-center space-y-8">
+            <div class="space-y-2">
+                <span id="voice-call-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200">
+                    <span id="voice-call-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="voice-call-status-text">Siap mendengarkan</span>
+                </span>
+                <h1 id="voice-call-speaker-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-white pt-2">
+                    Ngobrol dengan Rara
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+                    Suara Anda diubah menjadi teks tersembunyi untuk AI, lalu balasan AI dibacakan langsung dengan suara pilihan Anda.
+                </p>
+            </div>
+
+            <!-- Gelombang Audio Utama -->
+            <div 
+                id="voice-waveform-stage"
+                class="voice-wave-idle w-full max-w-xl h-40 rounded-3xl bg-white/[0.04] border border-white/10 px-6 flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden"
+            >
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-sky-400" style="animation-delay: 0ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-sky-300" style="animation-delay: 90ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-400" style="animation-delay: 180ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-300" style="animation-delay: 270ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-indigo-400" style="animation-delay: 360ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-indigo-300" style="animation-delay: 450ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-sky-400" style="animation-delay: 540ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-400" style="animation-delay: 630ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-300" style="animation-delay: 720ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-indigo-400" style="animation-delay: 810ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-sky-300" style="animation-delay: 900ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-400" style="animation-delay: 990ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-indigo-300" style="animation-delay: 1080ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-sky-400" style="animation-delay: 1170ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-emerald-300" style="animation-delay: 1260ms;"></span>
+                <span class="voice-wave-bar w-1.5 sm:w-2 h-24 rounded-full bg-indigo-400" style="animation-delay: 1350ms;"></span>
+            </div>
+        </div>
+
+        <div class="w-full max-w-xl mx-auto px-4 sm:px-6 pb-9 flex items-center justify-center gap-4">
+            <button 
+                id="voice-switch-character-btn"
+                type="button"
+                class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer"
+            >
+                Ganti Suara
+            </button>
+
+            <button 
+                id="voice-mic-toggle-btn"
+                type="button"
+                class="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer"
+            >
+                Mulai Bicara
+            </button>
+
+            <button 
+                id="voice-end-call-btn"
+                type="button"
+                class="px-4 py-3 rounded-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
+            >
+                Tutup
+            </button>
+        </div>
+    </section>
 
     <!-- Viewer Foto Layar Penuh -->
     <div id="image-lightbox" class="fixed inset-0 bg-black z-[70] overflow-hidden">
@@ -1136,7 +1203,7 @@
 
         <div id="model-tip-banner" class="flex items-start justify-between gap-3 px-3.5 py-2.5 mb-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80 text-xs text-slate-700 shrink-0">
             <p class="leading-relaxed">
-                <span class="font-semibold text-emerald-700">100% Model Gratis:</span> Semua 34 model AI yang tersedia di seluruh kategori adalah model gratis (<code class="text-emerald-800 font-semibold">:free</code>) dan siap langsung digunakan.
+                <span class="font-semibold text-emerald-700">100% Model Gratis:</span> Semua 68 model gratis OpenRouter di seluruh kategori sudah tersedia dan siap langsung digunakan.
             </p>
             <button id="dismiss-model-tip-btn" type="button" aria-label="Tutup Tip" class="text-slate-400 hover:text-slate-700 p-0.5 rounded-md transition-colors cursor-pointer shrink-0">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -1146,19 +1213,19 @@
         <div class="grid grid-cols-4 gap-2 mb-4 shrink-0">
             <button type="button" data-model-cat="text" title="Model Teks & Chat" class="model-cat-tab-btn is-active h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                 <span class="font-serif text-base font-bold tracking-tight">T</span>
-                <span class="text-[11px] font-semibold hidden sm:inline">Teks (12)</span>
+                <span class="text-[11px] font-semibold hidden sm:inline">Teks (24)</span>
             </button>
             <button type="button" data-model-cat="coding" title="AI Coding" class="model-cat-tab-btn h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                <span class="text-[11px] font-semibold hidden sm:inline">Coding (8)</span>
+                <span class="text-[11px] font-semibold hidden sm:inline">Coding (16)</span>
             </button>
             <button type="button" data-model-cat="image" title="AI Vision & Gambar" class="model-cat-tab-btn h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                <span class="text-[11px] font-semibold hidden sm:inline">Vision (7)</span>
+                <span class="text-[11px] font-semibold hidden sm:inline">Vision (14)</span>
             </button>
             <button type="button" data-model-cat="search" title="Model Penalaran & Riset" class="model-cat-tab-btn h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                <span class="text-[11px] font-semibold hidden sm:inline">Riset (7)</span>
+                <span class="text-[11px] font-semibold hidden sm:inline">Riset (14)</span>
             </button>
         </div>
 
@@ -1170,6 +1237,57 @@
         <div id="model-list-container" class="flex-1 overflow-y-auto divide-y divide-slate-100 pr-0.5"></div>
     </div>
 
+    <!-- =========================================================
+         BOTTOM SHEET PILIH SUARA (RARA, BUDI, RASYA)
+         ========================================================= -->
+    <div id="voice-picker-sheet" role="dialog" aria-label="Pilih Suara Obrolan" class="fixed inset-x-0 bottom-0 z-50 w-full max-w-2xl mx-auto bg-white text-slate-900 rounded-t-[28px] border-t border-x border-slate-200 shadow-2xl px-5 pt-3 pb-7">
+        <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-3.5"></div>
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="text-sm font-bold text-slate-900">Pilih Suara Obrolan</h3>
+                <p class="text-xs text-slate-500">Pilih karakter suara sebelum masuk ke halaman gelombang suara</p>
+            </div>
+            <button id="close-voice-picker-btn" type="button" aria-label="Tutup Pilihan Suara" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="space-y-2.5">
+            <button type="button" data-voice-id="rara" class="voice-option-card w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all text-left cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-rose-600 text-white text-sm font-bold flex items-center justify-center shrink-0">R</span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-900">1. Rara</p>
+                        <p class="text-xs text-slate-500 truncate">Suara wanita ramah &amp; ekspresif • Model: <span class="font-mono font-semibold text-slate-700">s3 pro (free)</span></p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">s3 pro (free)</span>
+            </button>
+
+            <button type="button" data-voice-id="budi" class="voice-option-card w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all text-left cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-blue-600 text-white text-sm font-bold flex items-center justify-center shrink-0">B</span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-900">2. Budi</p>
+                        <p class="text-xs text-slate-500 truncate">Suara pria jelas &amp; tegas • Model: <span class="font-mono font-semibold text-slate-700">heygen voice turbo (free)</span></p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">heygen voice turbo (free)</span>
+            </button>
+
+            <button type="button" data-voice-id="rasya" class="voice-option-card w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all text-left cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-violet-600 text-white text-sm font-bold flex items-center justify-center shrink-0">S</span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-900">3. Rasya</p>
+                        <p class="text-xs text-slate-500 truncate">Suara hangat &amp; natural • Model: <span class="font-mono font-semibold text-slate-700">s 2.1 pro (free)</span></p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">s 2.1 pro (free)</span>
+            </button>
+        </div>
+    </div>
+
     <!-- Notifikasi Toast Kustom -->
     <div id="toast-notification" class="fixed top-5 right-5 z-[80] bg-white text-black border border-black/15 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg shadow-slate-900/10 opacity-0 pointer-events-none">
         Riwayat pesan dibersihkan
@@ -1178,63 +1296,41 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // =========================================================
-            // KONFIGURASI BACKEND BAWAAN
-            // =========================================================
-            function resolveOpenRouterApiKey() {
-                const envSources = [
-                    window.ENV && window.ENV.larg_ai_api_key,
-                    window.ENV && window.ENV.LARG_AI_API_KEY,
-                    window.ENV && window.ENV.OPENROUTER_API_KEY,
-                    window.ENV && window.ENV.VITE_OPENROUTER_API_KEY,
-                    window.larg_ai_api_key,
-                    window.OPENROUTER_API_KEY
-                ];
-
-                for (const candidate of envSources) {
-                    if (typeof candidate === 'string' && candidate.trim() && !candidate.startsWith('%') && !candidate.startsWith('{{')) {
-                        return candidate.trim();
-                    }
-                }
-
-                try {
-                    const stored =
-                        localStorage.getItem('larg_ai_api_key') ||
-                        localStorage.getItem('LARG_AI_API_KEY') ||
-                        localStorage.getItem('OPENROUTER_API_KEY');
-                    if (stored && stored.trim()) return stored.trim();
-                } catch (_) {}
-
-                return '';
-            }
-
-            const EDGEONE_CHAT_PROXY_URL = '/api/chat';
-            const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-            const OPENROUTER_PRIMARY_MODEL = 'nvidia/nemotron-3.5-super-vl:free';
-
-            // =========================================================
-            // KATALOG MODEL AI BANYAK & SEMUA GRATIS (34 MODEL)
+            // KATALOG MODEL AI BANYAK & SEMUA GRATIS (68 MODEL)
             // =========================================================
             const MODEL_CATALOG = {
                 text: {
-                    heading: 'Top Free Text & Chat Models (12 Model)',
+                    heading: 'Top Free Text & Chat Models (24 Model)',
                     subtitle: '100% Gratis • Percakapan umum & penulisan',
                     models: [
                         { id: 'nvidia/nemotron-3.5-super-vl:free', name: 'nvidia/nemotron-3.5-super-vl:free', desc: 'Multimodal cepat & seimbang • Bawaan sistem', badge: 'Default • Gratis', iconBg: 'bg-emerald-600 text-white', iconText: 'NV' },
                         { id: 'google/gemini-2.0-flash-exp:free', name: 'google/gemini-2.0-flash-exp:free', desc: 'Konteks panjang & respons ultra cepat dari Google', badge: 'Google • Gratis', iconBg: 'bg-sky-600 text-white', iconText: 'G' },
                         { id: 'google/gemini-2.5-pro-exp-03-25:free', name: 'google/gemini-2.5-pro-exp-03-25:free', desc: 'Model kelas atas Google untuk analisis & tulisan panjang', badge: 'Gemini 2.5 • Gratis', iconBg: 'bg-blue-600 text-white', iconText: '2.5' },
+                        { id: 'google/gemini-2.0-flash-lite-preview-02-05:free', name: 'google/gemini-2.0-flash-lite-preview-02-05:free', desc: 'Varian hemat latensi untuk percakapan kilat', badge: 'Flash Lite • Gratis', iconBg: 'bg-sky-500 text-white', iconText: 'GL' },
+                        { id: 'google/learnlm-1.5-pro-experimental:free', name: 'google/learnlm-1.5-pro-experimental:free', desc: 'Dirancang untuk pembelajaran & penjelasan terarah', badge: 'LearnLM • Gratis', iconBg: 'bg-cyan-600 text-white', iconText: 'LM' },
                         { id: 'meta-llama/llama-3.3-70b-instruct:free', name: 'meta-llama/llama-3.3-70b-instruct:free', desc: 'Model 70B serba guna dengan pemahaman bahasa tinggi', badge: 'Meta • Gratis', iconBg: 'bg-indigo-600 text-white', iconText: 'L3' },
                         { id: 'meta-llama/llama-4-maverick:free', name: 'meta-llama/llama-4-maverick:free', desc: 'Generasi terbaru Llama 4 dengan kecerdasan tinggi', badge: 'Llama 4 • Gratis', iconBg: 'bg-blue-700 text-white', iconText: 'L4' },
                         { id: 'meta-llama/llama-4-scout:free', name: 'meta-llama/llama-4-scout:free', desc: 'Llama 4 Scout super cepat dengan konteks raksasa', badge: 'Scout • Gratis', iconBg: 'bg-indigo-500 text-white', iconText: 'SC' },
+                        { id: 'meta-llama/llama-3.1-8b-instruct:free', name: 'meta-llama/llama-3.1-8b-instruct:free', desc: 'Model ringan 8B untuk respons cepat & stabil', badge: 'Llama 8B • Gratis', iconBg: 'bg-blue-500 text-white', iconText: '8B' },
                         { id: 'mistralai/mistral-small-3.1-24b-instruct:free', name: 'mistralai/mistral-small-3.1-24b-instruct:free', desc: 'Model Eropa ringkas dengan bahasa Indonesia natural', badge: 'Mistral • Gratis', iconBg: 'bg-orange-500 text-white', iconText: 'M' },
                         { id: 'mistralai/mistral-nemo:free', name: 'mistralai/mistral-nemo:free', desc: 'Ringan, responsif, dan akurat untuk tanya jawab harian', badge: 'Nemo • Gratis', iconBg: 'bg-amber-600 text-white', iconText: 'MN' },
+                        { id: 'mistralai/mistral-7b-instruct:free', name: 'mistralai/mistral-7b-instruct:free', desc: 'Klasik cepat untuk ringkasan & draf teks', badge: 'Mistral 7B • Gratis', iconBg: 'bg-orange-600 text-white', iconText: 'M7' },
                         { id: 'qwen/qwen-2.5-72b-instruct:free', name: 'qwen/qwen-2.5-72b-instruct:free', desc: 'Multibahasa kuat & terstruktur dari Alibaba', badge: 'Qwen • Gratis', iconBg: 'bg-purple-600 text-white', iconText: 'Q' },
                         { id: 'qwen/qwen3-235b-a22b:free', name: 'qwen/qwen3-235b-a22b:free', desc: 'Model flagship Qwen3 MoE 235B gratis', badge: 'Qwen3 • Gratis', iconBg: 'bg-violet-700 text-white', iconText: 'Q3' },
+                        { id: 'qwen/qwen3-14b:free', name: 'qwen/qwen3-14b:free', desc: 'Qwen3 14B seimbang antara kecepatan dan ketepatan', badge: 'Qwen3 14B • Gratis', iconBg: 'bg-purple-500 text-white', iconText: 'Q14' },
+                        { id: 'qwen/qwen3-8b:free', name: 'qwen/qwen3-8b:free', desc: 'Qwen3 8B responsif untuk chat harian', badge: 'Qwen3 8B • Gratis', iconBg: 'bg-fuchsia-600 text-white', iconText: 'Q8' },
                         { id: 'google/gemma-3-27b-it:free', name: 'google/gemma-3-27b-it:free', desc: 'Model terbuka ringan & kreatif untuk menulis', badge: 'Gemma 3 • Gratis', iconBg: 'bg-teal-600 text-white', iconText: 'Gm' },
-                        { id: 'nousresearch/hermes-3-llama-3.1-405b:free', name: 'nousresearch/hermes-3-llama-3.1-405b:free', desc: 'Model raksasa 405B dengan instruksi fleksibel', badge: '405B • Gratis', iconBg: 'bg-slate-900 text-white', iconText: 'H3' }
+                        { id: 'google/gemma-3-4b-it:free', name: 'google/gemma-3-4b-it:free', desc: 'Gemma 3 4B super ringkas untuk tugas cepat', badge: 'Gemma 4B • Gratis', iconBg: 'bg-teal-500 text-white', iconText: 'G4' },
+                        { id: 'nousresearch/hermes-3-llama-3.1-405b:free', name: 'nousresearch/hermes-3-llama-3.1-405b:free', desc: 'Model raksasa 405B dengan instruksi fleksibel', badge: '405B • Gratis', iconBg: 'bg-slate-900 text-white', iconText: 'H3' },
+                        { id: 'openrouter/auto:free', name: 'openrouter/auto:free', desc: 'Pemilihan otomatis model gratis terbaik yang tersedia', badge: 'Auto • Gratis', iconBg: 'bg-zinc-800 text-white', iconText: 'AU' },
+                        { id: 'moonshotai/kimi-vl-a3b-thinking:free', name: 'moonshotai/kimi-vl-a3b-thinking:free', desc: 'Model Moonshot dengan kemampuan berpikir terarah', badge: 'Kimi • Gratis', iconBg: 'bg-rose-600 text-white', iconText: 'KM' },
+                        { id: 'arcee-ai/spotlight:free', name: 'arcee-ai/spotlight:free', desc: 'Model Arcee untuk analisis konteks & ringkasan', badge: 'Spotlight • Gratis', iconBg: 'bg-amber-700 text-white', iconText: 'SP' },
+                        { id: 'cognitivecomputations/dolphin3.0-r1-mistral-24b:free', name: 'cognitivecomputations/dolphin3.0-r1-mistral-24b:free', desc: 'Dolphin 3.0 berbasis Mistral 24B yang responsif', badge: 'Dolphin • Gratis', iconBg: 'bg-cyan-700 text-white', iconText: 'DL' },
+                        { id: 'undi95/remm-slerp-l2-13b:free', name: 'undi95/remm-slerp-l2-13b:free', desc: 'Model kreatif 13B untuk cerita & eksplorasi ide', badge: 'Remm 13B • Gratis', iconBg: 'bg-pink-700 text-white', iconText: 'RM' }
                     ]
                 },
                 coding: {
-                    heading: 'Top Free Coding & Engineering Models (8 Model)',
+                    heading: 'Top Free Coding & Engineering Models (16 Model)',
                     subtitle: '100% Gratis • Spesialis pemrograman & Code Board',
                     models: [
                         { id: 'qwen/qwen-2.5-coder-32b-instruct:free', name: 'qwen/qwen-2.5-coder-32b-instruct:free', desc: 'Spesialis kode 32B terbaik di kelas gratis', badge: 'Coder • Gratis', iconBg: 'bg-violet-600 text-white', iconText: 'QC' },
@@ -1244,33 +1340,55 @@
                         { id: 'meta-llama/llama-3.1-405b-instruct:free', name: 'meta-llama/llama-3.1-405b-instruct:free', desc: 'Model raksasa 405B untuk sistem & algoritma kompleks', badge: '405B • Gratis', iconBg: 'bg-indigo-700 text-white', iconText: '405' },
                         { id: 'qwen/qwen3-32b:free', name: 'qwen/qwen3-32b:free', desc: 'Generasi baru Qwen3 32B dengan sintaks bersih', badge: 'Qwen3 • Gratis', iconBg: 'bg-purple-700 text-white', iconText: 'Q3' },
                         { id: 'nvidia/llama-3.1-nemotron-70b-instruct:free', name: 'nvidia/llama-3.1-nemotron-70b-instruct:free', desc: 'Ditingkatkan NVIDIA untuk akurasi kode & instruksi', badge: 'Nemotron • Gratis', iconBg: 'bg-emerald-700 text-white', iconText: 'NV' },
-                        { id: 'google/gemma-3-12b-it:free', name: 'google/gemma-3-12b-it:free', desc: 'Cepat untuk prototipe komponen HTML/CSS/JS', badge: 'Gemma 12B • Gratis', iconBg: 'bg-teal-700 text-white', iconText: 'G12' }
+                        { id: 'google/gemma-3-12b-it:free', name: 'google/gemma-3-12b-it:free', desc: 'Cepat untuk prototipe komponen HTML/CSS/JS', badge: 'Gemma 12B • Gratis', iconBg: 'bg-teal-700 text-white', iconText: 'G12' },
+                        { id: 'qwen/qwen-2.5-72b-instruct:free', name: 'qwen/qwen-2.5-72b-instruct:free', desc: 'Kuat untuk multi-bahasa pemrograman & skrip', badge: 'Qwen 72B • Gratis', iconBg: 'bg-purple-600 text-white', iconText: 'Q72' },
+                        { id: 'deepseek/deepseek-r1:free', name: 'deepseek/deepseek-r1:free', desc: 'Analisis bug & algoritma mendalam langkah demi langkah', badge: 'R1 Code • Gratis', iconBg: 'bg-slate-900 text-white', iconText: 'R1' },
+                        { id: 'deepseek/deepseek-r1-distill-qwen-32b:free', name: 'deepseek/deepseek-r1-distill-qwen-32b:free', desc: 'Penalaran kode efisien berbasis Qwen 32B', badge: 'R1-32B • Gratis', iconBg: 'bg-sky-700 text-white', iconText: 'D32' },
+                        { id: 'deepseek/deepseek-r1-distill-llama-70b:free', name: 'deepseek/deepseek-r1-distill-llama-70b:free', desc: 'Pemecahan masalah teknis berbasis Llama 70B', badge: 'R1-70B • Gratis', iconBg: 'bg-cyan-700 text-white', iconText: 'D70' },
+                        { id: 'meta-llama/llama-3.3-70b-instruct:free', name: 'meta-llama/llama-3.3-70b-instruct:free', desc: 'Penulisan kode terstruktur & dokumentasi teknis', badge: 'Llama 70B • Gratis', iconBg: 'bg-indigo-600 text-white', iconText: 'L3' },
+                        { id: 'google/gemini-2.0-flash-exp:free', name: 'google/gemini-2.0-flash-exp:free', desc: 'Prototipe antarmuka web & kode cepat', badge: 'Gemini • Gratis', iconBg: 'bg-sky-600 text-white', iconText: 'G' },
+                        { id: 'mistralai/mistral-small-3.1-24b-instruct:free', name: 'mistralai/mistral-small-3.1-24b-instruct:free', desc: 'Clean code & API helper yang ringkas', badge: 'Mistral • Gratis', iconBg: 'bg-orange-500 text-white', iconText: 'M' },
+                        { id: 'qwen/qwq-32b:free', name: 'qwen/qwq-32b:free', desc: 'Optimasi struktur data & logika pemrograman', badge: 'QwQ • Gratis', iconBg: 'bg-violet-700 text-white', iconText: 'QwQ' }
                     ]
                 },
                 image: {
-                    heading: 'Top Free Vision & Multimodal Models (7 Model)',
+                    heading: 'Top Free Vision & Multimodal Models (14 Model)',
                     subtitle: '100% Gratis • Mampu membaca foto & tangkapan layar',
                     models: [
                         { id: 'nvidia/nemotron-3.5-super-vl:free', name: 'nvidia/nemotron-3.5-super-vl:free', desc: 'Vision-Language presisi tinggi untuk analisis foto', badge: 'Vision • Gratis', iconBg: 'bg-emerald-600 text-white', iconText: 'NV' },
                         { id: 'google/gemini-2.0-flash-exp:free', name: 'google/gemini-2.0-flash-exp:free', desc: 'Membaca dokumen, grafik & foto secara instan', badge: 'Vision • Gratis', iconBg: 'bg-sky-600 text-white', iconText: 'GV' },
+                        { id: 'google/gemini-2.5-pro-exp-03-25:free', name: 'google/gemini-2.5-pro-exp-03-25:free', desc: 'Analisis gambar & visual detail tingkat lanjut', badge: 'Gemini 2.5 • Gratis', iconBg: 'bg-blue-600 text-white', iconText: '2.5' },
                         { id: 'qwen/qwen2.5-vl-72b-instruct:free', name: 'qwen/qwen2.5-vl-72b-instruct:free', desc: 'OCR teks gambar & pemahaman visual 72B', badge: 'VL-72B • Gratis', iconBg: 'bg-fuchsia-600 text-white', iconText: 'QV' },
                         { id: 'qwen/qwen2.5-vl-32b-instruct:free', name: 'qwen/qwen2.5-vl-32b-instruct:free', desc: 'Analisis visual cepat dan tajam untuk tangkapan layar', badge: 'VL-32B • Gratis', iconBg: 'bg-pink-600 text-white', iconText: 'Q32' },
                         { id: 'meta-llama/llama-3.2-11b-vision-instruct:free', name: 'meta-llama/llama-3.2-11b-vision-instruct:free', desc: 'Model vision ringan & responsif dari Meta', badge: 'Llama VL • Gratis', iconBg: 'bg-blue-700 text-white', iconText: 'LV' },
                         { id: 'meta-llama/llama-3.2-90b-vision-instruct:free', name: 'meta-llama/llama-3.2-90b-vision-instruct:free', desc: 'Model vision besar 90B untuk detail gambar kompleks', badge: 'VL-90B • Gratis', iconBg: 'bg-indigo-700 text-white', iconText: 'L90' },
-                        { id: 'mistralai/pixtral-12b:free', name: 'mistralai/pixtral-12b:free', desc: 'Model multimodal Pixtral untuk diagram & ilustrasi', badge: 'Pixtral • Gratis', iconBg: 'bg-orange-600 text-white', iconText: 'PX' }
+                        { id: 'mistralai/pixtral-12b:free', name: 'mistralai/pixtral-12b:free', desc: 'Model multimodal Pixtral untuk diagram & ilustrasi', badge: 'Pixtral • Gratis', iconBg: 'bg-orange-600 text-white', iconText: 'PX' },
+                        { id: 'moonshotai/kimi-vl-a3b-thinking:free', name: 'moonshotai/kimi-vl-a3b-thinking:free', desc: 'Pemahaman visual dengan penalaran bertahap', badge: 'Kimi VL • Gratis', iconBg: 'bg-rose-600 text-white', iconText: 'KV' },
+                        { id: 'meta-llama/llama-4-maverick:free', name: 'meta-llama/llama-4-maverick:free', desc: 'Multimodal generasi Llama 4 untuk gambar & teks', badge: 'Llama 4 • Gratis', iconBg: 'bg-blue-700 text-white', iconText: 'L4' },
+                        { id: 'meta-llama/llama-4-scout:free', name: 'meta-llama/llama-4-scout:free', desc: 'Pemrosesan visual cepat dengan konteks besar', badge: 'Scout VL • Gratis', iconBg: 'bg-indigo-500 text-white', iconText: 'SC' },
+                        { id: 'google/gemma-3-27b-it:free', name: 'google/gemma-3-27b-it:free', desc: 'Input gambar & teks terpadu dari Gemma 3 27B', badge: 'Gemma 27B • Gratis', iconBg: 'bg-teal-600 text-white', iconText: 'Gm' },
+                        { id: 'google/gemma-3-12b-it:free', name: 'google/gemma-3-12b-it:free', desc: 'Analisis gambar ringan untuk tugas harian', badge: 'Gemma 12B • Gratis', iconBg: 'bg-teal-700 text-white', iconText: 'G12' },
+                        { id: 'mistralai/mistral-small-3.1-24b-instruct:free', name: 'mistralai/mistral-small-3.1-24b-instruct:free', desc: 'Dukungan multimodal ringkas & akurat', badge: 'Mistral VL • Gratis', iconBg: 'bg-orange-500 text-white', iconText: 'MV' }
                     ]
                 },
                 search: {
-                    heading: 'Top Free Reasoning & Research Models (7 Model)',
+                    heading: 'Top Free Reasoning & Research Models (14 Model)',
                     subtitle: '100% Gratis • Penalaran mendalam & analisis logika',
                     models: [
                         { id: 'deepseek/deepseek-r1:free', name: 'deepseek/deepseek-r1:free', desc: 'Chain-of-thought mendalam untuk analisis kompleks', badge: 'DeepSeek R1 • Gratis', iconBg: 'bg-slate-900 text-white', iconText: 'R1' },
                         { id: 'deepseek/deepseek-r1-zero:free', name: 'deepseek/deepseek-r1-zero:free', desc: 'Penalaran murni RL untuk matematika & logika', badge: 'R1-Zero • Gratis', iconBg: 'bg-zinc-800 text-white', iconText: 'R0' },
                         { id: 'deepseek/deepseek-r1-distill-llama-70b:free', name: 'deepseek/deepseek-r1-distill-llama-70b:free', desc: 'Penalaran cepat berbasis arsitektur Llama 70B', badge: 'R1-70B • Gratis', iconBg: 'bg-cyan-700 text-white', iconText: 'D70' },
                         { id: 'deepseek/deepseek-r1-distill-qwen-32b:free', name: 'deepseek/deepseek-r1-distill-qwen-32b:free', desc: 'Penalaran ringkas & presisi berbasis Qwen 32B', badge: 'R1-32B • Gratis', iconBg: 'bg-sky-700 text-white', iconText: 'D32' },
+                        { id: 'deepseek/deepseek-r1-distill-qwen-14b:free', name: 'deepseek/deepseek-r1-distill-qwen-14b:free', desc: 'Distilasi R1 14B untuk analisis cepat', badge: 'R1-14B • Gratis', iconBg: 'bg-blue-700 text-white', iconText: 'D14' },
                         { id: 'qwen/qwq-32b:free', name: 'qwen/qwq-32b:free', desc: 'Model pemikir (reasoning) khusus logika & sains', badge: 'QwQ • Gratis', iconBg: 'bg-violet-700 text-white', iconText: 'QwQ' },
                         { id: 'google/gemini-2.5-pro-exp-03-25:free', name: 'google/gemini-2.5-pro-exp-03-25:free', desc: 'Model penalaran & riset tingkat tinggi dari Google', badge: 'Gemini 2.5 • Gratis', iconBg: 'bg-blue-600 text-white', iconText: '2.5' },
-                        { id: 'microsoft/mai-ds-r1:free', name: 'microsoft/mai-ds-r1:free', desc: 'Varian penalaran R1 yang dioptimalkan oleh Microsoft', badge: 'MAI-R1 • Gratis', iconBg: 'bg-teal-700 text-white', iconText: 'MS' }
+                        { id: 'microsoft/mai-ds-r1:free', name: 'microsoft/mai-ds-r1:free', desc: 'Varian penalaran R1 yang dioptimalkan oleh Microsoft', badge: 'MAI-R1 • Gratis', iconBg: 'bg-teal-700 text-white', iconText: 'MS' },
+                        { id: 'moonshotai/kimi-vl-a3b-thinking:free', name: 'moonshotai/kimi-vl-a3b-thinking:free', desc: 'Langkah berpikir terstruktur untuk riset & studi', badge: 'Kimi Think • Gratis', iconBg: 'bg-rose-600 text-white', iconText: 'KT' },
+                        { id: 'qwen/qwen3-235b-a22b:free', name: 'qwen/qwen3-235b-a22b:free', desc: 'Kapasitas penalaran besar dengan efisiensi MoE', badge: 'Qwen3 MoE • Gratis', iconBg: 'bg-purple-700 text-white', iconText: 'Q3' },
+                        { id: 'cognitivecomputations/dolphin3.0-r1-mistral-24b:free', name: 'cognitivecomputations/dolphin3.0-r1-mistral-24b:free', desc: 'Riset & penalaran berbasis Mistral 24B', badge: 'Dolphin R1 • Gratis', iconBg: 'bg-cyan-600 text-white', iconText: 'DR' },
+                        { id: 'meta-llama/llama-3.1-405b-instruct:free', name: 'meta-llama/llama-3.1-405b-instruct:free', desc: 'Analisis komparatif & riset mendalam 405B', badge: '405B • Gratis', iconBg: 'bg-indigo-700 text-white', iconText: '405' },
+                        { id: 'meta-llama/llama-3.3-70b-instruct:free', name: 'meta-llama/llama-3.3-70b-instruct:free', desc: 'Sintesis informasi & analisis argumen 70B', badge: 'Llama 70B • Gratis', iconBg: 'bg-indigo-600 text-white', iconText: 'L3' },
+                        { id: 'openrouter/auto:free', name: 'openrouter/auto:free', desc: 'Rute otomatis ke model gratis yang responsif', badge: 'Auto • Gratis', iconBg: 'bg-zinc-800 text-white', iconText: 'AU' }
                     ]
                 }
             };
@@ -1457,6 +1575,7 @@
             const messageInput = document.getElementById('message-input');
             const submitBtn = document.getElementById('submit-btn');
             const sendIcon = document.getElementById('send-icon');
+            const voiceCallIcon = document.getElementById('voice-call-icon');
             const checkIcon = document.getElementById('check-icon');
             const stopIcon = document.getElementById('stop-icon');
             const editIndicatorPill = document.getElementById('edit-indicator-pill');
@@ -1615,7 +1734,7 @@
             }
 
             function refreshBackdropState() {
-                const anyOpen = isAksiSheetOpen || isModelSheetOpen;
+                const anyOpen = isAksiSheetOpen || isModelSheetOpen || isVoicePickerOpen;
                 if (anyOpen) {
                     aksiBackdrop.classList.remove('opacity-0', 'pointer-events-none');
                     aksiBackdrop.classList.add('opacity-100');
@@ -1775,7 +1894,9 @@
             loadFeedbackMemory();
 
             function syncSubmitButtonState() {
+                const hasTypedOrAttached = Boolean((messageInput.value || '').trim() || pendingImageAttachment);
                 if (isAiGenerating) {
+                    voiceCallIcon.classList.add('hidden');
                     sendIcon.classList.add('hidden');
                     checkIcon.classList.add('hidden');
                     stopIcon.classList.remove('hidden');
@@ -1784,6 +1905,7 @@
                     submitBtn.classList.remove('bg-sky-600', 'hover:bg-sky-500');
                     submitBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
                 } else if (editingMessageId !== null) {
+                    voiceCallIcon.classList.add('hidden');
                     stopIcon.classList.add('hidden');
                     sendIcon.classList.add('hidden');
                     checkIcon.classList.remove('hidden');
@@ -1791,12 +1913,22 @@
                     submitBtn.title = 'Simpan perubahan pesan';
                     submitBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
                     submitBtn.classList.add('bg-sky-600', 'hover:bg-sky-500');
-                } else {
+                } else if (hasTypedOrAttached) {
+                    voiceCallIcon.classList.add('hidden');
                     stopIcon.classList.add('hidden');
                     checkIcon.classList.add('hidden');
                     sendIcon.classList.remove('hidden');
                     submitBtn.setAttribute('aria-label', 'Kirim Pesan');
                     submitBtn.title = 'Kirim Pesan';
+                    submitBtn.classList.remove('bg-sky-600', 'hover:bg-sky-500');
+                    submitBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+                } else {
+                    sendIcon.classList.add('hidden');
+                    stopIcon.classList.add('hidden');
+                    checkIcon.classList.add('hidden');
+                    voiceCallIcon.classList.remove('hidden');
+                    submitBtn.setAttribute('aria-label', 'Obrolan Suara');
+                    submitBtn.title = 'Mulai obrolan suara (Pilih Rara, Budi, atau Rasya)';
                     submitBtn.classList.remove('bg-sky-600', 'hover:bg-sky-500');
                     submitBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
                 }
@@ -2605,17 +2737,13 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         'Sertakan satu blok kode ```html lengkap, mandiri (single-file HTML + CSS/Tailwind + JS), responsif, estetis, dan langsung berjalan di sandbox. ' +
                         'Jika aplikasi membutuhkan fitur AI/chat, panggil fungsi bawaan `await window.callLargAiApi(prompt, history)` yang sudah tersedia di lingkungan preview. ' +
                         'Berikan pengantar singkat 1-2 kalimat saja.'
-                    );
-                }
-                return parts.join(' ');
-            }
-
-            const allSubpages = [codeboardPage, personalityPage, creditPage, announcementsPage, profilePage];
+            const allSubpages = [codeboardPage, personalityPage, creditPage, announcementsPage, profilePage, document.getElementById('voice-call-page')].filter(Boolean);
 
             function showSubpage(pageName) {
                 closeSidebar();
                 closeAksiSheet();
                 closeModelSheet();
+                closeVoicePickerSheet();
                 stopVoiceDictation();
                 document.body.classList.remove('chat-scroll-locked');
                 activeSubpage = pageName;
@@ -2627,6 +2755,10 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 if (pageName === 'codeboard') {
                     codeboardPage.classList.remove('hidden');
                     codeboardPage.classList.add('flex', 'is-visible');
+                } else if (pageName === 'voice-call') {
+                    const voiceCallPage = document.getElementById('voice-call-page');
+                    voiceCallPage.classList.remove('hidden');
+                    voiceCallPage.classList.add('flex', 'is-visible');
                 } else if (pageName === 'persona') {
                     draftPersona = { ...activePersona };
                     syncPersonaUI(draftPersona);
@@ -2649,6 +2781,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             function backToChatWorkspace() {
+                stopLiveVoiceCallSession();
                 activeSubpage = null;
                 allSubpages.forEach((el) => { el.classList.add('hidden'); el.classList.remove('flex', 'is-visible'); });
                 mainHeader.classList.remove('hidden');
@@ -3020,6 +3153,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             aksiBackdrop.addEventListener('click', () => {
                 if (isAksiSheetOpen) closeAksiSheet();
                 if (isModelSheetOpen) closeModelSheet();
+                if (isVoicePickerOpen) closeVoicePickerSheet();
             });
 
             function setPendingImageAttachment(file, sourceLabel) {
@@ -3070,608 +3204,306 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             fileFotoInput.addEventListener('change', (e) => { const file = e.target.files && e.target.files[0]; if (file) setPendingImageAttachment(file, 'Foto'); e.target.value = ''; });
 
             // =========================================================
-            // LIGHTBOX FOTO LAYAR PENUH
+            // OBROLAN SUARA LANGSUNG (PILIH RARA, BUDI, RASYA + WAVEFORM)
             // =========================================================
-            let lbScale = 1, lbPanX = 0, lbPanY = 0, lbIsDragging = false, lbDragStartX = 0, lbDragStartY = 0, lbPinchStartDist = 0, lbPinchStartScale = 1, lbLastTapTime = 0, lbDownX = 0, lbDownY = 0, lbMoved = false, currentLightboxFileName = 'foto-larg-ai.png';
-
-            function applyLightboxTransform(animate = false) {
-                lightboxFullImg.style.transition = animate ? 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-                lightboxFullImg.style.transform = `translate3d(${lbPanX}px, ${lbPanY}px, 0) scale(${lbScale})`;
-                lightboxFullImg.style.cursor = lbScale > 1 ? (lbIsDragging ? 'grabbing' : 'grab') : 'zoom-in';
-            }
-
-            function resetLightboxZoom(animate = true) { lbScale = 1; lbPanX = 0; lbPanY = 0; lbIsDragging = false; applyLightboxTransform(animate); }
-
-            function toggleZoomAtPoint(clientX, clientY) {
-                if (lbScale > 1.05) { resetLightboxZoom(true); return; }
-                const targetScale = 2.5;
-                const centerX = window.innerWidth / 2;
-                const centerY = window.innerHeight / 2;
-                lbPanX = (centerX - clientX) * (targetScale - 1);
-                lbPanY = (centerY - clientY) * (targetScale - 1);
-                lbScale = targetScale;
-                applyLightboxTransform(true);
-            }
-
-            function openImageLightbox(src, fileName = 'foto-larg-ai.png') {
-                if (!src) return;
-                currentLightboxFileName = fileName;
-                lightboxFullImg.src = src;
-                resetLightboxZoom(false);
-                imageLightbox.classList.add('is-open');
-            }
-
-            function closeImageLightbox() { imageLightbox.classList.remove('is-open'); setTimeout(() => { if (!imageLightbox.classList.contains('is-open')) lightboxFullImg.src = ''; }, 320); }
-
-            closeLightboxBtn.addEventListener('click', closeImageLightbox);
-            downloadLightboxBtn.addEventListener('click', () => {
-                if (!lightboxFullImg.src) return;
-                const link = document.createElement('a');
-                link.href = lightboxFullImg.src;
-                link.download = currentLightboxFileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast('Mengunduh foto');
-            });
-
-            lightboxStage.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                const delta = e.deltaY < 0 ? 0.3 : -0.3;
-                const nextScale = Math.min(5, Math.max(1, lbScale + delta));
-                if (nextScale === 1) { resetLightboxZoom(true); return; }
-                const ratio = nextScale / lbScale;
-                const centerX = window.innerWidth / 2;
-                const centerY = window.innerHeight / 2;
-                lbPanX = (lbPanX - (e.clientX - centerX)) * ratio + (e.clientX - centerX);
-                lbPanY = (lbPanY - (e.clientY - centerY)) * ratio + (e.clientY - centerY);
-                lbScale = nextScale;
-                applyLightboxTransform(false);
-            }, { passive: false });
-
-            lightboxStage.addEventListener('mousedown', (e) => {
-                if (e.button !== 0) return;
-                e.preventDefault();
-                lbDownX = e.clientX; lbDownY = e.clientY; lbMoved = false;
-                if (lbScale > 1) { lbIsDragging = true; lbDragStartX = e.clientX - lbPanX; lbDragStartY = e.clientY - lbPanY; applyLightboxTransform(false); }
-            });
-            window.addEventListener('mousemove', (e) => {
-                if (!imageLightbox.classList.contains('is-open')) return;
-                if (Math.hypot(e.clientX - lbDownX, e.clientY - lbDownY) > 6) lbMoved = true;
-                if (!lbIsDragging) return;
-                lbPanX = e.clientX - lbDragStartX; lbPanY = e.clientY - lbDragStartY; applyLightboxTransform(false);
-            });
-            window.addEventListener('mouseup', (e) => {
-                if (!imageLightbox.classList.contains('is-open')) return;
-                const wasDragging = lbIsDragging; lbIsDragging = false;
-                if (wasDragging) applyLightboxTransform(false);
-                if (!lbMoved && e.target === lightboxFullImg) toggleZoomAtPoint(e.clientX, e.clientY);
-            });
-            lightboxStage.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 2) {
-                    lbIsDragging = false;
-                    lbPinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                    lbPinchStartScale = lbScale;
-                } else if (e.touches.length === 1) {
-                    const t = e.touches[0]; lbDownX = t.clientX; lbDownY = t.clientY; lbMoved = false;
-                    if (lbScale > 1) { lbIsDragging = true; lbDragStartX = t.clientX - lbPanX; lbDragStartY = t.clientY - lbPanY; }
+            const VOICE_CHARACTERS = {
+                rara: {
+                    id: 'rara',
+                    name: 'Rara',
+                    voiceModelLabel: 's3 pro (free)',
+                    pitch: 1.24,
+                    rate: 1.04
+                },
+                budi: {
+                    id: 'budi',
+                    name: 'Budi',
+                    voiceModelLabel: 'heygen voice turbo (free)',
+                    pitch: 0.86,
+                    rate: 1.02
+                },
+                rasya: {
+                    id: 'rasya',
+                    name: 'Rasya',
+                    voiceModelLabel: 's 2.1 pro (free)',
+                    pitch: 1.08,
+                    rate: 1.0
                 }
-            }, { passive: true });
-            lightboxStage.addEventListener('touchmove', (e) => {
-                if (e.touches.length === 2) {
-                    e.preventDefault();
-                    const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                    if (lbPinchStartDist > 0) {
-                        lbScale = Math.min(5, Math.max(1, lbPinchStartScale * (dist / lbPinchStartDist)));
-                        if (lbScale === 1) { lbPanX = 0; lbPanY = 0; }
-                        applyLightboxTransform(false);
-                    }
-                } else if (e.touches.length === 1) {
-                    const t = e.touches[0];
-                    if (Math.hypot(t.clientX - lbDownX, t.clientY - lbDownY) > 8) lbMoved = true;
-                    if (lbIsDragging && lbScale > 1) { e.preventDefault(); lbPanX = t.clientX - lbDragStartX; lbPanY = t.clientY - lbDragStartY; applyLightboxTransform(false); }
-                }
-            }, { passive: false });
-            lightboxStage.addEventListener('touchend', (e) => {
-                if (e.touches.length < 2) lbPinchStartDist = 0;
-                if (e.touches.length === 0) {
-                    lbIsDragging = false;
-                    if (!lbMoved && e.changedTouches.length === 1) {
-                        const now = Date.now(); const t = e.changedTouches[0];
-                        if (now - lbLastTapTime < 280) { toggleZoomAtPoint(t.clientX, t.clientY); lbLastTapTime = 0; }
-                        else lbLastTapTime = now;
-                    }
-                }
-            });
+            };
 
-            // =========================================================
-            // DIKTE SUARA (SPEECH TO TEXT)
-            // =========================================================
-            const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-            let recognition = null, isListeningVoice = false, voiceBaseText = '';
+            const voicePickerSheet = document.getElementById('voice-picker-sheet');
+            const closeVoicePickerBtn = document.getElementById('close-voice-picker-btn');
+            const voiceOptionCards = document.querySelectorAll('.voice-option-card');
+            const backFromVoiceCallBtn = document.getElementById('back-from-voice-call-btn');
+            const voiceCallActiveName = document.getElementById('voice-call-active-name');
+            const voiceCallActiveModel = document.getElementById('voice-call-active-model');
+            const voiceCallSpeakerHeading = document.getElementById('voice-call-speaker-heading');
+            const voiceCallStatusDot = document.getElementById('voice-call-status-dot');
+            const voiceCallStatusText = document.getElementById('voice-call-status-text');
+            const voiceWaveformStage = document.getElementById('voice-waveform-stage');
+            const voiceSwitchCharacterBtn = document.getElementById('voice-switch-character-btn');
+            const voiceMicToggleBtn = document.getElementById('voice-mic-toggle-btn');
+            const voiceEndCallBtn = document.getElementById('voice-end-call-btn');
 
-            function setMicVisualState(active) {
-                isListeningVoice = active;
-                if (active) {
-                    micBtn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
-                    micBtn.classList.add('bg-rose-500', 'text-white', 'animate-pulse', 'ring-2', 'ring-rose-200');
-                    micBtn.title = 'Sedang mendengarkan... (Klik untuk berhenti)';
+            let isVoicePickerOpen = false;
+            let selectedVoiceCharacter = VOICE_CHARACTERS.rara;
+            let liveCallRecognition = null;
+            let isLiveCallListening = false;
+            let isLiveCallSpeaking = false;
+            let isLiveCallActive = false;
+
+            function setWaveformMode(mode) {
+                if (!voiceWaveformStage) return;
+                if (mode === 'listening' || mode === 'speaking') {
+                    voiceWaveformStage.classList.remove('voice-wave-idle');
                 } else {
-                    micBtn.classList.remove('bg-rose-500', 'text-white', 'animate-pulse', 'ring-2', 'ring-rose-200');
-                    micBtn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
-                    micBtn.title = 'Dikte Suara';
+                    voiceWaveformStage.classList.add('voice-wave-idle');
                 }
-            }
-
-            function stopVoiceDictation() {
-                if (recognition && isListeningVoice) { try { recognition.stop(); } catch (_) {} }
-                setMicVisualState(false);
-            }
-
-            if (SpeechRecognitionAPI) {
-                recognition = new SpeechRecognitionAPI();
-                recognition.lang = 'id-ID';
-                recognition.interimResults = true;
-                recognition.continuous = false;
-
-                recognition.onstart = () => {
-                    voiceBaseText = messageInput.value;
-                    if (voiceBaseText && !voiceBaseText.endsWith(' ')) voiceBaseText += ' ';
-                    setMicVisualState(true);
-                    showToast('Mendengarkan suara...');
-                };
-                recognition.onresult = (event) => {
-                    let transcript = '';
-                    for (let i = event.resultIndex; i < event.results.length; i++) transcript += event.results[i][0].transcript;
-                    messageInput.value = voiceBaseText + transcript;
-                    autoResizeInput();
-                };
-                recognition.onerror = (event) => { setMicVisualState(false); if (event.error !== 'aborted') showToast('Suara tidak terdeteksi'); };
-                recognition.onend = () => setMicVisualState(false);
-            }
-
-            micBtn.addEventListener('click', () => {
-                if (!recognition) { showToast('Browser tidak mendukung dikte suara'); return; }
-                if (isListeningVoice) stopVoiceDictation();
-                else { try { recognition.start(); } catch (_) { setMicVisualState(false); } }
-            });
-
-            // =========================================================
-            // KELOLA MODE EDIT PESAN
-            // =========================================================
-            function enterEditMode(messageId, currentText) {
-                editingMessageId = messageId;
-                messageInput.value = currentText;
-                autoResizeInput();
-                unifiedComposerShell.classList.remove('glass-jelly-exit');
-                void unifiedComposerShell.offsetWidth;
-                unifiedComposerShell.classList.add('glass-jelly-edit');
-                editIndicatorPill.classList.remove('opacity-0', 'scale-75', 'pointer-events-none', 'translate-y-2');
-                editIndicatorPill.classList.add('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
-                syncSubmitButtonState();
-                messageInput.focus();
-                messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
-            }
-
-            function cancelEditMode(clearInput = true) {
-                const wasEditing = editingMessageId !== null;
-                editingMessageId = null;
-                if (wasEditing) {
-                    unifiedComposerShell.classList.remove('glass-jelly-edit');
-                    void unifiedComposerShell.offsetWidth;
-                    unifiedComposerShell.classList.add('glass-jelly-exit');
-                    setTimeout(() => unifiedComposerShell.classList.remove('glass-jelly-exit'), 560);
+                if (mode === 'listening') {
+                    voiceCallStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 animate-ping';
+                    voiceCallStatusText.textContent = 'Sedang mendengarkan suara Anda...';
+                    voiceMicToggleBtn.textContent = 'Berhenti Bicara';
+                } else if (mode === 'speaking') {
+                    voiceCallStatusDot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+                    voiceCallStatusText.textContent = `${selectedVoiceCharacter.name} sedang berbicara (${selectedVoiceCharacter.voiceModelLabel})`;
+                    voiceMicToggleBtn.textContent = 'Bicara Lagi';
+                } else if (mode === 'thinking') {
+                    voiceCallStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-bounce';
+                    voiceCallStatusText.textContent = 'AI sedang memproses...';
+                    voiceMicToggleBtn.textContent = 'Mulai Bicara';
                 } else {
-                    unifiedComposerShell.classList.remove('glass-jelly-edit', 'glass-jelly-exit');
+                    voiceCallStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                    voiceCallStatusText.textContent = 'Siap mendengarkan';
+                    voiceMicToggleBtn.textContent = 'Mulai Bicara';
                 }
-                editIndicatorPill.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
-                editIndicatorPill.classList.add('opacity-0', 'scale-75', 'pointer-events-none', 'translate-y-2');
-                syncSubmitButtonState();
-                if (clearInput) { messageInput.value = ''; autoResizeInput(); }
             }
 
-            cancelEditPillBtn.addEventListener('click', () => { cancelEditMode(true); showToast('Edit dibatalkan'); });
-
-            // =========================================================
-            // INTEGRASI API AI REAL-TIME (EDGEONE PROXY /api/chat + FALLBACK)
-            // =========================================================
-            let typingTimer = null;
-            let activeTypingAiId = null;
-
-            function stopAiTypewriter(finalizeCurrent = true) {
-                if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
-                if (finalizeCurrent && activeTypingAiId !== null) {
-                    const session = getActiveSession();
-                    const msg = session.messages.find((m) => m.id === activeTypingAiId);
-                    if (msg && msg.fullText) { msg.text = msg.fullText; msg.isTyping = false; msg.isLoading = false; }
-                }
-                activeTypingAiId = null;
+            function syncVoiceCharacterUI() {
+                voiceCallActiveName.textContent = selectedVoiceCharacter.name;
+                voiceCallActiveModel.textContent = selectedVoiceCharacter.voiceModelLabel;
+                voiceCallSpeakerHeading.textContent = `Ngobrol dengan ${selectedVoiceCharacter.name}`;
             }
 
-            function buildContextualFallbackReply(promptText, hasImage) {
-                const cleanPrompt = String(promptText || '').trim();
-                if (isCodeBoardActive || /buat\s*(web|website|aplikasi|app|game|chat|ui|kalkulator|html|kode|code)/i.test(cleanPrompt)) {
-                    const titleTopic = cleanPrompt.slice(0, 48) || 'Aplikasi Interaktif';
-                    return `Berikut kode aplikasi lengkap untuk **${titleTopic}** yang dapat langsung Anda buka di **Code Board**:\n\n\`\`\`html\n<!DOCTYPE html>\n<html lang="id">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <script src="https://cdn.tailwindcss.com"><\/script>\n  <title>${escapeHtmlSafe(titleTopic)}</title>\n</head>\n<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">\n  <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-lg p-5 space-y-4">\n    <div class="flex items-center justify-between border-b border-slate-100 pb-3">\n      <h1 class="text-base font-bold text-slate-900">${escapeHtmlSafe(titleTopic)}</h1>\n      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">larg-ai</span>\n    </div>\n    <div id="chat-box" class="h-64 overflow-y-auto space-y-2.5 text-sm p-2 rounded-xl bg-slate-50 border border-slate-100">\n      <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">Halo! Ketik pesan di bawah untuk mencoba pratinjau langsung.</div>\n    </div>\n    <form id="demo-form" class="flex gap-2">\n      <input id="demo-input" type="text" placeholder="Tulis pesan..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-slate-400" />\n      <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Kirim</button>\n    </form>\n  </div>\n  <script>\n    const form = document.getElementById('demo-form');\n    const input = document.getElementById('demo-input');\n    const box = document.getElementById('chat-box');\n    form.addEventListener('submit', async (e) => {\n      e.preventDefault();\n      const val = input.value.trim();\n      if (!val) return;\n      box.innerHTML += '<div class="p-2.5 rounded-xl bg-slate-900 text-white ml-8 text-right">' + val + '</div>';\n      input.value = '';\n      box.scrollTop = box.scrollHeight;\n      const reply = await window.callLargAiApi(val, []);\n      box.innerHTML += '<div class="p-2.5 rounded-xl bg-white border border-slate-200 mr-8">' + reply + '</div>';\n      box.scrollTop = box.scrollHeight;\n    });\n  <\/script>\n</body>\n</html>\n\`\`\``;
-                }
-                if (hasImage) {
-                    return `Saya telah menerima gambar yang Anda lampirkan${cleanPrompt ? ` beserta catatan: *"${cleanPrompt}"*` : ''}.\n\n- **Status:** Gambar siap dianalisis.\n- **Model Aktif:** \`${selectedAiModelId}\`\n\nSilakan tanyakan detail spesifik apa yang ingin Anda ketahui dari gambar tersebut.`;
-                }
-                return `Halo! Saya **${AI_NAME}** (menggunakan model \`${selectedAiModelId}\`).\n\nPesan Anda: *"${cleanPrompt}"*\n\nUntuk terhubung langsung ke server AI secara penuh, pastikan EdgeOne Pages Functions (\`/api/chat\`) atau environment variable \`larg_ai_api_key\` telah terkonfigurasi di dashboard deployment Anda.`;
+            function openVoicePickerSheet() {
+                if (isAksiSheetOpen) closeAksiSheet();
+                if (isModelSheetOpen) closeModelSheet();
+                isVoicePickerOpen = true;
+                voicePickerSheet.classList.add('is-open');
+                refreshBackdropState();
             }
 
-            async function requestOpenRouterReply(sessionMessages, abortSignal) {
-                const systemPrompt = buildSystemPromptFromPersona();
-                const apiMessages = [{ role: 'system', content: systemPrompt }];
-                const recentMessages = sessionMessages.filter((m) => !m.isLoading).slice(-14);
-
-                for (const m of recentMessages) {
-                    if (m.sender === 'user') {
-                        if (m.image && m.image.dataUrl) {
-                            const contentParts = [{ type: 'text', text: m.text && m.text.trim() ? m.text.trim() : 'Tolong analisis gambar ini secara detail dalam bahasa Indonesia.' }];
-                            contentParts.push({ type: 'image_url', image_url: { url: m.image.dataUrl } });
-                            apiMessages.push({ role: 'user', content: contentParts });
-                        } else {
-                            apiMessages.push({ role: 'user', content: m.text });
-                        }
-                    } else if (m.sender === 'ai' && m.text && m.text !== '_Respons dihentikan._') {
-                        apiMessages.push({ role: 'assistant', content: m.fullText || m.text });
-                    }
-                }
-
-                const lastUserMsg = [...recentMessages].reverse().find((m) => m.sender === 'user');
-                const hasImageAttachment = Boolean(lastUserMsg && lastUserMsg.image && lastUserMsg.image.dataUrl);
-
-                const candidateModels = [
-                    selectedAiModelId,
-                    OPENROUTER_PRIMARY_MODEL,
-                    'google/gemini-2.0-flash-exp:free',
-                    'meta-llama/llama-3.3-70b-instruct:free'
-                ].filter((val, idx, arr) => val && arr.indexOf(val) === idx);
-
-                const localApiKey = resolveOpenRouterApiKey();
-
-                for (const modelName of candidateModels) {
-                    try {
-                        const proxyRes = await fetch(EDGEONE_CHAT_PROXY_URL, {
-                            method: 'POST',
-                            signal: abortSignal,
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ model: modelName, messages: apiMessages, temperature: 0.7, max_tokens: 4096 })
-                        });
-                        if (proxyRes.ok) {
-                            const data = await proxyRes.json().catch(() => ({}));
-                            const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-                            if (typeof content === 'string' && content.trim()) return content.trim();
-                        }
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') throw err;
-                    }
-
-                    if (localApiKey) {
-                        try {
-                            const directRes = await fetch(OPENROUTER_API_URL, {
-                                method: 'POST',
-                                signal: abortSignal,
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'Authorization': `Bearer ${localApiKey}`,
-                                    'HTTP-Referer': window.location.origin || 'https://larg-ai.edgeone.app',
-                                    'X-Title': 'larg-ai'
-                                },
-                                body: JSON.stringify({ model: modelName, messages: apiMessages, temperature: 0.7, max_tokens: 4096 })
-                            });
-                            if (directRes.ok) {
-                                const data = await directRes.json().catch(() => ({}));
-                                const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-                                if (typeof content === 'string' && content.trim()) return content.trim();
-                            }
-                        } catch (err) {
-                            if (err && err.name === 'AbortError') throw err;
-                        }
-                    }
-                }
-
-                return buildContextualFallbackReply(lastUserMsg ? lastUserMsg.text : '', hasImageAttachment);
+            function closeVoicePickerSheet() {
+                isVoicePickerOpen = false;
+                voicePickerSheet.classList.remove('is-open');
+                refreshBackdropState();
             }
 
-            async function triggerAiResponse(session, targetAiMsgId) {
-                stopAiTypewriter(true);
-                if (activeAbortController) { try { activeAbortController.abort(); } catch (_) {} }
-                const controller = new AbortController();
-                activeAbortController = controller;
-                isAiGenerating = true;
-                activeTypingAiId = targetAiMsgId;
-                syncSubmitButtonState();
-
-                let fullReply = '';
-                try {
-                    fullReply = await requestOpenRouterReply(session.messages, controller.signal);
-                } catch (err) {
-                    if (err && err.name === 'AbortError') return;
-                    fullReply = `⚠️ Terjadi gangguan koneksi saat menghubungi **${AI_NAME}**. Silakan coba kirim ulang pesan Anda.`;
-                }
-
-                if (controller.signal.aborted) return;
-
-                const aiMsg = session.messages.find((m) => m.id === targetAiMsgId);
-                if (!aiMsg) { isAiGenerating = false; activeAbortController = null; syncSubmitButtonState(); return; }
-
-                aiMsg.isLoading = false;
-                aiMsg.isTyping = true;
-                aiMsg.fullText = fullReply;
-                aiMsg.text = '';
-                activeTypingAiId = aiMsg.id;
-
-                let charIndex = 0;
-                const totalLen = fullReply.length;
-                const stepSize = totalLen > 800 ? 6 : (totalLen > 320 ? 3 : 2);
-
-                renderMessages(true);
-
-                typingTimer = setInterval(() => {
-                    if (controller.signal.aborted) { clearInterval(typingTimer); typingTimer = null; return; }
-                    charIndex = Math.min(totalLen, charIndex + stepSize);
-                    aiMsg.text = fullReply.slice(0, charIndex);
-
-                    const liveTextEl = document.getElementById(`msg-text-${aiMsg.id}`);
-                    if (liveTextEl && activeSessionId === session.id) {
-                        renderRichContentIntoElement(liveTextEl, aiMsg.text, 'ai', {
-                            useCodeBoard: Boolean(aiMsg.useCodeBoard),
-                            isStreaming: charIndex < totalLen
-                        });
-                        updateScrollLockByTextbox();
-                    }
-
-                    if (charIndex >= totalLen) {
-                        clearInterval(typingTimer);
-                        typingTimer = null;
-                        activeTypingAiId = null;
-                        aiMsg.isTyping = false;
-                        isAiGenerating = false;
-                        activeAbortController = null;
-                        syncSubmitButtonState();
-                        renderMessages(false);
-                    }
-                }, 16);
-            }
-
-            // =========================================================
-            // LOGIKA TAMPILAN PESAN
-            // =========================================================
-            function renderMessages(scrollToBottom = true) {
-                const session = getActiveSession();
-                const messages = session.messages;
-                activeTabBadge.textContent = session.title;
-                messagesContainer.innerHTML = '';
-
-                if (messages.length === 0) {
-                    welcomeHeader.classList.remove('hidden');
-                    messagesContainer.classList.add('hidden');
-                    messagesContainer.classList.remove('flex');
-                    document.body.classList.remove('chat-scroll-locked');
-
-                    if (initialDockTimer) { clearTimeout(initialDockTimer); initialDockTimer = null; }
-                    isDockedBottom = false;
-                    inputWrapper.style.transition = 'top 420ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
-                    inputWrapper.style.top = 'calc(56% + 12px)';
-                    inputWrapper.style.transform = 'translate(-50%, -50%)';
+            function speakAiReplyWithSelectedVoice(replyText) {
+                const cleanSpeech = stripMarkdownForSpeech(replyText);
+                if (!cleanSpeech || typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+                    setWaveformMode('idle');
                     return;
                 }
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+                const utter = new SpeechSynthesisUtterance(cleanSpeech);
+                utter.lang = 'id-ID';
+                utter.pitch = selectedVoiceCharacter.pitch;
+                utter.rate = selectedVoiceCharacter.rate;
+                const voices = window.speechSynthesis.getVoices() || [];
+                const idVoice = voices.find((v) => /id[-_]ID|indonesian/i.test(`${v.lang} ${v.name}`));
+                if (idVoice) utter.voice = idVoice;
 
-                welcomeHeader.classList.add('hidden');
-                messagesContainer.classList.remove('hidden');
-                messagesContainer.classList.add('flex');
+                isLiveCallSpeaking = true;
+                setWaveformMode('speaking');
 
-                if (!isDockedBottom) {
-                    isDockedBottom = true;
-                    inputWrapper.style.transition = 'top 2000ms cubic-bezier(0.22, 1, 0.36, 1), left 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 2000ms cubic-bezier(0.22, 1, 0.36, 1)';
-                    inputWrapper.style.top = 'calc(100% - 22px)';
-                    inputWrapper.style.transform = 'translate(-50%, -100%)';
+                utter.onend = () => {
+                    isLiveCallSpeaking = false;
+                    if (isLiveCallActive) setWaveformMode('idle');
+                };
+                utter.onerror = () => {
+                    isLiveCallSpeaking = false;
+                    if (isLiveCallActive) setWaveformMode('idle');
+                };
 
-                    if (initialDockTimer) clearTimeout(initialDockTimer);
-                    initialDockTimer = setTimeout(() => { initialDockTimer = null; updateInputPositionForKeyboard(true); }, 2020);
+                try {
+                    window.speechSynthesis.speak(utter);
+                } catch (_) {
+                    isLiveCallSpeaking = false;
+                    setWaveformMode('idle');
+                }
+            }
+
+            async function sendHiddenVoiceTranscriptToAi(spokenText) {
+                const cleanSpoken = String(spokenText || '').trim();
+                if (!cleanSpoken || !isLiveCallActive) return;
+
+                setWaveformMode('thinking');
+
+                const voiceSystemPrompt = `${buildSystemPromptFromPersona()} Pengguna sedang berbicara langsung melalui panggilan suara dengan karakter ${selectedVoiceCharacter.name} (model suara ${selectedVoiceCharacter.voiceModelLabel}). Jawab secara alami, singkat, dan mudah didengar saat diucapkan lewat suara tanpa simbol rumit.`;
+                const session = getActiveSession();
+                const historySlice = session.messages
+                    .filter((m) => !m.isLoading && m.text)
+                    .slice(-8)
+                    .map((m) => ({
+                        role: m.sender === 'user' ? 'user' : 'assistant',
+                        content: m.fullText || m.text
+                    }));
+
+                const payloadMessages = [
+                    { role: 'system', content: voiceSystemPrompt },
+                    ...historySlice,
+                    { role: 'user', content: cleanSpoken }
+                ];
+
+                let aiAnswer = '';
+                const localKey = resolveOpenRouterApiKey();
+
+                try {
+                    const proxyRes = await fetch(EDGEONE_CHAT_PROXY_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ model: selectedAiModelId, messages: payloadMessages, temperature: 0.7, max_tokens: 512 })
+                    });
+                    if (proxyRes.ok) {
+                        const data = await proxyRes.json().catch(() => ({}));
+                        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                        if (typeof content === 'string' && content.trim()) aiAnswer = content.trim();
+                    }
+                } catch (_) {}
+
+                if (!aiAnswer && localKey) {
+                    try {
+                        const directRes = await fetch(OPENROUTER_API_URL, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${localKey}`,
+                                'HTTP-Referer': window.location.origin || 'https://larg-ai.edgeone.app',
+                                'X-Title': 'larg-ai'
+                            },
+                            body: JSON.stringify({ model: selectedAiModelId, messages: payloadMessages, temperature: 0.7, max_tokens: 512 })
+                        });
+                        if (directRes.ok) {
+                            const data = await directRes.json().catch(() => ({}));
+                            const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+                            if (typeof content === 'string' && content.trim()) aiAnswer = content.trim();
+                        }
+                    } catch (_) {}
                 }
 
-                messages.forEach((msg) => {
-                    const isUser = msg.sender === 'user';
-                    const wrapper = document.createElement('div');
-                    wrapper.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'} w-full message-animate`;
+                if (!aiAnswer) {
+                    aiAnswer = `Halo, saya ${selectedVoiceCharacter.name}. Saya mendengar pesan suara Anda tentang ${cleanSpoken}.`;
+                }
 
-                    const senderLabel = document.createElement('span');
-                    senderLabel.className = 'text-[11px] font-medium text-slate-400 mb-1 px-1';
-                    const activeUserName = (accountState.name || 'guest').trim() || 'guest';
-                    senderLabel.textContent = isUser ? activeUserName : AI_NAME;
-
-                    const bubble = document.createElement('div');
-                    bubble.className = isUser
-                        ? 'max-w-[85%] sm:max-w-[78%] rounded-2xl rounded-br-sm px-4 py-3 text-sm leading-relaxed shadow-sm guest-bubble-card text-white'
-                        : 'max-w-[92%] sm:max-w-[84%] rounded-2xl rounded-bl-sm px-4 py-3.5 text-sm leading-relaxed bg-slate-100/90 text-slate-900 border border-slate-200/80 shadow-xs';
-
-                    if (isUser && msg.image && msg.image.dataUrl) {
-                        const imgWrap = document.createElement('div');
-                        imgWrap.className = msg.text ? 'mb-2.5 overflow-hidden rounded-xl border border-white/15 bg-black/40' : 'overflow-hidden rounded-xl border border-white/15 bg-black/40';
-                        const imgEl = document.createElement('img');
-                        imgEl.src = msg.image.dataUrl;
-                        imgEl.alt = msg.image.name || 'Foto terlampir';
-                        imgEl.title = 'Ketuk untuk melihat foto layar penuh';
-                        imgEl.className = 'max-h-64 w-auto max-w-full object-contain rounded-xl block cursor-zoom-in hover:opacity-95 transition-opacity';
-                        imgEl.addEventListener('click', () => openImageLightbox(msg.image.dataUrl, msg.image.name || 'foto-larg-ai.png'));
-                        imgWrap.appendChild(imgEl);
-                        bubble.appendChild(imgWrap);
-                    }
-
-                    const textEl = document.createElement('div');
-                    textEl.id = `msg-text-${msg.id}`;
-
-                    if (isUser) {
-                        const toggleDurationMs = computeUserToggleDurationMs(msg.text);
-                        textEl.style.setProperty('--user-toggle-duration', `${toggleDurationMs}ms`);
-                        textEl.className = `message-text-content ${msg.isExpanded ? '' : 'message-collapsed'}`;
-                    } else {
-                        textEl.className = 'leading-relaxed break-words';
-                    }
-
-                    if (msg.isLoading) {
-                        textEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-slate-500 italic"><span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce"></span><span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:150ms]"></span><span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:300ms]"></span><span class="ml-1 text-xs">Sedang berpikir...</span></span>`;
-                    } else {
-                        renderRichContentIntoElement(textEl, msg.text, isUser ? 'user' : 'ai', {
-                            useCodeBoard: Boolean(msg.useCodeBoard),
-                            isStreaming: Boolean(msg.isTyping)
-                        });
-                    }
-
-                    if (msg.text || msg.isLoading) bubble.appendChild(textEl);
-                    wrapper.appendChild(senderLabel);
-                    wrapper.appendChild(bubble);
-
-                    if (isUser) {
-                        const actionRow = document.createElement('div');
-                        actionRow.className = 'flex items-center justify-end gap-2 mt-1.5 px-1';
-
-                        if (msg.text) {
-                            const hasCodeFence = /```[\s\S]*?```/.test(msg.text);
-                            const isLongText = msg.text.length > 180 || msg.text.split('\n').length > 4 || hasCodeFence;
-                            if (isLongText) {
-                                const toggleBtn = document.createElement('button');
-                                toggleBtn.type = 'button';
-                                toggleBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-full transition-colors cursor-pointer';
-                                toggleBtn.innerHTML = msg.isExpanded
-                                    ? `<span>Sembunyikan</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>`
-                                    : `<span>Lihat selengkapnya</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>`;
-                                toggleBtn.addEventListener('click', () => {
-                                    msg.isExpanded = !msg.isExpanded;
-                                    const durationMs = computeUserToggleDurationMs(msg.text);
-                                    textEl.style.setProperty('--user-toggle-duration', `${durationMs}ms`);
-                                    if (msg.isExpanded) {
-                                        textEl.style.maxHeight = '6.2rem';
-                                        textEl.classList.remove('message-collapsed');
-                                        void textEl.offsetHeight;
-                                        textEl.style.maxHeight = `${Math.max(textEl.scrollHeight + 24, 140)}px`;
-                                    } else {
-                                        textEl.style.maxHeight = `${textEl.scrollHeight}px`;
-                                        void textEl.offsetHeight;
-                                        textEl.classList.add('message-collapsed');
-                                        textEl.style.maxHeight = '6.2rem';
-                                    }
-                                    toggleBtn.innerHTML = msg.isExpanded
-                                        ? `<span>Sembunyikan</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>`
-                                        : `<span>Lihat selengkapnya</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>`;
-                                    setTimeout(() => updateScrollLockByTextbox(), durationMs + 50);
-                                });
-                                actionRow.appendChild(toggleBtn);
-                            }
-                        }
-
-                        if (msg.text) {
-                            const copyUserBtn = document.createElement('button');
-                            copyUserBtn.type = 'button';
-                            copyUserBtn.title = 'Salin pesan';
-                            copyUserBtn.setAttribute('aria-label', 'Salin pesan');
-                            const defaultUserCopyHtml = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Salin</span>`;
-                            copyUserBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
-                            copyUserBtn.innerHTML = defaultUserCopyHtml;
-                            copyUserBtn.addEventListener('click', async () => {
-                                const copied = await copyTextToClipboard(msg.text);
-                                if (copied) {
-                                    copyUserBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
-                                    showToast('Pesan disalin');
-                                    setTimeout(() => { copyUserBtn.innerHTML = defaultUserCopyHtml; }, 2000);
-                                }
-                            });
-                            actionRow.appendChild(copyUserBtn);
-                        }
-
-                        const editBtn = document.createElement('button');
-                        editBtn.type = 'button';
-                        editBtn.title = 'Edit pesan';
-                        editBtn.setAttribute('aria-label', 'Edit pesan');
-                        editBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
-                        editBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg><span>Edit</span>`;
-                        editBtn.addEventListener('click', () => enterEditMode(msg.id, msg.text));
-                        actionRow.appendChild(editBtn);
-
-                        wrapper.appendChild(actionRow);
-                    } else if (!msg.isLoading && !msg.isTyping && msg.text) {
-                        const aiActionRow = document.createElement('div');
-                        aiActionRow.className = 'flex items-center gap-1 mt-1.5 px-1';
-
-                        const copyAiBtn = document.createElement('button');
-                        copyAiBtn.type = 'button';
-                        copyAiBtn.title = 'Salin balasan AI';
-                        copyAiBtn.setAttribute('aria-label', 'Salin balasan AI');
-                        const defaultAiCopyHtml = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Salin</span>`;
-                        copyAiBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
-                        copyAiBtn.innerHTML = defaultAiCopyHtml;
-                        copyAiBtn.addEventListener('click', async () => {
-                            const copied = await copyTextToClipboard(msg.fullText || msg.text);
-                            if (copied) {
-                                copyAiBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
-                                showToast('Balasan AI disalin');
-                                setTimeout(() => { copyAiBtn.innerHTML = defaultAiCopyHtml; }, 2000);
-                            }
-                        });
-                        aiActionRow.appendChild(copyAiBtn);
-
-                        const isSpeakingThis = speakingAiMsgId === msg.id;
-                        const speakAiBtn = document.createElement('button');
-                        speakAiBtn.type = 'button';
-                        speakAiBtn.title = isSpeakingThis ? 'Hentikan suara' : 'Bacakan respons AI';
-                        speakAiBtn.setAttribute('aria-label', isSpeakingThis ? 'Hentikan suara' : 'Bacakan respons AI');
-                        speakAiBtn.className = `inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isSpeakingThis ? 'text-emerald-600 bg-emerald-50 ring-1 ring-emerald-200 animate-pulse' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
-                        }`;
-                        speakAiBtn.innerHTML = isSpeakingThis
-                            ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`
-                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14"></path></svg>`;
-                        speakAiBtn.addEventListener('click', () => toggleBubbleAiVoice(msg));
-                        aiActionRow.appendChild(speakAiBtn);
-
-                        const isLiked = msg.feedback === 'like';
-                        const isDisliked = msg.feedback === 'dislike';
-                        const justAnimVote = msg._justAnimatedVote;
-                        if (justAnimVote) msg._justAnimatedVote = null;
-
-                        const likeBtn = document.createElement('button');
-                        likeBtn.type = 'button';
-                        likeBtn.title = 'Suka respons ini';
-                        likeBtn.setAttribute('aria-label', 'Suka respons ini');
-                        likeBtn.className = `yt-feedback-btn inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isLiked ? 'text-sky-600 bg-sky-50' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
-                        } ${justAnimVote === 'like' ? 'anim-like' : ''}`;
-                        likeBtn.innerHTML = isLiked
-                            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h2c.55 0 1-.45 1-1v-9c0-.55-.45-1-1-1H2v11zm19.83-7.12c.11-.25.17-.52.17-.8V11c0-1.1-.9-2-2-2h-5.5l.92-4.65c.05-.22.02-.46-.08-.66-.23-.45-.52-.86-.88-1.22L14 2 7.59 8.41C7.21 8.79 7 9.3 7 9.83v7.84C7 18.95 8.05 20 9.34 20h8.11c.7 0 1.36-.37 1.72-.97l2.66-6.15z"/></svg>`
-                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path></svg>`;
-                        likeBtn.addEventListener('click', () => registerAiFeedback(msg, 'like'));
-                        aiActionRow.appendChild(likeBtn);
-
-                        const dislikeBtn = document.createElement('button');
-                        dislikeBtn.type = 'button';
-                        dislikeBtn.title = 'Tidak suka respons ini';
-                        dislikeBtn.setAttribute('aria-label', 'Tidak suka respons ini');
-                        dislikeBtn.className = `yt-feedback-btn inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isDisliked ? 'text-rose-600 bg-rose-50' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
-                        } ${justAnimVote === 'dislike' ? 'anim-dislike' : ''}`;
-                        dislikeBtn.innerHTML = isDisliked
-                            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 4h-2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1h2V4zM2.17 11.12c-.11.25-.17.52-.17.8V13c0 1.1.9 2 2 2h5.5l-.92 4.65c-.05.22-.02.46.08.66.23.45.52.86.88 1.22L10 22l6.41-6.41c.38-.38.59-.89.59-1.42V6.34C17 5.05 15.95 4 14.66 4H6.55c-.7 0-1.36.37-1.72.97l-2.66 6.15z"/></svg>`
-                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"></path></svg>`;
-                        dislikeBtn.addEventListener('click', () => registerAiFeedback(msg, 'dislike'));
-                        aiActionRow.appendChild(dislikeBtn);
-
-                        wrapper.appendChild(aiActionRow);
-                    }
-
-                    messagesContainer.appendChild(wrapper);
-                });
-
-                requestAnimationFrame(() => {
-                    syncChatBottomClearance();
-                    updateScrollLockByTextbox();
-                    if (scrollToBottom && !document.body.classList.contains('chat-scroll-locked')) {
-                        scrollChatToLatestMessage(true);
-                    }
-                });
+                if (!isLiveCallActive) return;
+                speakAiReplyWithSelectedVoice(aiAnswer);
             }
+
+            function startLiveVoiceListening() {
+                if (!SpeechRecognitionAPI) {
+                    showToast('Browser tidak mendukung pengenalan suara langsung');
+                    return;
+                }
+                if (typeof window.speechSynthesis !== 'undefined') {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                isLiveCallSpeaking = false;
+
+                if (!liveCallRecognition) {
+                    liveCallRecognition = new SpeechRecognitionAPI();
+                    liveCallRecognition.lang = 'id-ID';
+                    liveCallRecognition.interimResults = false;
+                    liveCallRecognition.continuous = false;
+
+                    liveCallRecognition.onstart = () => {
+                        isLiveCallListening = true;
+                        setWaveformMode('listening');
+                    };
+                    liveCallRecognition.onresult = (event) => {
+                        let transcript = '';
+                        for (let i = event.resultIndex; i < event.results.length; i++) {
+                            transcript += event.results[i][0].transcript;
+                        }
+                        isLiveCallListening = false;
+                        if (transcript.trim()) {
+                            sendHiddenVoiceTranscriptToAi(transcript.trim());
+                        } else if (isLiveCallActive) {
+                            setWaveformMode('idle');
+                        }
+                    };
+                    liveCallRecognition.onerror = () => {
+                        isLiveCallListening = false;
+                        if (isLiveCallActive && !isLiveCallSpeaking) setWaveformMode('idle');
+                    };
+                    liveCallRecognition.onend = () => {
+                        isLiveCallListening = false;
+                        if (isLiveCallActive && !isLiveCallSpeaking && voiceCallStatusText.textContent.includes('mendengarkan')) {
+                            setWaveformMode('idle');
+                        }
+                    };
+                }
+
+                try {
+                    liveCallRecognition.start();
+                } catch (_) {
+                    isLiveCallListening = false;
+                    setWaveformMode('idle');
+                }
+            }
+
+            function stopLiveVoiceListening() {
+                if (liveCallRecognition && isLiveCallListening) {
+                    try { liveCallRecognition.stop(); } catch (_) {}
+                }
+                isLiveCallListening = false;
+                if (!isLiveCallSpeaking) setWaveformMode('idle');
+            }
+
+            function enterLiveVoiceCall(voiceKey) {
+                selectedVoiceCharacter = VOICE_CHARACTERS[voiceKey] || VOICE_CHARACTERS.rara;
+                syncVoiceCharacterUI();
+                closeVoicePickerSheet();
+                isLiveCallActive = true;
+                setWaveformMode('idle');
+                showSubpage('voice-call');
+                setTimeout(() => {
+                    if (isLiveCallActive) startLiveVoiceListening();
+                }, 260);
+            }
+
+            function stopLiveVoiceCallSession() {
+                isLiveCallActive = false;
+                stopLiveVoiceListening();
+                isLiveCallSpeaking = false;
+                if (typeof window.speechSynthesis !== 'undefined') {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                setWaveformMode('idle');
+            }
+
+            closeVoicePickerBtn.addEventListener('click', closeVoicePickerSheet);
+            voiceOptionCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    const key = card.getAttribute('data-voice-id');
+                    enterLiveVoiceCall(key);
+                });
+            });
+            backFromVoiceCallBtn.addEventListener('click', backToChatWorkspace);
+            voiceEndCallBtn.addEventListener('click', backToChatWorkspace);
+            voiceSwitchCharacterBtn.addEventListener('click', () => {
+                stopLiveVoiceListening();
+                if (typeof window.speechSynthesis !== 'undefined') {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                isLiveCallSpeaking = false;
+                openVoicePickerSheet();
+            });
+            voiceMicToggleBtn.addEventListener('click', () => {
+                if (isLiveCallListening) {
+                    stopLiveVoiceListening();
+                } else {
+                    startLiveVoiceListening();
+                }
+            });
 
             // =========================================================
             // KIRIM PESAN BARU ATAU SIMPAN PESAN YANG DIEDIT
@@ -3679,6 +3511,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             function autoResizeInput() {
                 messageInput.style.height = 'auto';
                 messageInput.style.height = `${Math.min(messageInput.scrollHeight, 128)}px`;
+                syncSubmitButtonState();
                 syncChatBottomClearance();
                 updateInputPositionForKeyboard(false);
                 updateScrollLockByTextbox();
@@ -3697,6 +3530,10 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 stopVoiceDictation();
                 const text = messageInput.value.trim();
                 const attachedImage = pendingImageAttachment ? { ...pendingImageAttachment } : null;
+                if (!text && !attachedImage && editingMessageId === null) {
+                    openVoicePickerSheet();
+                    return;
+                }
                 if (!text && !attachedImage) { messageInput.focus(); return; }
 
                 const session = getActiveSession();
@@ -3774,6 +3611,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             window.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     if (imageLightbox.classList.contains('is-open')) closeImageLightbox();
+                    else if (isVoicePickerOpen) closeVoicePickerSheet();
                     else if (isModelSheetOpen) closeModelSheet();
                     else if (isAksiSheetOpen) closeAksiSheet();
                     else if (activeSubpage !== null) backToChatWorkspace();
@@ -3798,9 +3636,11 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             renderAnnouncementsPage();
             syncAccountAndCreditUI();
             updateActivePersonaHeaderPill();
+            syncSubmitButtonState();
             renderHistoryList();
             renderMessages(false);
         });
     </script>
 </body>
 </html>
+```
