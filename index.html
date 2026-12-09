@@ -235,11 +235,9 @@
         #lightbox-full-img { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center center; user-select: none; -webkit-user-drag: none; }
 
         #aksi-tambahan-sheet,
-        #model-selector-sheet,
-        #voice-table-sheet { transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+        #model-selector-sheet { transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
         #aksi-tambahan-sheet.is-open,
-        #model-selector-sheet.is-open,
-        #voice-table-sheet.is-open { transform: translateY(0); }
+        #model-selector-sheet.is-open { transform: translateY(0); }
 
         .aksi-item-btn.is-outlined { border-color: #0f172a !important; box-shadow: 0 0 0 2px #0f172a; }
         .model-cat-tab-btn.is-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.3); }
@@ -247,15 +245,8 @@
         @keyframes pageFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         .subpage-view.is-visible { animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        .preset-card.is-selected,
-        .dubbing-voice-card.is-selected { border-color: #0f172a; background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18), 0 0 0 1.5px #0f172a; }
+        .preset-card.is-selected { border-color: #0f172a; background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18), 0 0 0 1.5px #0f172a; }
         .tone-pill.is-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
-
-        @keyframes equalizerPulse { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
-        .eq-bar { transform-origin: bottom; animation: equalizerPulse 0.65s ease-in-out infinite; }
-        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.3s; }
-        .eq-bar:nth-child(4) { animation-delay: 0.45s; }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -410,22 +401,6 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
                         </svg>
                         <span>Agent &amp; preset</span>
-                    </span>
-                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-
-                <button 
-                    id="dubbing-menu-btn"
-                    type="button"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-800 hover:bg-slate-100 active:scale-[0.99] transition-all cursor-pointer text-left"
-                >
-                    <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                        </svg>
-                        <span>Dubbing</span>
                     </span>
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
@@ -764,163 +739,6 @@
     </section>
 
     <!-- =========================================================
-         HALAMAN KHUSUS: DUBBING STUDIO
-         ========================================================= -->
-    <section id="dubbing-page" aria-label="Studio Dubbing" class="subpage-view hidden min-h-screen w-full bg-white text-slate-900 flex-col">
-        <div class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button id="subpage-sidebar-toggle-dubbing" type="button" aria-label="Toggle Dashboard" title="Buka / Tutup Dashboard" class="hidden md:inline-flex p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    </button>
-                    <button id="back-from-dubbing-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                        <span>Kembali</span>
-                    </button>
-                    <div class="min-w-0">
-                        <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">Dubbing Studio</h1>
-                        <p class="text-[11px] text-slate-400 truncate hidden sm:block">Sintesis suara dubbing multikarakter ekspresif</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button id="random-voice-btn" type="button" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition-colors cursor-pointer">Acak Suara</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-7 pb-16 space-y-6">
-            <div class="space-y-3.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-sm sm:text-base font-semibold text-slate-900">1. Pilih Karakter Suara</h2>
-                        <p class="text-xs text-slate-400">Ketuk tombol di bawah untuk mencari, memfilter, dan menguji sampel suara</p>
-                    </div>
-                    <span id="dubbing-active-badge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold text-right">Bilqis • Lembut</span>
-                </div>
-
-                <!-- Grid Suara Pilihan Ringkas (8 Kartu Utama) -->
-                <div id="dubbing-voice-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-                <!-- Tombol untuk Membuka Table Sheet dari Bawah (Berisi Search, Age, Category, Gender, Languages & Tombol Play Tes) -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
-                    <span id="dubbing-voice-count-info" class="text-[11px] text-slate-400">Menampilkan 8 karakter pilihan dari 16 karakter suara</span>
-                    <button 
-                        id="open-voice-table-sheet-btn" 
-                        type="button" 
-                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
-                    >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path></svg>
-                        <span>Cari &amp; Filter Semua Suara (16)</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <div>
-                        <label for="elevenlabs-model-select" class="block text-[11px] font-medium text-slate-500 mb-1">Model Suara:</label>
-                        <select id="elevenlabs-model-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:outline-none focus:border-slate-400">
-                            <option value="eleven_multilingual_v2">Multilingual v2 (Bahasa Indonesia &amp; Global)</option>
-                            <option value="eleven_flash_v2_5">Flash v2.5 (Cepat &amp; Ringan)</option>
-                            <option value="eleven_turbo_v2_5">Turbo v2.5 (Seimbang)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="system-voice-select" class="block text-[11px] font-medium text-slate-500 mb-1">Cadangan Suara Perangkat:</label>
-                        <select id="system-voice-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:outline-none focus:border-slate-400">
-                            <option value="auto">Otomatis sesuai karakter terpilih</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label for="dub-rate-slider" class="text-xs font-semibold text-slate-800">Kecepatan Putar</label>
-                        <span id="dub-rate-label" class="text-xs font-semibold text-slate-700 tabular-nums">1.0x</span>
-                    </div>
-                    <input id="dub-rate-slider" type="range" min="0.70" max="1.40" step="0.05" value="1.0" class="w-full accent-slate-900 cursor-pointer" />
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label for="dub-stability-slider" class="text-xs font-semibold text-slate-800">Stabilitas Vokal</label>
-                        <span id="dub-stability-label" class="text-xs font-semibold text-slate-700 tabular-nums">0.55</span>
-                    </div>
-                    <input id="dub-stability-slider" type="range" min="0.15" max="0.95" step="0.05" value="0.55" class="w-full accent-slate-900 cursor-pointer" />
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label for="dub-style-slider" class="text-xs font-semibold text-slate-800">Ekspresi / Gaya</label>
-                        <span id="dub-style-label" class="text-xs font-semibold text-slate-700 tabular-nums">0.20</span>
-                    </div>
-                    <input id="dub-style-slider" type="range" min="0.00" max="1.00" step="0.05" value="0.20" class="w-full accent-slate-900 cursor-pointer" />
-                </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label for="dubbing-script-input" class="block text-xs font-semibold text-slate-800">2. Naskah Dubbing</label>
-                </div>
-                <textarea id="dubbing-script-input" rows="4" placeholder="Ketik teks yang ingin dibacakan oleh suara dubbing..." class="w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-400 focus:ring-4 focus:ring-slate-100 resize-y transition-all"></textarea>
-
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button id="generate-dubbing-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Generate &amp; Putar</span>
-                    </button>
-                    <button id="pause-resume-dubbing-btn" type="button" class="hidden px-4 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer">Jeda</button>
-                    <button id="stop-dubbing-btn" type="button" class="px-4 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer">Hentikan</button>
-                </div>
-            </div>
-
-            <div id="dubbing-output-panel" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div id="dubbing-eq-bars" class="flex items-end gap-0.5 h-5 w-5 shrink-0">
-                            <span class="eq-bar w-1 h-full bg-slate-900 rounded-full"></span>
-                            <span class="eq-bar w-1 h-full bg-slate-900 rounded-full"></span>
-                            <span class="eq-bar w-1 h-full bg-slate-900 rounded-full"></span>
-                            <span class="eq-bar w-1 h-full bg-slate-900 rounded-full"></span>
-                        </div>
-                        <div class="min-w-0">
-                            <p id="dubbing-output-title" class="text-xs font-semibold text-slate-900 truncate">Bilqis • Lembut</p>
-                            <p id="dubbing-output-info" class="text-[11px] text-slate-500 truncate">Menyiapkan audio...</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button id="replay-dubbing-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-800 transition-colors cursor-pointer">Putar Ulang</button>
-                        <button id="download-dubbing-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path></svg>
-                            <span>Unduh MP3</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-2.5 space-y-1.5">
-                    <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 tabular-nums">
-                        <span id="dubbing-duration-badge" class="inline-flex items-center gap-1.5 text-slate-800 font-semibold">
-                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span id="dubbing-time-display">00:00 / 00:00</span>
-                        </span>
-                        <span id="dubbing-format-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">MP3</span>
-                    </div>
-                    <div id="dubbing-progress-track" class="w-full h-2 rounded-full bg-slate-100 overflow-hidden cursor-pointer">
-                        <div id="dubbing-progress-fill" class="h-full w-0 bg-slate-900 rounded-full transition-all duration-100"></div>
-                    </div>
-                </div>
-
-                <audio id="dubbing-html-audio" preload="auto" class="hidden"></audio>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================
          HALAMAN KHUSUS: CREDIT
          ========================================================= -->
     <section id="credit-page" aria-label="Halaman Credit Harian" class="subpage-view hidden min-h-screen w-full bg-white text-slate-900 flex-col">
@@ -1139,7 +957,7 @@
                     Kirim pesan untuk memulai asisten
                 </h1>
                 <p class="text-sm font-normal text-slate-400 mt-1.5 max-w-md mx-auto leading-relaxed">
-                    Asisten siap membantu analisis visual, pemrograman terstruktur, dubbing, dan pemecahan masalah kreatif Anda.
+                    Asisten siap membantu analisis visual, pemrograman terstruktur, dan pemecahan masalah kreatif Anda.
                 </p>
             </div>
 
@@ -1301,64 +1119,6 @@
     </div>
 
     <!-- =========================================================
-         BOTTOM SHEET DAFTAR SUARA DUBBING (LEBIH PENDEK, SEARCH + FILTER + TOMBOL PLAY TES)
-         ========================================================= -->
-    <div id="voice-table-sheet" role="dialog" aria-label="Daftar Semua Suara Dubbing" class="fixed inset-x-0 bottom-0 z-50 w-full max-w-2xl mx-auto bg-white text-slate-900 rounded-t-[26px] border-t border-x border-slate-200 shadow-2xl px-4 sm:px-5 pt-2.5 pb-4 flex flex-col max-h-[56vh]">
-        <div class="w-9 h-1 rounded-full bg-slate-300 mx-auto mb-2.5 shrink-0"></div>
-
-        <!-- Bar Pencarian Suara & Tombol Tutup -->
-        <div class="flex items-center gap-2 mb-2 shrink-0">
-            <div class="relative flex-1">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path></svg>
-                <input id="voice-search-input" type="text" placeholder="Cari suara (Bilqis, Raka, Fikry, Angga, Rocky, Finn...)" class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-400 transition-all" />
-            </div>
-            <button id="close-voice-table-sheet-btn" type="button" aria-label="Tutup Daftar Suara" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-
-        <!-- Filter Languages, Category, Gender, Age di Dalam Sheet Bawah -->
-        <div id="sheet-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1.5 border-b border-slate-100 shrink-0">
-            <select id="sheet-filter-language" aria-label="Filter Languages" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-slate-400 cursor-pointer shrink-0">
-                <option value="all">Languages: Semua</option>
-                <option value="Indonesia">Indonesia</option>
-                <option value="English">English</option>
-                <option value="Melayu">Melayu</option>
-                <option value="Jepang">Jepang</option>
-                <option value="Arab">Arab</option>
-            </select>
-
-            <select id="sheet-filter-category" aria-label="Filter Category" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-slate-400 cursor-pointer shrink-0">
-                <option value="all">Category: Semua</option>
-                <option value="Narasi">Narasi</option>
-                <option value="Kasual">Kasual</option>
-                <option value="Berita">Berita</option>
-                <option value="Karakter">Karakter</option>
-            </select>
-
-            <select id="sheet-filter-gender" aria-label="Filter Gender" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-slate-400 cursor-pointer shrink-0">
-                <option value="all">Gender: Semua</option>
-                <option value="Man">Man</option>
-                <option value="Women">Women</option>
-            </select>
-
-            <select id="sheet-filter-age" aria-label="Filter Age" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-slate-400 cursor-pointer shrink-0">
-                <option value="all">Age: Semua</option>
-                <option value="Young">Young</option>
-                <option value="Middle Aged">Middle Aged</option>
-                <option value="Old">Old</option>
-            </select>
-
-            <button id="reset-voice-filters-btn" type="button" class="hidden px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0">
-                Reset
-            </button>
-        </div>
-
-        <!-- Daftar Suara Ringkas ala Foto (Avatar + Nama + Deskripsi + Tombol Play Tes + Menu) -->
-        <div id="voice-sheet-cards-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 pr-0.5"></div>
-    </div>
-
-    <!-- =========================================================
          TAB / BOTTOM SHEET PEMILIH MODEL AI (SEMUA GRATIS & BANYAK)
          ========================================================= -->
     <div id="model-selector-sheet" role="dialog" aria-label="Pilih Model AI" class="fixed inset-x-0 bottom-0 z-50 w-full max-w-2xl mx-auto bg-white text-slate-900 rounded-t-[28px] border-t border-x border-slate-200 shadow-2xl px-5 pt-3 pb-6 flex flex-col max-h-[84vh]">
@@ -1447,35 +1207,8 @@
                 return '';
             }
 
-            function resolveElevenLabsApiKey() {
-                const envSources = [
-                    window.ENV && window.ENV.ELEVENLABS_API_KEY,
-                    window.ENV && window.ENV.elevenlabs_api_key,
-                    window.ENV && window.ENV.VITE_ELEVENLABS_API_KEY,
-                    window.ELEVENLABS_API_KEY,
-                    window.elevenlabs_api_key
-                ];
-
-                for (const candidate of envSources) {
-                    if (typeof candidate === 'string' && candidate.trim() && !candidate.startsWith('%') && !candidate.startsWith('{{')) {
-                        return candidate.trim();
-                    }
-                }
-
-                try {
-                    const stored =
-                        localStorage.getItem('ELEVENLABS_API_KEY') ||
-                        localStorage.getItem('elevenlabs_api_key');
-                    if (stored && stored.trim()) return stored.trim();
-                } catch (_) {}
-
-                return '';
-            }
-
             const EDGEONE_CHAT_PROXY_URL = '/api/chat';
-            const EDGEONE_DUBBING_PROXY_URL = '/api/dubbing';
             const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-            const ELEVENLABS_TTS_BASE_URL = 'https://api.elevenlabs.io/v1/text-to-speech';
             const OPENROUTER_PRIMARY_MODEL = 'nvidia/nemotron-3.5-super-vl:free';
 
             // =========================================================
@@ -1583,7 +1316,6 @@
             const chatMainContainer = document.getElementById('chat-main-container');
             const codeboardPage = document.getElementById('codeboard-page');
             const personalityPage = document.getElementById('personality-page');
-            const dubbingPage = document.getElementById('dubbing-page');
             const creditPage = document.getElementById('credit-page');
             const announcementsPage = document.getElementById('announcements-page');
             const profilePage = document.getElementById('profile-page');
@@ -1606,7 +1338,6 @@
             const sidebarCreditBadge = document.getElementById('sidebar-credit-badge');
 
             const backFromPersonaBtn = document.getElementById('back-from-persona-btn');
-            const backFromDubbingBtn = document.getElementById('back-from-dubbing-btn');
             const backFromCreditBtn = document.getElementById('back-from-credit-btn');
             const backFromAnnouncementsBtn = document.getElementById('back-from-announcements-btn');
             const backFromProfileBtn = document.getElementById('back-from-profile-btn');
@@ -1614,7 +1345,6 @@
             const subpageSidebarToggleBtns = [
                 document.getElementById('subpage-sidebar-toggle-codeboard'),
                 document.getElementById('subpage-sidebar-toggle-persona'),
-                document.getElementById('subpage-sidebar-toggle-dubbing'),
                 document.getElementById('subpage-sidebar-toggle-credit'),
                 document.getElementById('subpage-sidebar-toggle-announcements'),
                 document.getElementById('subpage-sidebar-toggle-profile')
@@ -1623,46 +1353,6 @@
             const resetPersonalityBtn = document.getElementById('reset-personality-btn');
             const savePersonalityBtn = document.getElementById('save-personality-btn');
             const presetCards = document.querySelectorAll('.preset-card');
-
-            const dubbingMenuBtn = document.getElementById('dubbing-menu-btn');
-            const dubbingVoiceGrid = document.getElementById('dubbing-voice-grid');
-            const dubbingVoiceCountInfo = document.getElementById('dubbing-voice-count-info');
-            const dubbingActiveBadge = document.getElementById('dubbing-active-badge');
-            const openVoiceTableSheetBtn = document.getElementById('open-voice-table-sheet-btn');
-            const voiceTableSheet = document.getElementById('voice-table-sheet');
-            const closeVoiceTableSheetBtn = document.getElementById('close-voice-table-sheet-btn');
-            const voiceSheetCardsList = document.getElementById('voice-sheet-cards-list');
-            const voiceSearchInput = document.getElementById('voice-search-input');
-            const sheetFilterLanguage = document.getElementById('sheet-filter-language');
-            const sheetFilterCategory = document.getElementById('sheet-filter-category');
-            const sheetFilterGender = document.getElementById('sheet-filter-gender');
-            const sheetFilterAge = document.getElementById('sheet-filter-age');
-            const resetVoiceFiltersBtn = document.getElementById('reset-voice-filters-btn');
-
-            const elevenlabsModelSelect = document.getElementById('elevenlabs-model-select');
-            const systemVoiceSelect = document.getElementById('system-voice-select');
-            const dubRateSlider = document.getElementById('dub-rate-slider');
-            const dubRateLabel = document.getElementById('dub-rate-label');
-            const dubStabilitySlider = document.getElementById('dub-stability-slider');
-            const dubStabilityLabel = document.getElementById('dub-stability-label');
-            const dubStyleSlider = document.getElementById('dub-style-slider');
-            const dubStyleLabel = document.getElementById('dub-style-label');
-            const dubbingScriptInput = document.getElementById('dubbing-script-input');
-            const randomVoiceBtn = document.getElementById('random-voice-btn');
-            const generateDubbingBtn = document.getElementById('generate-dubbing-btn');
-            const pauseResumeDubbingBtn = document.getElementById('pause-resume-dubbing-btn');
-            const stopDubbingBtn = document.getElementById('stop-dubbing-btn');
-            const dubbingOutputPanel = document.getElementById('dubbing-output-panel');
-            const dubbingEqBars = document.getElementById('dubbing-eq-bars');
-            const dubbingOutputTitle = document.getElementById('dubbing-output-title');
-            const dubbingOutputInfo = document.getElementById('dubbing-output-info');
-            const replayDubbingBtn = document.getElementById('replay-dubbing-btn');
-            const downloadDubbingBtn = document.getElementById('download-dubbing-btn');
-            const dubbingTimeDisplay = document.getElementById('dubbing-time-display');
-            const dubbingFormatBadge = document.getElementById('dubbing-format-badge');
-            const dubbingProgressTrack = document.getElementById('dubbing-progress-track');
-            const dubbingProgressFill = document.getElementById('dubbing-progress-fill');
-            const dubbingHtmlAudio = document.getElementById('dubbing-html-audio');
 
             const tonePills = document.querySelectorAll('.tone-pill');
             const detailLevelSlider = document.getElementById('detail-level-slider');
@@ -1779,7 +1469,6 @@
             const AI_NAME = 'larg-ai';
             const DAILY_CHAT_LIMIT = 30;
             const DESKTOP_BREAKPOINT = 768;
-            const SAMPLE_TEST_PROMPT = 'Halo semuanya! Selamat datang di studio dubbing larg-ai dengan berbagai variasi karakter suara.';
 
             let activeSubpage = null;
             let activeAbortController = null;
@@ -1812,7 +1501,6 @@
             // LOGIKA PEMILIH MODEL AI
             // =========================================================
             let isModelSheetOpen = false;
-            let isVoiceTableSheetOpen = false;
 
             function syncSelectedModelLabel() {
                 activeModelBtnLabel.textContent = selectedAiModelLabel;
@@ -1927,7 +1615,7 @@
             }
 
             function refreshBackdropState() {
-                const anyOpen = isAksiSheetOpen || isModelSheetOpen || isVoiceTableSheetOpen;
+                const anyOpen = isAksiSheetOpen || isModelSheetOpen;
                 if (anyOpen) {
                     aksiBackdrop.classList.remove('opacity-0', 'pointer-events-none');
                     aksiBackdrop.classList.add('opacity-100');
@@ -1940,7 +1628,6 @@
             function openModelSheet() {
                 stopVoiceDictation();
                 if (isAksiSheetOpen) closeAksiSheet();
-                if (isVoiceTableSheetOpen) closeVoiceTableSheet();
                 isModelSheetOpen = true;
                 renderModelList();
                 modelSelectorSheet.classList.add('is-open');
@@ -1952,25 +1639,6 @@
                 modelSelectorSheet.classList.remove('is-open');
                 refreshBackdropState();
             }
-
-            function openVoiceTableSheet() {
-                if (isAksiSheetOpen) closeAksiSheet();
-                if (isModelSheetOpen) closeModelSheet();
-                renderVoiceSheetCards();
-                isVoiceTableSheetOpen = true;
-                voiceTableSheet.classList.add('is-open');
-                refreshBackdropState();
-            }
-
-            function closeVoiceTableSheet() {
-                stopSampleVoicePreview();
-                isVoiceTableSheetOpen = false;
-                voiceTableSheet.classList.remove('is-open');
-                refreshBackdropState();
-            }
-
-            openVoiceTableSheetBtn.addEventListener('click', openVoiceTableSheet);
-            closeVoiceTableSheetBtn.addEventListener('click', closeVoiceTableSheet);
 
             modelPickerBtn.addEventListener('click', () => {
                 if (isModelSheetOpen) closeModelSheet();
@@ -2866,7 +2534,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             // =========================================================
-            // PERSONA & VARIASI SUARA DUBBING (BILQIS, RAKA, FIKRY, ANGGA, BRIAND ROY, ROCKY, FINN, BANGNIK, RAFANDRA + LAINNYA)
+            // PERSONA & PRESET AGENT
             // =========================================================
             const PRESET_META = {
                 profesional: { name: 'Asisten Profesional', instruction: 'Bertindaklah sebagai asisten profesional yang jelas, ringkas, objektif, dan berfokus pada solusi praktis dengan struktur rapi.' },
@@ -2875,926 +2543,15 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 kreatif: { name: 'Partner Kreatif', instruction: 'Bertindaklah sebagai partner kreatif yang ekspresif, segar, dan kaya variasi sudut pandang untuk ide konsep maupun eksperimen.' }
             };
 
-            const DUBBING_VOICES = {
-                bilqis: { label: 'Bilqis • Lembut', gender: 'Women', age: 'Young', language: 'Indonesia', category: 'Narasi', avatarBg: 'from-rose-500 to-pink-600', tagClass: 'bg-rose-50 text-rose-700', desc: 'Suara wanita lembut, jernih, dan ramah untuk narasi utama.', voiceId: '21m00Tcm4TlvDq8ikWAM', defaultRate: 1.0, basePitch: 1.14, stability: 0.55, similarity: 0.78, style: 0.25, voiceSlot: 0 },
-                raka: { label: 'Raka • Tegas', gender: 'Man', age: 'Young', language: 'Indonesia', category: 'Kasual', avatarBg: 'from-sky-600 to-blue-700', tagClass: 'bg-sky-50 text-sky-700', desc: 'Suara pria muda yang modern, lugas, dan bersahabat.', voiceId: 'TX3LPaxmHKxFdv7VOQHJ', defaultRate: 1.02, basePitch: 0.86, stability: 0.58, similarity: 0.78, style: 0.26, voiceSlot: 1 },
-                fikry: { label: 'Fikry • Narator', gender: 'Man', age: 'Middle Aged', language: 'Indonesia', category: 'Narasi', avatarBg: 'from-indigo-600 to-slate-800', tagClass: 'bg-indigo-50 text-indigo-700', desc: 'Vokal pria dewasa dengan artikulasi tajam & berwibawa.', voiceId: 'TxGEqnHWrfWFTfGW9XjX', defaultRate: 0.96, basePitch: 0.78, stability: 0.66, similarity: 0.81, style: 0.20, voiceSlot: 2 },
-                angga: { label: 'Angga • Santai', gender: 'Man', age: 'Young', language: 'Indonesia', category: 'Kasual', avatarBg: 'from-cyan-600 to-teal-700', tagClass: 'bg-cyan-50 text-cyan-700', desc: 'Gaya bicara pria natural seperti ngobrol sehari-hari.', voiceId: 'IKne3meq5aSn9XLyUdCD', defaultRate: 1.01, basePitch: 0.90, stability: 0.50, similarity: 0.76, style: 0.34, voiceSlot: 3 },
-                briand_roy: { label: 'Briand Roy • Berwibawa', gender: 'Man', age: 'Middle Aged', language: 'English', category: 'Berita', avatarBg: 'from-slate-700 to-zinc-900', tagClass: 'bg-slate-100 text-slate-800', desc: 'Vokal pria dewasa berwibawa dan mantap untuk berita.', voiceId: 'onwK4e9ZLuTAKqWW03F9', defaultRate: 0.95, basePitch: 0.74, stability: 0.65, similarity: 0.80, style: 0.18, voiceSlot: 4 },
-                rocky: { label: 'Rocky • Serak Khas', gender: 'Man', age: 'Middle Aged', language: 'English', category: 'Karakter', avatarBg: 'from-zinc-700 to-stone-900', tagClass: 'bg-zinc-100 text-zinc-800', desc: 'Suara pria bernuansa serak khas untuk kisah misteri & aksi.', voiceId: 'N2lVS1w4EtoT3dr4eOWO', defaultRate: 0.93, basePitch: 0.70, stability: 0.48, similarity: 0.77, style: 0.42, voiceSlot: 5 },
-                finn: { label: 'Finn • Enerjik', gender: 'Man', age: 'Young', language: 'English', category: 'Kasual', avatarBg: 'from-emerald-600 to-teal-800', tagClass: 'bg-emerald-50 text-emerald-700', desc: 'Vokal pria muda cerah dan dinamis untuk konten kreatif.', voiceId: 'ErXwobaYiN019PkySvjV', defaultRate: 1.04, basePitch: 0.92, stability: 0.52, similarity: 0.76, style: 0.32, voiceSlot: 6 },
-                bangnik: { label: 'Bangnik • Klasik Berat', gender: 'Man', age: 'Old', language: 'Melayu', category: 'Narasi', avatarBg: 'from-amber-700 to-orange-900', tagClass: 'bg-amber-50 text-amber-800', desc: 'Nada pria berat, matang, dan penuh karisma dokumenter.', voiceId: 'JBFqnCBsd6RMkjVDRZzb', defaultRate: 0.92, basePitch: 0.68, stability: 0.64, similarity: 0.80, style: 0.22, voiceSlot: 7 },
-                rafandra: { label: 'Rafandra • Hangat', gender: 'Man', age: 'Young', language: 'Indonesia', category: 'Narasi', avatarBg: 'from-teal-600 to-emerald-800', tagClass: 'bg-teal-50 text-teal-700', desc: 'Suara pria hangat yang ramah untuk edukasi & podcast.', voiceId: 'pNInz6obpgDQGcFmaJgB', defaultRate: 0.98, basePitch: 0.84, stability: 0.60, similarity: 0.79, style: 0.24, voiceSlot: 8 },
-                bella: { label: 'Bella • Ekspresif', gender: 'Women', age: 'Young', language: 'English', category: 'Karakter', avatarBg: 'from-amber-500 to-rose-600', tagClass: 'bg-amber-50 text-amber-700', desc: 'Intonasi wanita hangat, ceria, dan penuh emosi natural.', voiceId: 'EXAVITQu4vr4xnSDxMaL', defaultRate: 1.02, basePitch: 1.18, stability: 0.42, similarity: 0.78, style: 0.45, voiceSlot: 1 },
-                matilda: { label: 'Matilda • Podcast', gender: 'Women', age: 'Middle Aged', language: 'English', category: 'Narasi', avatarBg: 'from-orange-500 to-amber-700', tagClass: 'bg-orange-50 text-orange-700', desc: 'Suara wanita hangat bersahabat untuk podcast & edukasi.', voiceId: 'XrExE9yKIg1WjnnlVkGX', defaultRate: 1.0, basePitch: 1.08, stability: 0.56, similarity: 0.78, style: 0.28, voiceSlot: 2 },
-                lily: { label: 'Lily • Halus Puitis', gender: 'Women', age: 'Young', language: 'Jepang', category: 'Karakter', avatarBg: 'from-fuchsia-500 to-purple-700', tagClass: 'bg-fuchsia-50 text-fuchsia-700', desc: 'Suara wanita halus dan menenangkan untuk puisi & refleksi.', voiceId: 'pFZP5JQG7iQjIQuC4Bku', defaultRate: 0.95, basePitch: 1.22, stability: 0.58, similarity: 0.79, style: 0.30, voiceSlot: 3 },
-                nadia: { label: 'Nadia • Penyiar', gender: 'Women', age: 'Middle Aged', language: 'Indonesia', category: 'Berita', avatarBg: 'from-purple-600 to-indigo-800', tagClass: 'bg-purple-50 text-purple-700', desc: 'Vokal wanita formal, jelas, dan berkelas untuk berita.', voiceId: 'XB0fDUnXU5powFXDhCwa', defaultRate: 0.98, basePitch: 1.06, stability: 0.62, similarity: 0.80, style: 0.18, voiceSlot: 4 },
-                ayla: { label: 'Ayla • Ceria', gender: 'Women', age: 'Young', language: 'Arab', category: 'Kasual', avatarBg: 'from-pink-500 to-rose-700', tagClass: 'bg-pink-50 text-pink-700', desc: 'Suara wanita lincah dan ringan untuk konten pendek kreatif.', voiceId: 'MF3mGyEYCl7XYWbV9V6O', defaultRate: 1.04, basePitch: 1.20, stability: 0.45, similarity: 0.76, style: 0.40, voiceSlot: 5 },
-                saraswati: { label: 'Saraswati • Bijak', gender: 'Women', age: 'Old', language: 'Indonesia', category: 'Narasi', avatarBg: 'from-blue-600 to-indigo-900', tagClass: 'bg-blue-50 text-blue-700', desc: 'Suara wanita dewasa matang yang tenang & berwibawa.', voiceId: 'ThT5KcBeYPX3keUQqHPh', defaultRate: 0.93, basePitch: 1.00, stability: 0.66, similarity: 0.81, style: 0.20, voiceSlot: 6 },
-                haruka: { label: 'Haruka • Lembut', gender: 'Women', age: 'Middle Aged', language: 'Jepang', category: 'Karakter', avatarBg: 'from-emerald-500 to-teal-700', tagClass: 'bg-emerald-50 text-emerald-700', desc: 'Intonasi wanita halus dan ekspresif untuk dialog karakter.', voiceId: 'jsCqWAovK2LkecY7zXl4', defaultRate: 0.98, basePitch: 1.12, stability: 0.54, similarity: 0.78, style: 0.32, voiceSlot: 7 }
-            };
-
             const DEFAULT_PERSONA = {
                 presetId: 'profesional',
                 tone: 'Santai & Akrab',
                 detailLevel: 3,
-                customPrompt: '',
-                dubbingVoiceId: 'bilqis',
-                dubbingRate: 1.0,
-                dubbingStability: 0.55,
-                dubbingStyle: 0.20
-            };
-
-            const voiceFilterState = {
-                query: '',
-                language: 'all',
-                category: 'all',
-                gender: 'all',
-                age: 'all'
+                customPrompt: ''
             };
 
             let activePersona = { ...DEFAULT_PERSONA };
             let draftPersona = { ...DEFAULT_PERSONA };
-            let availableSystemVoices = [];
-            let generatedAudioBlob = null;
-            let generatedAudioUrl = null;
-            let generatedAudioFilename = 'dubbing-larg-ai.mp3';
-            let speechDurationTimer = null;
-            let speechStartTimeMs = 0;
-            let speechPausedElapsedMs = 0;
-            let speechEstimatedTotalSec = 0;
-            let isUsingSpeechFallback = false;
-            let previewingSampleVoiceKey = null;
-            let samplePreviewAudioEl = null;
-
-            function getFilteredDubbingEntries() {
-                const q = (voiceFilterState.query || '').trim().toLowerCase();
-                return Object.entries(DUBBING_VOICES).filter(([key, v]) => {
-                    if (voiceFilterState.language !== 'all' && v.language !== voiceFilterState.language) return false;
-                    if (voiceFilterState.category !== 'all' && v.category !== voiceFilterState.category) return false;
-                    if (voiceFilterState.gender !== 'all' && v.gender !== voiceFilterState.gender) return false;
-                    if (voiceFilterState.age !== 'all' && v.age !== voiceFilterState.age) return false;
-                    if (q) {
-                        const hay = `${key} ${v.label} ${v.desc} ${v.language} ${v.category} ${v.gender} ${v.age}`.toLowerCase();
-                        if (!hay.includes(q)) return false;
-                    }
-                    return true;
-                });
-            }
-
-            function hasActiveVoiceFilters() {
-                return (
-                    Boolean((voiceFilterState.query || '').trim()) ||
-                    voiceFilterState.language !== 'all' ||
-                    voiceFilterState.category !== 'all' ||
-                    voiceFilterState.gender !== 'all' ||
-                    voiceFilterState.age !== 'all'
-                );
-            }
-
-            function syncSheetFilterUI() {
-                if (sheetFilterLanguage) sheetFilterLanguage.value = voiceFilterState.language;
-                if (sheetFilterCategory) sheetFilterCategory.value = voiceFilterState.category;
-                if (sheetFilterGender) sheetFilterGender.value = voiceFilterState.gender;
-                if (sheetFilterAge) sheetFilterAge.value = voiceFilterState.age;
-                if (voiceSearchInput && voiceSearchInput.value !== voiceFilterState.query) {
-                    voiceSearchInput.value = voiceFilterState.query;
-                }
-                if (resetVoiceFiltersBtn) {
-                    resetVoiceFiltersBtn.classList.toggle('hidden', !hasActiveVoiceFilters());
-                }
-            }
-
-            if (voiceSearchInput) {
-                voiceSearchInput.addEventListener('input', () => {
-                    voiceFilterState.query = voiceSearchInput.value;
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-            if (sheetFilterLanguage) {
-                sheetFilterLanguage.addEventListener('change', () => {
-                    voiceFilterState.language = sheetFilterLanguage.value;
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-            if (sheetFilterCategory) {
-                sheetFilterCategory.addEventListener('change', () => {
-                    voiceFilterState.category = sheetFilterCategory.value;
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-            if (sheetFilterGender) {
-                sheetFilterGender.addEventListener('change', () => {
-                    voiceFilterState.gender = sheetFilterGender.value;
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-            if (sheetFilterAge) {
-                sheetFilterAge.addEventListener('change', () => {
-                    voiceFilterState.age = sheetFilterAge.value;
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-            if (resetVoiceFiltersBtn) {
-                resetVoiceFiltersBtn.addEventListener('click', () => {
-                    voiceFilterState.query = '';
-                    voiceFilterState.language = 'all';
-                    voiceFilterState.category = 'all';
-                    voiceFilterState.gender = 'all';
-                    voiceFilterState.age = 'all';
-                    syncSheetFilterUI();
-                    renderVoiceSheetCards();
-                });
-            }
-
-            function renderDubbingVoiceCards() {
-                const currentVoiceKey = activePersona.dubbingVoiceId || 'bilqis';
-                const allEntries = Object.entries(DUBBING_VOICES);
-                let previewEntries = allEntries.slice(0, 8);
-
-                // Pastikan karakter yang sedang dipilih selalu tampil di grid utama
-                if (!previewEntries.some(([k]) => k === currentVoiceKey) && DUBBING_VOICES[currentVoiceKey]) {
-                    previewEntries = [[currentVoiceKey, DUBBING_VOICES[currentVoiceKey]], ...previewEntries.slice(0, 7)];
-                }
-
-                dubbingVoiceGrid.innerHTML = '';
-
-                previewEntries.forEach(([key, v]) => {
-                    const isSelected = key === currentVoiceKey;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.setAttribute('data-dub-voice', key);
-                    btn.className = `dubbing-voice-card ${isSelected ? 'is-selected' : ''} text-left rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:border-slate-300 cursor-pointer flex flex-col justify-between gap-2`;
-                    btn.innerHTML = `
-                        <div>
-                            <div class="flex items-center justify-between gap-1.5">
-                                <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtmlSafe(v.label)}</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full ${v.tagClass} font-semibold shrink-0">${escapeHtmlSafe(v.gender)}</span>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-1.5 leading-snug line-clamp-2">${escapeHtmlSafe(v.desc)}</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-100">
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtmlSafe(v.language)}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtmlSafe(v.category)}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtmlSafe(v.age)}</span>
-                        </div>
-                    `;
-                    btn.addEventListener('click', () => selectDubbingVoice(key));
-                    dubbingVoiceGrid.appendChild(btn);
-                });
-
-                if (dubbingVoiceCountInfo) {
-                    dubbingVoiceCountInfo.textContent = `Menampilkan ${previewEntries.length} karakter utama dari ${allEntries.length} karakter suara`;
-                }
-            }
-
-            // =========================================================
-            // STOP & PLAY TES SAMPEL SUARA DI DALAM BOTTOM SHEET (PROMPT STANDAR)
-            // =========================================================
-            function stopSampleVoicePreview(rerender = true) {
-                previewingSampleVoiceKey = null;
-                if (samplePreviewAudioEl) {
-                    try {
-                        samplePreviewAudioEl.pause();
-                        samplePreviewAudioEl.src = '';
-                    } catch (_) {}
-                    samplePreviewAudioEl = null;
-                }
-                if (typeof window.speechSynthesis !== 'undefined') {
-                    try { window.speechSynthesis.cancel(); } catch (_) {}
-                }
-                if (rerender && isVoiceTableSheetOpen) renderVoiceSheetCards();
-            }
-
-            async function toggleSampleVoicePreview(voiceKey) {
-                const voiceConfig = DUBBING_VOICES[voiceKey];
-                if (!voiceConfig) return;
-
-                if (previewingSampleVoiceKey === voiceKey) {
-                    stopSampleVoicePreview(true);
-                    showToast('Tes suara dihentikan');
-                    return;
-                }
-
-                stopDubbingPlayback(false);
-                stopSampleVoicePreview(false);
-                previewingSampleVoiceKey = voiceKey;
-                renderVoiceSheetCards();
-
-                const localElevenKey = resolveElevenLabsApiKey();
-                const selectedModel = elevenlabsModelSelect.value || 'eleven_multilingual_v2';
-                const payload = {
-                    text: SAMPLE_TEST_PROMPT,
-                    voiceId: voiceConfig.voiceId,
-                    model_id: selectedModel,
-                    voice_settings: {
-                        stability: voiceConfig.stability || 0.55,
-                        similarity_boost: voiceConfig.similarity || 0.78,
-                        style: voiceConfig.style || 0.25,
-                        use_speaker_boost: true
-                    }
-                };
-
-                let sampleBlob = null;
-
-                // 1. Coba Proxy /api/dubbing
-                try {
-                    const proxyRes = await fetch(EDGEONE_DUBBING_PROXY_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (proxyRes.ok) {
-                        const ct = proxyRes.headers.get('content-type') || '';
-                        if (ct.includes('audio') || ct.includes('octet-stream')) {
-                            sampleBlob = await proxyRes.blob();
-                        }
-                    }
-                } catch (_) {}
-
-                // 2. Coba ElevenLabs langsung jika API key tersedia
-                if (!sampleBlob && localElevenKey) {
-                    try {
-                        const directRes = await fetch(`${ELEVENLABS_TTS_BASE_URL}/${encodeURIComponent(voiceConfig.voiceId)}`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'audio/mpeg',
-                                'xi-api-key': localElevenKey
-                            },
-                            body: JSON.stringify({
-                                text: SAMPLE_TEST_PROMPT,
-                                model_id: selectedModel,
-                                voice_settings: payload.voice_settings
-                            })
-                        });
-                        if (directRes.ok) {
-                            sampleBlob = await directRes.blob();
-                        }
-                    } catch (_) {}
-                }
-
-                if (previewingSampleVoiceKey !== voiceKey) return;
-
-                if (sampleBlob && sampleBlob.size > 0) {
-                    const blobUrl = URL.createObjectURL(sampleBlob);
-                    const audio = new Audio(blobUrl);
-                    samplePreviewAudioEl = audio;
-                    audio.playbackRate = voiceConfig.defaultRate || 1.0;
-                    audio.onended = () => {
-                        URL.revokeObjectURL(blobUrl);
-                        if (previewingSampleVoiceKey === voiceKey) stopSampleVoicePreview(true);
-                    };
-                    audio.onerror = () => {
-                        URL.revokeObjectURL(blobUrl);
-                        if (previewingSampleVoiceKey === voiceKey) stopSampleVoicePreview(true);
-                    };
-                    audio.play().catch(() => {
-                        if (previewingSampleVoiceKey === voiceKey) stopSampleVoicePreview(true);
-                    });
-                    return;
-                }
-
-                // 3. Fallback Web Speech API yang jelas & dibedakan Pria vs Wanita
-                if (typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
-                    stopSampleVoicePreview(true);
-                    showToast('Browser tidak mendukung pemutaran suara');
-                    return;
-                }
-
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(SAMPLE_TEST_PROMPT);
-                const voiceMatch = pickDistinctSystemVoiceForCharacter(voiceConfig);
-                if (voiceMatch && voiceMatch.voice) {
-                    utter.voice = voiceMatch.voice;
-                    utter.lang = voiceMatch.voice.lang || 'id-ID';
-                } else {
-                    utter.lang = 'id-ID';
-                }
-
-                utter.rate = Math.max(0.75, Math.min(1.35, Number(voiceConfig.defaultRate) || 1.0));
-                utter.pitch = computeNaturalPitchForCharacter(voiceConfig, Boolean(voiceMatch && voiceMatch.isTrueGenderMatch));
-
-                utter.onend = () => {
-                    if (previewingSampleVoiceKey === voiceKey) stopSampleVoicePreview(true);
-                };
-                utter.onerror = () => {
-                    if (previewingSampleVoiceKey === voiceKey) stopSampleVoicePreview(true);
-                };
-                window.speechSynthesis.speak(utter);
-            }
-
-            function renderVoiceSheetCards() {
-                const currentVoiceKey = activePersona.dubbingVoiceId || 'bilqis';
-                const filteredEntries = getFilteredDubbingEntries();
-                voiceSheetCardsList.innerHTML = '';
-
-                if (filteredEntries.length === 0) {
-                    const emptyBox = document.createElement('div');
-                    emptyBox.className = 'py-8 px-4 text-center space-y-1';
-                    emptyBox.innerHTML = `
-                        <p class="text-xs font-semibold text-slate-700">Suara tidak ditemukan</p>
-                        <p class="text-[11px] text-slate-400">Coba kata kunci pencarian atau ubah filter di atas</p>
-                    `;
-                    voiceSheetCardsList.appendChild(emptyBox);
-                    return;
-                }
-
-                filteredEntries.forEach(([key, v]) => {
-                    const isSelected = key === currentVoiceKey;
-                    const isPlayingSample = previewingSampleVoiceKey === key;
-                    const initials = v.label.split('•')[0].trim().slice(0, 2).toUpperCase();
-
-                    const row = document.createElement('div');
-                    row.className = `flex items-center justify-between gap-3 py-2.5 px-2 rounded-xl transition-colors cursor-pointer ${
-                        isSelected ? 'bg-slate-100/90' : 'hover:bg-slate-50'
-                    }`;
-
-                    row.innerHTML = `
-                        <div class="flex items-center gap-3 min-w-0 flex-1">
-                            <div class="relative w-10 h-10 rounded-full bg-gradient-to-br ${v.avatarBg} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs select-none">
-                                <span>${escapeHtmlSafe(initials)}</span>
-                                ${isSelected ? `<span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-slate-900 text-white flex items-center justify-center ring-2 ring-white"><svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span>` : ''}
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHtmlSafe(v.label)}</p>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium shrink-0">${escapeHtmlSafe(v.gender)} • ${escapeHtmlSafe(v.age)}</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtmlSafe(v.desc)}</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" data-play-sample="${key}" title="${isPlayingSample ? 'Hentikan tes suara' : 'Putar sampel suara'}" aria-label="Putar sampel suara ${escapeHtmlSafe(v.label)}" class="w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                                isPlayingSample ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-900 hover:bg-slate-200/80 active:scale-90'
-                            }">
-                                ${isPlayingSample
-                                    ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`
-                                    : `<svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>`
-                                }
-                            </button>
-                        </div>
-                    `;
-
-                    const playBtn = row.querySelector(`[data-play-sample="${key}"]`);
-                    if (playBtn) {
-                        playBtn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            toggleSampleVoicePreview(key);
-                        });
-                    }
-
-                    row.addEventListener('click', () => {
-                        selectDubbingVoice(key);
-                        closeVoiceTableSheet();
-                    });
-
-                    voiceSheetCardsList.appendChild(row);
-                });
-            }
-
-            // =========================================================
-            // PERBAIKAN PEMILIHAN SUARA PRIA & WANITA AGAR JELAS & TIDAK SEMUA PEREMPUAN
-            // =========================================================
-            function populateSystemVoices() {
-                if (typeof window.speechSynthesis === 'undefined') return;
-                const voices = window.speechSynthesis.getVoices() || [];
-                if (!voices.length) return;
-                availableSystemVoices = voices;
-                const previousVal = systemVoiceSelect.value;
-                systemVoiceSelect.innerHTML = '<option value="auto">Otomatis sesuai karakter terpilih (Pria / Wanita)</option>';
-                voices.forEach((v, idx) => {
-                    const opt = document.createElement('option');
-                    opt.value = String(idx);
-                    opt.textContent = `${v.name} (${v.lang})`;
-                    systemVoiceSelect.appendChild(opt);
-                });
-                if (previousVal && Array.from(systemVoiceSelect.options).some((o) => o.value === previousVal)) {
-                    systemVoiceSelect.value = previousVal;
-                }
-            }
-
-            if (typeof window.speechSynthesis !== 'undefined') {
-                populateSystemVoices();
-                window.speechSynthesis.onvoiceschanged = populateSystemVoices;
-            }
-
-            function classifySystemVoiceGender(voiceObj) {
-                const name = String(voiceObj.name || '').toLowerCase();
-                // Kata kunci suara pria pada browser (Windows, Android, macOS, Edge, Chrome)
-                if (/\b(male|man|boy|pria|laki|ardi|david|mark|george|james|daniel|alex|fred|paul|richard|guy|christopher|eric|ryan|roger|liam|andrew|brian|steffan|thomas|oliver|william|rishi|prabhat|madhur|reed|rocko|eddy|grandpa|junior|albert|bruce|ralph)\b/.test(name)) {
-                    return 'Man';
-                }
-                // Kata kunci suara wanita pada browser
-                if (/\b(female|woman|girl|wanita|perempuan|gadis|zira|hazel|susan|samantha|victoria|karen|moira|tessa|fiona|veena|aria|jenny|michelle|ana|emma|sonia|libby|maisie|clara|natasha|neerja|swara|heera|kalpana|lekha|shelley|sandy|flo|grandma|kathy|princess|vicki)\b/.test(name)) {
-                    return 'Women';
-                }
-                // Suara default "Google Bahasa Indonesia" di Chrome/Android adalah suara wanita
-                if (/google bahasa indonesia/.test(name)) {
-                    return 'Women';
-                }
-                return 'Unknown';
-            }
-
-            function pickDistinctSystemVoiceForCharacter(voiceConfig) {
-                if (!availableSystemVoices.length && typeof window.speechSynthesis !== 'undefined') {
-                    availableSystemVoices = window.speechSynthesis.getVoices() || [];
-                }
-                if (!availableSystemVoices.length) return null;
-
-                const manualVal = systemVoiceSelect.value;
-                if (manualVal !== 'auto') {
-                    const idx = Number(manualVal);
-                    if (!Number.isNaN(idx) && availableSystemVoices[idx]) {
-                        const chosen = availableSystemVoices[idx];
-                        return {
-                            voice: chosen,
-                            isTrueGenderMatch: classifySystemVoiceGender(chosen) === voiceConfig.gender
-                        };
-                    }
-                }
-
-                const wantMale = voiceConfig.gender === 'Man';
-                const slot = Number(voiceConfig.voiceSlot) || 0;
-
-                const classified = availableSystemVoices.map((v) => ({
-                    voice: v,
-                    detectedGender: classifySystemVoiceGender(v),
-                    isIndonesian: /id[-_]ID|indonesian|indonesia/i.test(`${v.lang} ${v.name}`),
-                    isMalay: /ms[-_]MY|malay|melayu/i.test(`${v.lang} ${v.name}`),
-                    isEnglish: /en[-_](US|GB|AU|CA|IN)/i.test(v.lang),
-                    isLocalOrNatural: /natural|online|microsoft|apple|samantha|daniel|david|zira|ardi|gadis/i.test(v.name)
-                }));
-
-                if (wantMale) {
-                    // 1. Prioritas utama: Suara pria Bahasa Indonesia / Melayu (mis. Microsoft Ardi)
-                    const idMale = classified.filter((x) => x.detectedGender === 'Man' && (x.isIndonesian || x.isMalay));
-                    if (idMale.length > 0) {
-                        return { voice: idMale[slot % idMale.length].voice, isTrueGenderMatch: true };
-                    }
-
-                    // 2. Prioritas kedua: Suara pria berkualitas tinggi (English/Global seperti David, Daniel, Guy, George, Andrew)
-                    // Jauh lebih jernih dan maskulin daripada memaksa suara wanita Google Indonesia diturunkan pitch-nya menjadi suara monster aneh
-                    const anyMale = classified.filter((x) => x.detectedGender === 'Man');
-                    if (anyMale.length > 0) {
-                        const naturalMales = anyMale.filter((x) => x.isLocalOrNatural);
-                        const pool = naturalMales.length > 0 ? naturalMales : anyMale;
-                        return { voice: pool[slot % pool.length].voice, isTrueGenderMatch: true };
-                    }
-                } else {
-                    // 1. Prioritas utama: Suara wanita Bahasa Indonesia / Melayu (mis. Google Bahasa Indonesia, Microsoft Gadis)
-                    const idFemale = classified.filter((x) => x.detectedGender === 'Women' && (x.isIndonesian || x.isMalay));
-                    if (idFemale.length > 0) {
-                        return { voice: idFemale[slot % idFemale.length].voice, isTrueGenderMatch: true };
-                    }
-
-                    // 2. Prioritas kedua: Suara wanita lainnya
-                    const anyFemale = classified.filter((x) => x.detectedGender === 'Women');
-                    if (anyFemale.length > 0) {
-                        return { voice: anyFemale[slot % anyFemale.length].voice, isTrueGenderMatch: true };
-                    }
-                }
-
-                // 3. Fallback terakhir jika perangkat hanya punya 1 voice tanpa label gender
-                const idFallback = classified.filter((x) => x.isIndonesian || x.isMalay);
-                if (idFallback.length > 0) {
-                    const chosen = idFallback[slot % idFallback.length];
-                    return {
-                        voice: chosen.voice,
-                        isTrueGenderMatch: chosen.detectedGender === voiceConfig.gender
-                    };
-                }
-
-                return {
-                    voice: availableSystemVoices[slot % availableSystemVoices.length],
-                    isTrueGenderMatch: false
-                };
-            }
-
-            function computeNaturalPitchForCharacter(voiceConfig, isTrueGenderMatch) {
-                const wantMale = voiceConfig.gender === 'Man';
-                const rawPitch = Number(voiceConfig.basePitch) || (wantMale ? 0.85 : 1.10);
-
-                if (wantMale) {
-                    // Jika sudah pakai voice pria asli (mis. Ardi / David / Daniel), pitch cukup 0.86 - 0.98 agar suara bersih & natural
-                    // Jika terpaksa fallback ke voice netral/wanita, turunkan secara halus (0.76 - 0.84) tanpa membuat distorsi aneh
-                    return isTrueGenderMatch
-                        ? Math.max(0.84, Math.min(1.00, rawPitch + 0.08))
-                        : Math.max(0.75, Math.min(0.86, rawPitch));
-                }
-
-                // Untuk wanita: pitch 1.02 - 1.18 agar jernih dan natural (tidak melengking berlebihan)
-                return Math.max(1.00, Math.min(1.20, rawPitch));
-            }
-
-            function formatAudioSeconds(sec) {
-                if (!Number.isFinite(sec) || sec < 0) return '00:00';
-                const total = Math.round(sec);
-                const mins = Math.floor(total / 60);
-                const secs = total % 60;
-                return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-            }
-
-            function updateDubbingTimeUI(currentSec, totalSec) {
-                dubbingTimeDisplay.textContent = `${formatAudioSeconds(currentSec)} / ${formatAudioSeconds(totalSec)}`;
-                const pct = totalSec > 0 ? Math.min(100, Math.max(0, (currentSec / totalSec) * 100)) : 0;
-                dubbingProgressFill.style.width = `${pct.toFixed(1)}%`;
-            }
-
-            function clearSpeechDurationTimer() {
-                if (speechDurationTimer) {
-                    clearInterval(speechDurationTimer);
-                    speechDurationTimer = null;
-                }
-            }
-
-            function setDubbingVisualPlaying(playing) {
-                dubbingEqBars.classList.toggle('opacity-30', !playing);
-                dubbingEqBars.querySelectorAll('.eq-bar').forEach((bar) => {
-                    bar.style.animationPlayState = playing ? 'running' : 'paused';
-                });
-            }
-
-            function syncDubbingStudioUI() {
-                const voiceKey = activePersona.dubbingVoiceId || 'bilqis';
-                const voiceMeta = DUBBING_VOICES[voiceKey] || DUBBING_VOICES.bilqis;
-                dubbingActiveBadge.textContent = voiceMeta.label;
-                dubbingOutputTitle.textContent = voiceMeta.label;
-
-                const rate = Number(activePersona.dubbingRate) || 1.0;
-                const stability = Number(activePersona.dubbingStability ?? 0.55);
-                const styleVal = Number(activePersona.dubbingStyle ?? 0.20);
-
-                dubRateSlider.value = String(rate);
-                dubRateLabel.textContent = `${rate.toFixed(2).replace(/\.00$/, '.0')}x`;
-                dubStabilitySlider.value = String(stability);
-                dubStabilityLabel.textContent = stability.toFixed(2);
-                dubStyleSlider.value = String(styleVal);
-                dubStyleLabel.textContent = styleVal.toFixed(2);
-
-                renderDubbingVoiceCards();
-                if (isVoiceTableSheetOpen) renderVoiceSheetCards();
-            }
-
-            function selectDubbingVoice(voiceKey) {
-                if (!DUBBING_VOICES[voiceKey]) return;
-                activePersona.dubbingVoiceId = voiceKey;
-                activePersona.dubbingRate = DUBBING_VOICES[voiceKey].defaultRate;
-                activePersona.dubbingStability = DUBBING_VOICES[voiceKey].stability;
-                activePersona.dubbingStyle = DUBBING_VOICES[voiceKey].style;
-                syncDubbingStudioUI();
-            }
-
-            function stopDubbingPlayback(hidePanel = false) {
-                clearSpeechDurationTimer();
-                isUsingSpeechFallback = false;
-                speechPausedElapsedMs = 0;
-
-                if (dubbingHtmlAudio) {
-                    try {
-                        dubbingHtmlAudio.pause();
-                        dubbingHtmlAudio.currentTime = 0;
-                    } catch (_) {}
-                }
-                if (typeof window.speechSynthesis !== 'undefined') {
-                    try { window.speechSynthesis.cancel(); } catch (_) {}
-                }
-                setDubbingVisualPlaying(false);
-                pauseResumeDubbingBtn.classList.add('hidden');
-                pauseResumeDubbingBtn.textContent = 'Jeda';
-                if (hidePanel) dubbingOutputPanel.classList.add('hidden');
-            }
-
-            dubbingHtmlAudio.addEventListener('loadedmetadata', () => {
-                if (Number.isFinite(dubbingHtmlAudio.duration)) {
-                    updateDubbingTimeUI(dubbingHtmlAudio.currentTime || 0, dubbingHtmlAudio.duration);
-                }
-            });
-
-            dubbingHtmlAudio.addEventListener('timeupdate', () => {
-                if (!isUsingSpeechFallback && Number.isFinite(dubbingHtmlAudio.duration)) {
-                    updateDubbingTimeUI(dubbingHtmlAudio.currentTime || 0, dubbingHtmlAudio.duration);
-                }
-            });
-
-            dubbingHtmlAudio.addEventListener('play', () => {
-                setDubbingVisualPlaying(true);
-                pauseResumeDubbingBtn.classList.remove('hidden');
-                pauseResumeDubbingBtn.textContent = 'Jeda';
-            });
-
-            dubbingHtmlAudio.addEventListener('pause', () => {
-                if (!dubbingHtmlAudio.ended) {
-                    setDubbingVisualPlaying(false);
-                    pauseResumeDubbingBtn.textContent = 'Lanjutkan';
-                }
-            });
-
-            dubbingHtmlAudio.addEventListener('ended', () => {
-                setDubbingVisualPlaying(false);
-                pauseResumeDubbingBtn.classList.add('hidden');
-                if (Number.isFinite(dubbingHtmlAudio.duration)) {
-                    updateDubbingTimeUI(dubbingHtmlAudio.duration, dubbingHtmlAudio.duration);
-                }
-                dubbingOutputInfo.textContent = 'Selesai diputar • Siap diunduh atau diputar ulang';
-            });
-
-            dubbingProgressTrack.addEventListener('click', (e) => {
-                if (isUsingSpeechFallback || !Number.isFinite(dubbingHtmlAudio.duration) || dubbingHtmlAudio.duration <= 0) return;
-                const rect = dubbingProgressTrack.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                dubbingHtmlAudio.currentTime = ratio * dubbingHtmlAudio.duration;
-            });
-
-            function createFallbackWavBlob(scriptText, voiceConfig, rate) {
-                const sampleRate = 22050;
-                const words = Math.max(1, scriptText.trim().split(/\s+/).length);
-                const durationSec = Math.min(25, Math.max(2.0, (words * 0.42) / Math.max(0.7, rate)));
-                const numSamples = Math.floor(sampleRate * durationSec);
-                const dataSize = numSamples * 2;
-                const buffer = new ArrayBuffer(44 + dataSize);
-                const view = new DataView(buffer);
-
-                const writeStr = (offset, s) => {
-                    for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
-                };
-
-                writeStr(0, 'RIFF');
-                view.setUint32(4, 36 + dataSize, true);
-                writeStr(8, 'WAVE');
-                writeStr(12, 'fmt ');
-                view.setUint32(16, 16, true);
-                view.setUint16(20, 1, true);
-                view.setUint16(22, 1, true);
-                view.setUint32(24, sampleRate, true);
-                view.setUint32(28, sampleRate * 2, true);
-                view.setUint16(32, 2, true);
-                view.setUint16(34, 16, true);
-                writeStr(36, 'data');
-                view.setUint32(40, dataSize, true);
-
-                const baseFreq = voiceConfig.gender === 'Women' ? 215 : 128;
-                for (let i = 0; i < numSamples; i++) {
-                    const t = i / sampleRate;
-                    const syllableMod = Math.max(0, Math.sin(2 * Math.PI * 3.4 * t));
-                    const env = Math.min(1, t * 14) * Math.min(1, (durationSec - t) * 14) * (0.3 + 0.7 * syllableMod);
-                    const f = baseFreq + 16 * Math.sin(2 * Math.PI * 1.6 * t);
-                    const sample = (Math.sin(2 * Math.PI * f * t) * 0.55 + Math.sin(2 * Math.PI * f * 2 * t) * 0.25) * env * 0.30;
-                    view.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, Math.floor(sample * 32767))), true);
-                }
-                return new Blob([buffer], { type: 'audio/wav' });
-            }
-
-            async function generateAndPlayDubbing() {
-                const script = (dubbingScriptInput.value || '').trim();
-                if (!script) {
-                    showToast('Masukkan naskah dubbing terlebih dahulu');
-                    dubbingScriptInput.focus();
-                    return;
-                }
-
-                stopSampleVoicePreview(true);
-                stopDubbingPlayback(false);
-
-                const voiceKey = activePersona.dubbingVoiceId || 'bilqis';
-                const voiceConfig = DUBBING_VOICES[voiceKey] || DUBBING_VOICES.bilqis;
-                const rate = Number(activePersona.dubbingRate) || 1.0;
-                const stability = Number(activePersona.dubbingStability ?? 0.55);
-                const styleVal = Number(activePersona.dubbingStyle ?? 0.20);
-                const selectedModel = elevenlabsModelSelect.value || 'eleven_multilingual_v2';
-                const localElevenKey = resolveElevenLabsApiKey();
-
-                dubbingOutputPanel.classList.remove('hidden');
-                dubbingOutputTitle.textContent = voiceConfig.label;
-                dubbingOutputInfo.textContent = `Memproses suara ${voiceConfig.label}...`;
-                dubbingFormatBadge.textContent = 'MP3';
-                updateDubbingTimeUI(0, 0);
-                setDubbingVisualPlaying(true);
-
-                generateDubbingBtn.disabled = true;
-                generateDubbingBtn.classList.add('opacity-60', 'cursor-wait');
-
-                const payload = {
-                    text: script,
-                    voiceId: voiceConfig.voiceId,
-                    model_id: selectedModel,
-                    voice_settings: {
-                        stability,
-                        similarity_boost: voiceConfig.similarity || 0.78,
-                        style: styleVal,
-                        use_speaker_boost: true
-                    }
-                };
-
-                try {
-                    let audioBlob = null;
-
-                    try {
-                        const proxyRes = await fetch(EDGEONE_DUBBING_PROXY_URL, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(payload)
-                        });
-                        if (proxyRes.ok) {
-                            const contentType = proxyRes.headers.get('content-type') || '';
-                            if (contentType.includes('audio') || contentType.includes('octet-stream')) {
-                                audioBlob = await proxyRes.blob();
-                            }
-                        }
-                    } catch (_) {}
-
-                    if (!audioBlob && localElevenKey) {
-                        const directRes = await fetch(`${ELEVENLABS_TTS_BASE_URL}/${encodeURIComponent(voiceConfig.voiceId)}`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'audio/mpeg',
-                                'xi-api-key': localElevenKey
-                            },
-                            body: JSON.stringify({
-                                text: script,
-                                model_id: selectedModel,
-                                voice_settings: payload.voice_settings
-                            })
-                        });
-                        if (directRes.ok) audioBlob = await directRes.blob();
-                    }
-
-                    if (audioBlob && audioBlob.size > 0) {
-                        if (generatedAudioUrl) URL.revokeObjectURL(generatedAudioUrl);
-                        generatedAudioBlob = audioBlob;
-                        generatedAudioUrl = URL.createObjectURL(audioBlob);
-                        generatedAudioFilename = `dubbing-${voiceKey}-${Date.now()}.mp3`;
-
-                        isUsingSpeechFallback = false;
-                        dubbingFormatBadge.textContent = 'MP3';
-                        dubbingHtmlAudio.src = generatedAudioUrl;
-                        dubbingHtmlAudio.playbackRate = rate;
-                        dubbingOutputInfo.textContent = `Sedang memutar • Kecepatan ${rate.toFixed(2)}x`;
-                        await dubbingHtmlAudio.play();
-                        showToast(`Dubbing ${voiceConfig.label} diputar`);
-                        return;
-                    }
-
-                    playWithSpeechSynthesisFallback(script, voiceConfig, rate);
-                } catch (_) {
-                    playWithSpeechSynthesisFallback(script, voiceConfig, rate);
-                } finally {
-                    generateDubbingBtn.disabled = false;
-                    generateDubbingBtn.classList.remove('opacity-60', 'cursor-wait');
-                }
-            }
-
-            function playWithSpeechSynthesisFallback(script, voiceConfig, rate) {
-                if (typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
-                    setDubbingVisualPlaying(false);
-                    dubbingOutputInfo.textContent = 'Browser tidak mendukung pemutaran suara.';
-                    showToast('Browser tidak mendukung pemutaran suara');
-                    return;
-                }
-
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(script);
-                const voiceMatch = pickDistinctSystemVoiceForCharacter(voiceConfig);
-                if (voiceMatch && voiceMatch.voice) {
-                    utterance.voice = voiceMatch.voice;
-                    utterance.lang = voiceMatch.voice.lang || 'id-ID';
-                } else {
-                    utterance.lang = 'id-ID';
-                }
-
-                utterance.rate = Math.max(0.7, Math.min(1.4, rate));
-                utterance.pitch = computeNaturalPitchForCharacter(voiceConfig, Boolean(voiceMatch && voiceMatch.isTrueGenderMatch));
-
-                if (generatedAudioUrl) URL.revokeObjectURL(generatedAudioUrl);
-                generatedAudioBlob = createFallbackWavBlob(script, voiceConfig, rate);
-                generatedAudioUrl = URL.createObjectURL(generatedAudioBlob);
-                generatedAudioFilename = `dubbing-${activePersona.dubbingVoiceId || 'bilqis'}-${Date.now()}.wav`;
-
-                isUsingSpeechFallback = true;
-                dubbingFormatBadge.textContent = 'WAV';
-                const wordCount = Math.max(1, script.split(/\s+/).length);
-                speechEstimatedTotalSec = Math.max(1.5, (wordCount * 0.42) / Math.max(0.7, rate));
-                speechStartTimeMs = performance.now();
-                speechPausedElapsedMs = 0;
-
-                updateDubbingTimeUI(0, speechEstimatedTotalSec);
-                clearSpeechDurationTimer();
-                speechDurationTimer = setInterval(() => {
-                    if (window.speechSynthesis.paused) return;
-                    const elapsedSec = (speechPausedElapsedMs + (performance.now() - speechStartTimeMs)) / 1000;
-                    updateDubbingTimeUI(Math.min(speechEstimatedTotalSec, elapsedSec), speechEstimatedTotalSec);
-                }, 120);
-
-                utterance.onstart = () => {
-                    setDubbingVisualPlaying(true);
-                    pauseResumeDubbingBtn.classList.remove('hidden');
-                    pauseResumeDubbingBtn.textContent = 'Jeda';
-                    dubbingOutputInfo.textContent = `Sedang memutar • Kecepatan ${rate.toFixed(2)}x`;
-                };
-
-                utterance.onend = () => {
-                    clearSpeechDurationTimer();
-                    updateDubbingTimeUI(speechEstimatedTotalSec, speechEstimatedTotalSec);
-                    setDubbingVisualPlaying(false);
-                    pauseResumeDubbingBtn.classList.add('hidden');
-                    dubbingOutputInfo.textContent = 'Selesai diputar • Siap diunduh atau diputar ulang';
-                };
-
-                utterance.onerror = () => {
-                    clearSpeechDurationTimer();
-                    setDubbingVisualPlaying(false);
-                    pauseResumeDubbingBtn.classList.add('hidden');
-                };
-
-                window.speechSynthesis.speak(utterance);
-                showToast(`Memutar dubbing: ${voiceConfig.label}`);
-            }
-
-            dubRateSlider.addEventListener('input', () => {
-                const val = Number(dubRateSlider.value) || 1.0;
-                activePersona.dubbingRate = val;
-                dubRateLabel.textContent = `${val.toFixed(2).replace(/\.00$/, '.0')}x`;
-                if (!isUsingSpeechFallback && dubbingHtmlAudio.src) dubbingHtmlAudio.playbackRate = val;
-            });
-
-            dubStabilitySlider.addEventListener('input', () => {
-                const val = Number(dubStabilitySlider.value);
-                activePersona.dubbingStability = val;
-                dubStabilityLabel.textContent = val.toFixed(2);
-            });
-
-            dubStyleSlider.addEventListener('input', () => {
-                const val = Number(dubStyleSlider.value);
-                activePersona.dubbingStyle = val;
-                dubStyleLabel.textContent = val.toFixed(2);
-            });
-
-            randomVoiceBtn.addEventListener('click', () => {
-                const keys = Object.keys(DUBBING_VOICES);
-                const current = activePersona.dubbingVoiceId;
-                const candidates = keys.filter((k) => k !== current);
-                const randomKey = candidates[Math.floor(Math.random() * candidates.length)] || 'bilqis';
-                selectDubbingVoice(randomKey);
-                showToast(`Karakter acak: ${DUBBING_VOICES[randomKey].label}`);
-            });
-
-            generateDubbingBtn.addEventListener('click', generateAndPlayDubbing);
-
-            pauseResumeDubbingBtn.addEventListener('click', () => {
-                if (!isUsingSpeechFallback && dubbingHtmlAudio.src) {
-                    if (dubbingHtmlAudio.paused) dubbingHtmlAudio.play().catch(() => {});
-                    else dubbingHtmlAudio.pause();
-                    return;
-                }
-                if (typeof window.speechSynthesis === 'undefined') return;
-                if (window.speechSynthesis.paused) {
-                    speechStartTimeMs = performance.now();
-                    window.speechSynthesis.resume();
-                    setDubbingVisualPlaying(true);
-                    pauseResumeDubbingBtn.textContent = 'Jeda';
-                } else if (window.speechSynthesis.speaking) {
-                    speechPausedElapsedMs += performance.now() - speechStartTimeMs;
-                    window.speechSynthesis.pause();
-                    setDubbingVisualPlaying(false);
-                    pauseResumeDubbingBtn.textContent = 'Lanjutkan';
-                }
-            });
-
-            stopDubbingBtn.addEventListener('click', () => {
-                stopDubbingPlayback(false);
-                dubbingOutputInfo.textContent = 'Pemutaran dihentikan';
-            });
-
-            replayDubbingBtn.addEventListener('click', () => {
-                if (!isUsingSpeechFallback && dubbingHtmlAudio.src) {
-                    dubbingHtmlAudio.currentTime = 0;
-                    dubbingHtmlAudio.playbackRate = Number(activePersona.dubbingRate) || 1.0;
-                    dubbingHtmlAudio.play().catch(() => generateAndPlayDubbing());
-                    return;
-                }
-                generateAndPlayDubbing();
-            });
-
-            downloadDubbingBtn.addEventListener('click', () => {
-                if (!generatedAudioBlob || !generatedAudioUrl) {
-                    showToast('Generate suara dubbing terlebih dahulu');
-                    return;
-                }
-                const link = document.createElement('a');
-                link.href = generatedAudioUrl;
-                link.download = generatedAudioFilename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast(`Mengunduh ${generatedAudioFilename}`);
-            });
 
             const DETAIL_LABELS = { 1: 'Sangat Singkat (1/5)', 2: 'Ringkas (2/5)', 3: 'Seimbang (3/5)', 4: 'Lengkap (4/5)', 5: 'Mendalam (5/5)' };
 
@@ -3853,13 +2610,12 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 return parts.join(' ');
             }
 
-            const allSubpages = [codeboardPage, personalityPage, dubbingPage, creditPage, announcementsPage, profilePage];
+            const allSubpages = [codeboardPage, personalityPage, creditPage, announcementsPage, profilePage];
 
             function showSubpage(pageName) {
                 closeSidebar();
                 closeAksiSheet();
                 closeModelSheet();
-                closeVoiceTableSheet();
                 stopVoiceDictation();
                 document.body.classList.remove('chat-scroll-locked');
                 activeSubpage = pageName;
@@ -3876,10 +2632,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                     syncPersonaUI(draftPersona);
                     personalityPage.classList.remove('hidden');
                     personalityPage.classList.add('flex', 'is-visible');
-                } else if (pageName === 'dubbing') {
-                    syncDubbingStudioUI();
-                    dubbingPage.classList.remove('hidden');
-                    dubbingPage.classList.add('flex', 'is-visible');
                 } else if (pageName === 'credit') {
                     syncAccountAndCreditUI();
                     creditPage.classList.remove('hidden');
@@ -3897,10 +2649,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             function backToChatWorkspace() {
-                if (activeSubpage === 'dubbing') {
-                    stopDubbingPlayback(false);
-                    stopSampleVoicePreview(false);
-                }
                 activeSubpage = null;
                 allSubpages.forEach((el) => { el.classList.add('hidden'); el.classList.remove('flex', 'is-visible'); });
                 mainHeader.classList.remove('hidden');
@@ -3910,7 +2658,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
 
             agentPresetBtn.addEventListener('click', () => showSubpage('persona'));
             headerPersonaPill.addEventListener('click', () => showSubpage('persona'));
-            dubbingMenuBtn.addEventListener('click', () => showSubpage('dubbing'));
             creditMenuBtn.addEventListener('click', () => showSubpage('credit'));
             announcementBtn.addEventListener('click', () => showSubpage('announcements'));
             openProfilePageBtn.addEventListener('click', () => showSubpage('profile'));
@@ -3920,7 +2667,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             });
 
             backFromPersonaBtn.addEventListener('click', backToChatWorkspace);
-            backFromDubbingBtn.addEventListener('click', backToChatWorkspace);
             backFromCreditBtn.addEventListener('click', backToChatWorkspace);
             backFromAnnouncementsBtn.addEventListener('click', backToChatWorkspace);
             backFromProfileBtn.addEventListener('click', backToChatWorkspace);
@@ -4087,7 +2833,7 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 customPromptCount.textContent = `${customPersonaTextarea.value.length} / 400`;
             });
             resetPersonalityBtn.addEventListener('click', () => {
-                draftPersona = { ...DEFAULT_PERSONA, dubbingVoiceId: activePersona.dubbingVoiceId, dubbingRate: activePersona.dubbingRate, dubbingStability: activePersona.dubbingStability, dubbingStyle: activePersona.dubbingStyle };
+                draftPersona = { ...DEFAULT_PERSONA };
                 syncPersonaUI(draftPersona);
                 showToast('Pengaturan karakter direset ke bawaan');
             });
@@ -4258,7 +3004,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             function openAksiSheet() {
                 stopVoiceDictation();
                 if (isModelSheetOpen) closeModelSheet();
-                if (isVoiceTableSheetOpen) closeVoiceTableSheet();
                 isAksiSheetOpen = true;
                 aksiSheet.classList.add('is-open');
                 refreshBackdropState();
@@ -4275,7 +3020,6 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             aksiBackdrop.addEventListener('click', () => {
                 if (isAksiSheetOpen) closeAksiSheet();
                 if (isModelSheetOpen) closeModelSheet();
-                if (isVoiceTableSheetOpen) closeVoiceTableSheet();
             });
 
             function setPendingImageAttachment(file, sourceLabel) {
@@ -4813,53 +3557,57 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                                     toggleBtn.innerHTML = msg.isExpanded
                                         ? `<span>Sembunyikan</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>`
                                         : `<span>Lihat selengkapnya</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>`;
-                                    setTimeout(updateScrollLockByTextbox, durationMs + 30);
+                                    setTimeout(() => updateScrollLockByTextbox(), durationMs + 50);
                                 });
                                 actionRow.appendChild(toggleBtn);
                             }
+                        }
 
-                            const defaultUserCopyHtml = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Salin</span>`;
+                        if (msg.text) {
                             const copyUserBtn = document.createElement('button');
                             copyUserBtn.type = 'button';
                             copyUserBtn.title = 'Salin pesan';
+                            copyUserBtn.setAttribute('aria-label', 'Salin pesan');
+                            const defaultUserCopyHtml = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Salin</span>`;
                             copyUserBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
                             copyUserBtn.innerHTML = defaultUserCopyHtml;
                             copyUserBtn.addEventListener('click', async () => {
-                                const ok = await copyTextToClipboard(msg.text);
-                                if (ok) {
+                                const copied = await copyTextToClipboard(msg.text);
+                                if (copied) {
                                     copyUserBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
                                     showToast('Pesan disalin');
                                     setTimeout(() => { copyUserBtn.innerHTML = defaultUserCopyHtml; }, 2000);
                                 }
                             });
                             actionRow.appendChild(copyUserBtn);
-
-                            const editBtn = document.createElement('button');
-                            editBtn.type = 'button';
-                            editBtn.title = 'Edit pesan';
-                            editBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
-                            editBtn.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg><span>Edit</span>`;
-                            editBtn.addEventListener('click', () => enterEditMode(msg.id, msg.text));
-                            actionRow.appendChild(editBtn);
                         }
 
-                        if (actionRow.children.length > 0) wrapper.appendChild(actionRow);
+                        const editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.title = 'Edit pesan';
+                        editBtn.setAttribute('aria-label', 'Edit pesan');
+                        editBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
+                        editBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg><span>Edit</span>`;
+                        editBtn.addEventListener('click', () => enterEditMode(msg.id, msg.text));
+                        actionRow.appendChild(editBtn);
+
+                        wrapper.appendChild(actionRow);
                     } else if (!msg.isLoading && !msg.isTyping && msg.text) {
                         const aiActionRow = document.createElement('div');
-                        aiActionRow.className = 'flex items-center justify-start gap-1.5 mt-1.5 px-1';
+                        aiActionRow.className = 'flex items-center gap-1 mt-1.5 px-1';
 
-                        const defaultAiCopyHtml = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`;
                         const copyAiBtn = document.createElement('button');
                         copyAiBtn.type = 'button';
-                        copyAiBtn.title = 'Salin respons AI';
-                        copyAiBtn.setAttribute('aria-label', 'Salin respons AI');
-                        copyAiBtn.className = 'inline-flex items-center justify-center w-7 h-7 rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer';
+                        copyAiBtn.title = 'Salin balasan AI';
+                        copyAiBtn.setAttribute('aria-label', 'Salin balasan AI');
+                        const defaultAiCopyHtml = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Salin</span>`;
+                        copyAiBtn.className = 'inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-800 px-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer';
                         copyAiBtn.innerHTML = defaultAiCopyHtml;
                         copyAiBtn.addEventListener('click', async () => {
-                            const ok = await copyTextToClipboard(msg.fullText || msg.text);
-                            if (ok) {
-                                copyAiBtn.innerHTML = `<svg class="w-3.5 h-3.5 check-anim-icon text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
-                                showToast('Respons AI disalin');
+                            const copied = await copyTextToClipboard(msg.fullText || msg.text);
+                            if (copied) {
+                                copyAiBtn.innerHTML = renderCheckmarkButtonContent('Tersalin');
+                                showToast('Balasan AI disalin');
                                 setTimeout(() => { copyAiBtn.innerHTML = defaultAiCopyHtml; }, 2000);
                             }
                         });
@@ -4871,41 +3619,45 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                         speakAiBtn.title = isSpeakingThis ? 'Hentikan suara' : 'Bacakan respons AI';
                         speakAiBtn.setAttribute('aria-label', isSpeakingThis ? 'Hentikan suara' : 'Bacakan respons AI');
                         speakAiBtn.className = `inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isSpeakingThis ? 'bg-slate-900 text-white' : 'text-slate-400 hover:text-slate-900 hover:bg-slate-100'
+                            isSpeakingThis ? 'text-emerald-600 bg-emerald-50 ring-1 ring-emerald-200 animate-pulse' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
                         }`;
                         speakAiBtn.innerHTML = isSpeakingThis
-                            ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`
+                            ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`
                             : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14"></path></svg>`;
                         speakAiBtn.addEventListener('click', () => toggleBubbleAiVoice(msg));
                         aiActionRow.appendChild(speakAiBtn);
 
                         const isLiked = msg.feedback === 'like';
-                        const shouldAnimLike = msg._justAnimatedVote === 'like';
+                        const isDisliked = msg.feedback === 'dislike';
+                        const justAnimVote = msg._justAnimatedVote;
+                        if (justAnimVote) msg._justAnimatedVote = null;
+
                         const likeBtn = document.createElement('button');
                         likeBtn.type = 'button';
                         likeBtn.title = 'Suka respons ini';
                         likeBtn.setAttribute('aria-label', 'Suka respons ini');
                         likeBtn.className = `yt-feedback-btn inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isLiked ? 'text-sky-600 bg-sky-50' : 'text-slate-400 hover:text-slate-900 hover:bg-slate-100'
-                        } ${shouldAnimLike ? 'anim-like' : ''}`;
-                        likeBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path></svg>`;
+                            isLiked ? 'text-sky-600 bg-sky-50' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
+                        } ${justAnimVote === 'like' ? 'anim-like' : ''}`;
+                        likeBtn.innerHTML = isLiked
+                            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h2c.55 0 1-.45 1-1v-9c0-.55-.45-1-1-1H2v11zm19.83-7.12c.11-.25.17-.52.17-.8V11c0-1.1-.9-2-2-2h-5.5l.92-4.65c.05-.22.02-.46-.08-.66-.23-.45-.52-.86-.88-1.22L14 2 7.59 8.41C7.21 8.79 7 9.3 7 9.83v7.84C7 18.95 8.05 20 9.34 20h8.11c.7 0 1.36-.37 1.72-.97l2.66-6.15z"/></svg>`
+                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path></svg>`;
                         likeBtn.addEventListener('click', () => registerAiFeedback(msg, 'like'));
                         aiActionRow.appendChild(likeBtn);
 
-                        const isDisliked = msg.feedback === 'dislike';
-                        const shouldAnimDislike = msg._justAnimatedVote === 'dislike';
                         const dislikeBtn = document.createElement('button');
                         dislikeBtn.type = 'button';
                         dislikeBtn.title = 'Tidak suka respons ini';
                         dislikeBtn.setAttribute('aria-label', 'Tidak suka respons ini');
                         dislikeBtn.className = `yt-feedback-btn inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors cursor-pointer ${
-                            isDisliked ? 'text-rose-600 bg-rose-50' : 'text-slate-400 hover:text-slate-900 hover:bg-slate-100'
-                        } ${shouldAnimDislike ? 'anim-dislike' : ''}`;
-                        dislikeBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="${isDisliked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"></path></svg>`;
+                            isDisliked ? 'text-rose-600 bg-rose-50' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
+                        } ${justAnimVote === 'dislike' ? 'anim-dislike' : ''}`;
+                        dislikeBtn.innerHTML = isDisliked
+                            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 4h-2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1h2V4zM2.17 11.12c-.11.25-.17.52-.17.8V13c0 1.1.9 2 2 2h5.5l-.92 4.65c-.05.22-.02.46.08.66.23.45.52.86.88 1.22L10 22l6.41-6.41c.38-.38.59-.89.59-1.42V6.34C17 5.05 15.95 4 14.66 4H6.55c-.7 0-1.36.37-1.72.97l-2.66 6.15z"/></svg>`
+                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"></path></svg>`;
                         dislikeBtn.addEventListener('click', () => registerAiFeedback(msg, 'dislike'));
                         aiActionRow.appendChild(dislikeBtn);
 
-                        msg._justAnimatedVote = null;
                         wrapper.appendChild(aiActionRow);
                     }
 
@@ -4922,48 +3674,62 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             }
 
             // =========================================================
-            // KIRIM PESAN / SIMPAN EDIT / HENTIKAN AI
+            // KIRIM PESAN BARU ATAU SIMPAN PESAN YANG DIEDIT
             // =========================================================
+            function autoResizeInput() {
+                messageInput.style.height = 'auto';
+                messageInput.style.height = `${Math.min(messageInput.scrollHeight, 128)}px`;
+                syncChatBottomClearance();
+                updateInputPositionForKeyboard(false);
+                updateScrollLockByTextbox();
+            }
+
+            messageInput.addEventListener('input', autoResizeInput);
+            messageInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); messageForm.requestSubmit(); }
+                else if (e.key === 'Escape' && editingMessageId !== null) { cancelEditMode(true); showToast('Edit dibatalkan'); }
+            });
+
             messageForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (isAiGenerating) { haltAiGenerationMidway(); return; }
-                stopVoiceDictation();
-                closeAksiSheet();
-                closeModelSheet();
-                closeVoiceTableSheet();
 
+                stopVoiceDictation();
                 const text = messageInput.value.trim();
-                const hasAttachment = Boolean(pendingImageAttachment);
-                if (!text && !hasAttachment) return;
+                const attachedImage = pendingImageAttachment ? { ...pendingImageAttachment } : null;
+                if (!text && !attachedImage) { messageInput.focus(); return; }
 
                 const session = getActiveSession();
 
                 if (editingMessageId !== null) {
-                    const userIdx = session.messages.findIndex((m) => m.id === editingMessageId);
-                    if (userIdx !== -1) {
-                        session.messages[userIdx].text = text;
-                        session.messages[userIdx].isExpanded = false;
-                        if (userIdx === 0 && text) {
-                            session.title = text.length > 28 ? text.slice(0, 28) + '...' : text;
+                    const msgIndex = session.messages.findIndex((m) => m.id === editingMessageId);
+                    if (msgIndex !== -1) {
+                        session.messages[msgIndex].text = text;
+                        session.messages[msgIndex].isExpanded = false;
+                        if (msgIndex === 0 && text) {
+                            session.title = text.length > 26 ? text.slice(0, 26) + '...' : text;
                             renderHistoryList();
                         }
-                        const aiReplyId = Date.now() + 1;
-                        const nextMsg = session.messages[userIdx + 1];
-                        if (nextMsg && nextMsg.sender === 'ai') {
-                            session.messages.splice(userIdx + 1);
+                        if (session.messages[msgIndex + 1] && session.messages[msgIndex + 1].sender === 'ai') {
+                            session.messages[msgIndex + 1].text = '';
+                            session.messages[msgIndex + 1].fullText = '';
+                            session.messages[msgIndex + 1].isLoading = true;
+                            session.messages[msgIndex + 1].isTyping = false;
+                            session.messages[msgIndex + 1].useCodeBoard = isCodeBoardActive;
+                            cancelEditMode(true);
+                            renderMessages(true);
+                            triggerAiResponse(session, session.messages[msgIndex + 1].id);
+                            return;
                         }
-                        session.messages.push({ id: aiReplyId, sender: 'ai', text: '', fullText: '', isLoading: true, isTyping: false, feedback: null, useCodeBoard: isCodeBoardActive });
-                        cancelEditMode(true);
-                        renderMessages(true);
-                        showToast('Pesan diperbarui');
-                        triggerAiResponse(session, aiReplyId);
-                        return;
                     }
                     cancelEditMode(true);
+                    renderMessages(false);
+                    showToast('Pesan diperbarui');
+                    return;
                 }
 
                 if (getRemainingCredits() <= 0) {
-                    showToast('Credit harian habis (30/30). Redeem kode atau reset di menu Credit.');
+                    showToast('Batas 30 chat harian tercapai. Redeem kode untuk menambah credit.');
                     return;
                 }
 
@@ -4971,21 +3737,21 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
                 syncAccountAndCreditUI();
 
                 if (session.messages.length === 0) {
-                    const titleSource = text || (pendingImageAttachment ? `Foto: ${pendingImageAttachment.name}` : 'Obrolan Baru');
-                    session.title = titleSource.length > 28 ? titleSource.slice(0, 28) + '...' : titleSource;
+                    const baseTitle = text || (attachedImage ? `Foto: ${attachedImage.name}` : 'Obrolan Baru');
+                    session.title = baseTitle.length > 26 ? baseTitle.slice(0, 26) + '...' : baseTitle;
                     renderHistoryList();
                 }
 
-                const attachmentCopy = pendingImageAttachment ? { ...pendingImageAttachment } : null;
-                clearPendingImageAttachment();
+                const useCodeBoardForThisTurn = isCodeBoardActive;
+                const userMsg = { id: Date.now(), sender: 'user', text, image: attachedImage, isExpanded: false };
+                const aiMsgId = Date.now() + 1;
+                const aiLoadingMsg = { id: aiMsgId, sender: 'ai', text: '', fullText: '', isLoading: true, isTyping: false, useCodeBoard: useCodeBoardForThisTurn };
 
-                const userMsgId = Date.now();
-                const aiMsgId = userMsgId + 1;
-
-                session.messages.push({ id: userMsgId, sender: 'user', text, image: attachmentCopy, isExpanded: false });
-                session.messages.push({ id: aiMsgId, sender: 'ai', text: '', fullText: '', isLoading: true, isTyping: false, feedback: null, useCodeBoard: isCodeBoardActive });
+                session.messages.push(userMsg);
+                session.messages.push(aiLoadingMsg);
 
                 messageInput.value = '';
+                clearPendingImageAttachment();
                 autoResizeInput();
                 renderMessages(true);
                 triggerAiResponse(session, aiMsgId);
@@ -4994,57 +3760,46 @@ ${extraJs ? `<script>${extraJs}<\/script>` : ''}
             clearHistoryBtn.addEventListener('click', () => {
                 if (isAiGenerating) haltAiGenerationMidway();
                 stopBubbleAiVoice();
-                const session = getActiveSession();
-                const isAlreadyEmpty = sessions.length === 1 && session.messages.length === 0 && session.title === 'Obrolan Utama';
                 cancelEditMode(true);
                 clearPendingImageAttachment();
-                if (isAlreadyEmpty) { showToast('Riwayat pesan sudah kosong'); return; }
                 sessions = [{ id: 'chat-1', title: 'Obrolan Utama', messages: [] }];
                 activeSessionId = 'chat-1';
                 renderHistoryList();
                 renderMessages(false);
-                showToast('Riwayat pesan dibersihkan');
+                closeSidebar();
+                if (activeSubpage !== null) backToChatWorkspace();
+                showToast('Semua riwayat dibersihkan');
             });
 
-            function autoResizeInput() {
-                messageInput.style.height = 'auto';
-                messageInput.style.height = Math.min(messageInput.scrollHeight, 128) + 'px';
-                syncChatBottomClearance();
-                if (isDockedBottom) updateInputPositionForKeyboard(false);
-            }
-
-            messageInput.addEventListener('input', autoResizeInput);
-            messageInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); messageForm.requestSubmit(); }
-                else if (e.key === 'Escape' && editingMessageId !== null) { cancelEditMode(true); showToast('Edit dibatalkan'); }
-            });
-            document.addEventListener('keydown', (e) => {
+            window.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     if (imageLightbox.classList.contains('is-open')) closeImageLightbox();
-                    else if (isVoiceTableSheetOpen) closeVoiceTableSheet();
                     else if (isModelSheetOpen) closeModelSheet();
                     else if (isAksiSheetOpen) closeAksiSheet();
-                    else if (isSidebarOpen) closeSidebar();
+                    else if (activeSubpage !== null) backToChatWorkspace();
+                    else if (isSidebarOpen && !isDesktopMode()) closeSidebar();
                 }
             });
 
             window.addEventListener('resize', () => {
                 const nowDesktop = isDesktopMode();
-                if (nowDesktop !== lastViewportWasDesktop) { lastViewportWasDesktop = nowDesktop; if (isSidebarOpen) applySidebarLayoutState(true); }
-                if (!isInputFocused) baseLayoutHeight = Math.max(baseLayoutHeight, window.innerHeight);
+                if (!isInputFocused && !getKeyboardMetrics().isKeyboardOpen) baseLayoutHeight = window.innerHeight;
+                if (nowDesktop !== lastViewportWasDesktop) {
+                    lastViewportWasDesktop = nowDesktop;
+                    if (!nowDesktop && isSidebarOpen) applySidebarLayoutState(false);
+                    else applySidebarLayoutState(isSidebarOpen);
+                }
                 syncChatBottomClearance();
-                if (isDockedBottom) updateInputPositionForKeyboard(false);
+                updateInputPositionForKeyboard(false);
                 updateScrollLockByTextbox();
             });
 
-            // Inisialisasi Awal
-            updateActivePersonaHeaderPill();
-            syncDubbingStudioUI();
-            syncAccountAndCreditUI();
+            if (isDesktopMode()) applySidebarLayoutState(true);
             renderAnnouncementsPage();
+            syncAccountAndCreditUI();
+            updateActivePersonaHeaderPill();
             renderHistoryList();
             renderMessages(false);
-            syncChatBottomClearance();
         });
     </script>
 </body>
